@@ -119,6 +119,9 @@
     <Reference Include="Office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
+    <Reference Include="Microsoft.Vbe.Interop, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
     <Reference Include="stdole, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
@@ -258,9 +261,6 @@
     <Compile Include="ThisAddIn.cs">
       <SubType>Code</SubType>
     </Compile>
-    <None Include="Resources\xkonglong.com.cer">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Include="Resources\公文部件.dotx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -273,9 +273,6 @@
     <AppDesigner Include="Properties\" />
     <!-- 私钥文件已从项目中移除，签名通过本地证书存储或 CI 注入 -->
     <None Include="公文排版.ruleset" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\小恐龙logo.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\HeaderFooterEditFooter.png" />
@@ -410,7 +407,6 @@
     <None Include="Resources\H.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\赞赏码.jpg" />
     <None Include="Resources\QuickSearchSubject.png" />
     <None Include="Resources\TableCellAlignTop.png" />
   </ItemGroup>
@@ -461,35 +457,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\CustomPageMargins.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <COMReference Include="Microsoft.Office.Core">
-      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
-      <VersionMajor>2</VersionMajor>
-      <VersionMinor>8</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="VBIDE">
-      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
-      <VersionMajor>5</VersionMajor>
-      <VersionMinor>3</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="VSTOEE100">
-      <Guid>{AAB9C2AA-6036-4AE1-A41C-A40AB7F39520}</Guid>
-      <VersionMajor>10</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\PageSize.svg" />
