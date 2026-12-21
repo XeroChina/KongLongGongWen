@@ -5,6 +5,8 @@ using System.Windows.Forms;
 using System.Net;
 using System.IO;
 using System.Diagnostics;
+using 公文排版.Models;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -262,21 +264,20 @@ namespace 公文排版
         {
             try
             {
-                var s = Properties.Settings.Default;
-                ApplyFont(button1, s.公文标题);
-                ApplyFont(button2, s.一级标题);
-                ApplyFont(button3, s.二级标题);
-                ApplyFont(button4, s.三级标题);
-                ApplyFont(button5, s.四级标题);
-                ApplyFont(button6, s.正文);
-                ApplyFont(button7, s.版头);
-                ApplyFont(button8, s.签发人姓名);
-                ApplyFont(button9, s.版记);
-                ApplyFont(button10, s.页码);
+                FormatPreset p = PresetService.Current.GetActivePreset();
+                ApplyFont(button1, p.DocTitle.ToDrawingFont());
+                ApplyFont(button2, p.Heading1.ToDrawingFont());
+                ApplyFont(button3, p.Heading2.ToDrawingFont());
+                ApplyFont(button4, p.Heading3.ToDrawingFont());
+                ApplyFont(button5, p.Heading4.ToDrawingFont());
+                ApplyFont(button6, p.BodyText.ToDrawingFont());
+                ApplyFont(button7, p.HeaderElement.ToDrawingFont());
+                ApplyFont(button8, p.SignerName.ToDrawingFont());
+                ApplyFont(button9, p.BanjiText.ToDrawingFont());
+                ApplyFont(button10, p.PageNumber.ToDrawingFont());
 
-                string letterFont = s.英文字体;
-                if (!string.IsNullOrEmpty(letterFont))
-                    cobLetter.Text = letterFont;
+                if (!string.IsNullOrEmpty(p.LatinFontName))
+                    cobLetter.Text = p.LatinFontName;
             }
             catch (Exception ex)
             {
@@ -289,30 +290,42 @@ namespace 公文排版
         {
             try
             {
-                var s = Properties.Settings.Default;
-                s.公文标题 = button1.Font;
-                s.一级标题 = button2.Font;
-                s.二级标题 = button3.Font;
-                s.三级标题 = button4.Font;
-                s.四级标题 = button5.Font;
-                s.正文 = button6.Font;
-                s.版头 = button7.Font;
-                s.签发人姓名 = button8.Font;
-                s.版记 = button9.Font;
-                s.页码 = button10.Font;
+                FormatPreset p = PresetService.Current.GetActivePreset();
+                p.DocTitle = FontSpec.FromDrawingFont(button1.Font);
+                p.Heading1 = FontSpec.FromDrawingFont(button2.Font);
+                p.Heading2 = FontSpec.FromDrawingFont(button3.Font);
+                p.Heading3 = FontSpec.FromDrawingFont(button4.Font);
+                p.Heading4 = FontSpec.FromDrawingFont(button5.Font);
+                p.BodyText = FontSpec.FromDrawingFont(button6.Font);
+                p.HeaderElement = FontSpec.FromDrawingFont(button7.Font);
+                p.SignerName = FontSpec.FromDrawingFont(button8.Font);
+                p.BanjiText = FontSpec.FromDrawingFont(button9.Font);
+                p.PageNumber = FontSpec.FromDrawingFont(button10.Font);
 
-                string letterFont = cobLetter.Text?.Trim();
+                p.DocTitle.SizePt = PresetService.NormalizePointSize(p.DocTitle.SizePt);
+                p.Heading1.SizePt = PresetService.NormalizePointSize(p.Heading1.SizePt);
+                p.Heading2.SizePt = PresetService.NormalizePointSize(p.Heading2.SizePt);
+                p.Heading3.SizePt = PresetService.NormalizePointSize(p.Heading3.SizePt);
+                p.Heading4.SizePt = PresetService.NormalizePointSize(p.Heading4.SizePt);
+                p.BodyText.SizePt = PresetService.NormalizePointSize(p.BodyText.SizePt);
+                p.HeaderElement.SizePt = PresetService.NormalizePointSize(p.HeaderElement.SizePt);
+                p.SignerName.SizePt = PresetService.NormalizePointSize(p.SignerName.SizePt);
+                p.BanjiText.SizePt = PresetService.NormalizePointSize(p.BanjiText.SizePt);
+                p.PageNumber.SizePt = PresetService.NormalizePointSize(p.PageNumber.SizePt);
+
+                string letterFont = cobLetter.Text != null ? cobLetter.Text.Trim() : string.Empty;
                 if (string.IsNullOrEmpty(letterFont))
                 {
                     MessageBox.Show("未指定默认西文字体!", this.Text);
                     return;
                 }
-                s.英文字体 = letterFont;
+                p.LatinFontName = letterFont;
+                p.NumberFontName = letterFont;
 
-                s.Save();
+                PresetService.Current.Save();
 
                 MessageBox.Show(
-                    "用户自定义配置文件已保存！\r\n 用户配置文件在Word更新后会被重置.您可通过双击赞赏码修改默认配置文件.",
+                    "已保存至用户配置目录：\r\n" + PresetService.Current.StorePath + "\r\n\r\n不会因 Word 或插件升级而重置。",
                     this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 ShowAdvancedPanel(false);
@@ -376,8 +389,7 @@ namespace 公文排版
 
             try
             {
-                Properties.Settings.Default.Reset();
-                Properties.Settings.Default.Reload();
+                PresetService.Current.ResetActivePreset();
                 GetFont();
             }
             catch (Exception ex)

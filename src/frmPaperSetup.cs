@@ -2,6 +2,8 @@ using System;
 using System.Windows.Forms;
 using Microsoft.Office.Interop.Word;
 using System.Diagnostics;
+using 公文排版.Models;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -18,18 +20,19 @@ namespace 公文排版
 
         private void ReadSetting()
         {
-            nudTop.Value = (decimal)Properties.Settings.Default.上边距;
-            nudBottom.Value = (decimal)Properties.Settings.Default.下边距;
-            nudLeft.Value = (decimal)Properties.Settings.Default.左边距;
-            nudRight.Value = (decimal)Properties.Settings.Default.右边距;
-            nudFoot.Value = (decimal)Properties.Settings.Default.页脚边距;
+            FormatPreset preset = PresetService.Current.GetActivePreset();
+            nudTop.Value = (decimal)preset.TopMarginMm;
+            nudBottom.Value = (decimal)preset.BottomMarginMm;
+            nudLeft.Value = (decimal)preset.LeftMarginMm;
+            nudRight.Value = (decimal)preset.RightMarginMm;
+            nudFoot.Value = (decimal)preset.FooterDistanceMm;
 
-            nudLine.Value = Properties.Settings.Default.行数;
-            nudLetters.Value = Properties.Settings.Default.字数;
+            nudLine.Value = preset.LinesPerPage;
+            nudLetters.Value = preset.CharsPerLine;
 
-            chkGW.Checked = Properties.Settings.Default.公文版式;
-            chkLineSpacing.Checked = Properties.Settings.Default.允许行间距;
-            nudLineSpacing.Value = (decimal)Properties.Settings.Default.行间距;
+            chkGW.Checked = preset.UseGridLayout;
+            chkLineSpacing.Checked = preset.UseFixedLineSpacing;
+            nudLineSpacing.Value = (decimal)preset.LineSpacingPt;
         }
 
         private void WriteSetting()
@@ -37,17 +40,23 @@ namespace 公文排版
             this.Cursor = Cursors.WaitCursor;
             try
             {
-                Properties.Settings.Default.上边距 = (float)nudTop.Value;
-                Properties.Settings.Default.下边距 = (float)nudBottom.Value;
-                Properties.Settings.Default.左边距 = (float)nudLeft.Value;
-                Properties.Settings.Default.右边距 = (float)nudRight.Value;
-                Properties.Settings.Default.行数 = (int)nudLine.Value;
-                Properties.Settings.Default.字数 = (int)nudLetters.Value;
-                Properties.Settings.Default.页脚边距 = (float)nudFoot.Value;
-                Properties.Settings.Default.行间距 = (float)nudLineSpacing.Value;
-                Properties.Settings.Default.允许行间距 = chkLineSpacing.Checked;
-                Properties.Settings.Default.公文版式 = chkGW.Checked;
-                Properties.Settings.Default.Save();
+                FormatPreset preset = PresetService.Current.GetActivePreset();
+                preset.TopMarginMm = (float)nudTop.Value;
+                preset.BottomMarginMm = (float)nudBottom.Value;
+                preset.LeftMarginMm = (float)nudLeft.Value;
+                preset.RightMarginMm = (float)nudRight.Value;
+                preset.LinesPerPage = (int)nudLine.Value;
+                preset.CharsPerLine = (int)nudLetters.Value;
+                preset.FooterDistanceMm = (float)nudFoot.Value;
+                preset.LineSpacingPt = (float)nudLineSpacing.Value;
+                preset.UseFixedLineSpacing = chkLineSpacing.Checked;
+                preset.UseGridLayout = chkGW.Checked;
+                PresetService.Current.Save();
+
+                if (Globals.Ribbons.Ribbon1 != null)
+                {
+                    Globals.Ribbons.Ribbon1.ReadSetting();
+                }
             }
             finally
             {
@@ -71,10 +80,13 @@ namespace 公文排版
 
             try
             {
-                doc.Styles[-1].Font.NameFarEast = Properties.Settings.Default.正文.Name;
-                string letterFont = Properties.Settings.Default.英文字体;
-                if (!string.IsNullOrEmpty(letterFont))
-                    doc.Styles[-1].Font.Name = letterFont;
+                FormatPreset preset = PresetService.Current.GetActivePreset();
+                doc.Styles[-1].Font.NameFarEast = preset.BodyText.Name;
+                if (!string.IsNullOrEmpty(preset.LatinFontName))
+                {
+                    doc.Styles[-1].Font.NameAscii = preset.LatinFontName;
+                    doc.Styles[-1].Font.NameOther = preset.LatinFontName;
+                }
             }
             catch (Exception ex)
             {
@@ -175,8 +187,7 @@ namespace 公文排版
 
             try
             {
-                Properties.Settings.Default.Reset();
-                Properties.Settings.Default.Reload();
+                PresetService.Current.ResetActivePageMetrics();
             }
             catch (Exception ex)
             {
@@ -190,10 +201,7 @@ namespace 公文排版
         {
             try
             {
-                Microsoft.Office.Interop.Word.UndoRecord undo = WordApp.UndoRecord;
-                undo.StartCustomRecord("公文页面设置");
-                try { SetGWPage(); }
-                finally { undo.EndCustomRecord(); }
+                WordTransaction.Run(WordApp, "公文页面设置", delegate { SetGWPage(); });
                 return true;
             }
             catch (System.Runtime.InteropServices.COMException ex)
@@ -248,9 +256,15 @@ namespace 公文排版
             Cursor.Current = Cursors.WaitCursor;
             try
             {
-                // ApplySettings 内部已完成 WriteSetting
-                if (ApplySettings())
-                    this.Close();
+                if (!ApplySettings()) return;
+                IncludFonts(chkIncludeFonts.Checked);
+                WriteSetting();
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "保存设置时出错",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
             finally
             {

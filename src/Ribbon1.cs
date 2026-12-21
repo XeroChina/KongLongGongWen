@@ -6,6 +6,8 @@ using MSOffice = Microsoft.Office.Core;
 using Microsoft.Office.Tools.Ribbon;
 using System.Diagnostics;
 using System.IO;
+using 公文排版.Models;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -30,6 +32,11 @@ namespace 公文排版
         internal Font iniPageNumber;
 
         internal bool IsWps => wps.IndexOf("WPS", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        internal FormatPreset ActivePreset
+        {
+            get { return PresetService.Current.GetActivePreset(); }
+        }
 
         // ============ 功能区载入/关闭 ============
         private void Ribbon1_Load(object sender, RibbonUIEventArgs e)
@@ -194,19 +201,21 @@ namespace 公文排版
             }
         }
 
-        // ============ 字体配置 ============
-        private void ReadSetting()
+            // ============ 字体配置 ============
+        internal void ReadSetting()
         {
-            iniTitle = Properties.Settings.Default.公文标题;
-            iniTitle1 = Properties.Settings.Default.一级标题;
-            iniTitle2 = Properties.Settings.Default.二级标题;
-            iniTitle3 = Properties.Settings.Default.三级标题;
-            iniTitle4 = Properties.Settings.Default.四级标题;
-            iniNormal = Properties.Settings.Default.正文;
-            iniHead = Properties.Settings.Default.版头;
-            iniName = Properties.Settings.Default.签发人姓名;
-            iniFoot = Properties.Settings.Default.版记;
-            iniPageNumber = Properties.Settings.Default.页码;
+            FormatPreset preset = ActivePreset;
+
+            iniTitle = preset.DocTitle.ToDrawingFont();
+            iniTitle1 = preset.Heading1.ToDrawingFont();
+            iniTitle2 = preset.Heading2.ToDrawingFont();
+            iniTitle3 = preset.Heading3.ToDrawingFont();
+            iniTitle4 = preset.Heading4.ToDrawingFont();
+            iniNormal = preset.BodyText.ToDrawingFont();
+            iniHead = preset.HeaderElement.ToDrawingFont();
+            iniName = preset.SignerName.ToDrawingFont();
+            iniFoot = preset.BanjiText.ToDrawingFont();
+            iniPageNumber = preset.PageNumber.ToDrawingFont();
 
             iniTitle = FormatFontSize(iniTitle);
             iniTitle1 = FormatFontSize(iniTitle1);
@@ -219,11 +228,33 @@ namespace 公文排版
             iniFoot = FormatFontSize(iniFoot);
             iniPageNumber = FormatFontSize(iniPageNumber);
 
-            btnTitleHei.SuperTip = "设置公文大标题,规范为二号,小标宋.\r\n\r\n当前字体为:" + (iniTitle?.Name ?? "未设置");
-            btnNormal.SuperTip = "设置所选文字为正文格式,规范为三号,仿宋.\r\n\r\n当前字体为:" + (iniNormal?.Name ?? "未设置");
-            btnHead.ScreenTip = "设置所选文字为: " + (iniHead?.Name ?? "?") + " " + (iniHead?.Size ?? 0) + "pt";
-            btnName.ScreenTip = "设置所选文字为: " + (iniName?.Name ?? "?") + " " + (iniName?.Size ?? 0) + "pt";
-            btnFoot.ScreenTip = "设置所选文字为: " + (iniFoot?.Name ?? "?") + " " + (iniFoot?.Size ?? 0) + "pt";
+            string modeLabel = preset.NumberingMode == TitleNumberingMode.WordList ? "Word自动编号" : "纯文本序号";
+            btnTitleHei.SuperTip = "设置公文大标题，规范为二号方正小标宋简体，居中。\r\n\r\n当前方案：" + preset.DisplayName + "\r\n当前字体：" + (iniTitle != null ? iniTitle.Name : "未设置");
+            btnNormal.SuperTip = "设置所选段落为公文正文（首行缩进2字符、两端对齐、固定行距、保留西文 Times New Roman）。\r\n\r\n当前方案：" + preset.DisplayName + "\r\n当前字体：" + (iniNormal != null ? iniNormal.Name : "未设置") + " " + (iniNormal != null ? iniNormal.SizeInPoints.ToString() : "") + "pt";
+            btnHead.ScreenTip = "设置所选文字为: " + (iniHead != null ? iniHead.Name : "?") + " " + (iniHead != null ? iniHead.SizeInPoints : 0) + "pt";
+            btnName.ScreenTip = "设置所选文字为: " + (iniName != null ? iniName.Name : "?") + " " + (iniName != null ? iniName.SizeInPoints : 0) + "pt";
+            btnFoot.ScreenTip = "设置所选文字为: " + (iniFoot != null ? iniFoot.Name : "?") + " " + (iniFoot != null ? iniFoot.SizeInPoints : 0) + "pt";
+
+            if (mnuPreset != null)
+            {
+                mnuPreset.SuperTip = "当前方案：" + preset.DisplayName + "\r\n序号模式：" + modeLabel;
+            }
+            if (btnPresetAgency != null)
+            {
+                btnPresetAgency.Label = string.Equals(preset.Id, FormatPreset.AgencyPracticeId, StringComparison.OrdinalIgnoreCase)
+                    ? "✓ 机关实务版（二/三级加粗）"
+                    : "机关实务版（二/三级加粗）";
+            }
+            if (btnPresetStrict != null)
+            {
+                btnPresetStrict.Label = string.Equals(preset.Id, FormatPreset.Gb9704StrictId, StringComparison.OrdinalIgnoreCase)
+                    ? "✓ GB/T 9704 严格版（不加粗）"
+                    : "GB/T 9704 严格版（不加粗）";
+            }
+            if (btnToggleNumberMode != null)
+            {
+                btnToggleNumberMode.Label = "序号模式：" + modeLabel + "（点击切换）";
+            }
 
             mnuScript.Items.Clear();
             if (Properties.Settings.Default.VBA历史 == null)
@@ -246,12 +277,8 @@ namespace 公文排版
         private Font FormatFontSize(Font font)
         {
             if (font == null) return null;
-            string fontName = font.Name;
-            float sfs = font.SizeInPoints;
-            if (Math.Abs(sfs - 10.5f) < 0.01f)
-                return new Font(fontName, 10.5f, font.Style);
-            sfs = (float)Math.Round(sfs);
-            return new Font(fontName, sfs, font.Style);
+            float normalized = PresetService.NormalizePointSize(font.SizeInPoints);
+            return new Font(font.Name, normalized, font.Style, GraphicsUnit.Point);
         }
 
         internal string GetDllPath()

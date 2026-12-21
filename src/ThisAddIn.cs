@@ -141,6 +141,9 @@ namespace 公文排版
             rb.mnuTitle4.Enabled = enable;
 
             rb.btnTitleHei.Enabled = enable;
+            rb.btnInlineHeading.Enabled = enable;
+            rb.mnuPreset.Enabled = true;
+            rb.mnuCharMarks.Enabled = enable;
             rb.btnUnderDot.Enabled = enable;
             rb.buttonGroup1.Enabled = enable;
             rb.cobFonts.Enabled = enable;

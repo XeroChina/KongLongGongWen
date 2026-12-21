@@ -4,6 +4,8 @@ using System.Drawing.Text;
 using System.Windows.Forms;
 using System.Diagnostics;
 using System.Drawing;
+using 公文排版.Models;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -80,9 +82,9 @@ namespace 公文排版
                 LoadFont(cobFont2);
                 LoadFont(cobFont1);
 
-                string letterFont = Properties.Settings.Default.英文字体;
+                string letterFont = PresetService.Current.GetActivePreset().LatinFontName;
                 if (!string.IsNullOrEmpty(letterFont)) cobLetter.Text = letterFont;
-                string numberFont = Properties.Settings.Default.数字字体;
+                string numberFont = PresetService.Current.GetActivePreset().NumberFontName;
                 if (!string.IsNullOrEmpty(numberFont)) cobNumber.Text = numberFont;
             }
             catch (Exception ex)
@@ -115,12 +117,13 @@ namespace 公文排版
             if (WordApp == null) return;
             try
             {
-                string status = "";
+                string oldFont = cobFont1.Text != null ? cobFont1.Text.Trim() : string.Empty;
+                string newFont = cobFont2.Text != null ? cobFont2.Text.Trim() : string.Empty;
+                string numFont = cobNumber.Text != null ? cobNumber.Text.Trim() : string.Empty;
+                string letterFont = cobLetter.Text != null ? cobLetter.Text.Trim() : string.Empty;
 
                 if (chkboxFont.Checked)
                 {
-                    string oldFont = cobFont1.Text?.Trim();
-                    string newFont = cobFont2.Text?.Trim();
                     if (string.IsNullOrEmpty(oldFont))
                     {
                         MessageBox.Show("请选择或者输入被替换字体的名称!", this.Text);
@@ -131,62 +134,51 @@ namespace 公文排版
                         MessageBox.Show("请选择或者输入要替换字体的名称!", this.Text);
                         return;
                     }
-
-                    WordApp.Selection.Find.ClearFormatting();
-                    WordApp.Selection.Find.Replacement.ClearFormatting();
-
-                    WordApp.Selection.Find.Text = "";
-                    WordApp.Selection.Find.Replacement.Text = "";
-                    WordApp.Selection.Find.Forward = true;
-                    WordApp.Selection.Find.Wrap = WdFindWrap.wdFindContinue;
-                    WordApp.Selection.Find.Format = true;
-                    WordApp.Selection.Find.MatchByte = true;
-                    WordApp.Selection.Find.MatchCase = false;
-                    WordApp.Selection.Find.MatchWholeWord = false;
-                    WordApp.Selection.Find.CorrectHangulEndings = false;
-                    WordApp.Selection.Find.HanjaPhoneticHangul = false;
-                    WordApp.Selection.Find.MatchWildcards = false;
-                    WordApp.Selection.Find.MatchSoundsLike = false;
-                    WordApp.Selection.Find.MatchAllWordForms = false;
-
-                    WordApp.Selection.Find.Font.Name = oldFont;
-                    WordApp.Selection.Find.Replacement.Font.Name = newFont;
-
-                    WordApp.Selection.Find.Execute(Replace: WdReplace.wdReplaceAll);
-
-                    WordApp.Selection.Find.ClearFormatting();
-                    WordApp.Selection.Find.Replacement.ClearFormatting();
-                    status = oldFont + "已改为:" + newFont;
+                }
+                if (chkNumber.Checked && string.IsNullOrEmpty(numFont))
+                {
+                    MessageBox.Show("未指定数字字体!", this.Text);
+                    return;
+                }
+                if (chkLetter.Checked && string.IsNullOrEmpty(letterFont))
+                {
+                    MessageBox.Show("未指定字母字体!", this.Text);
+                    return;
                 }
 
-                if (chkNumber.Checked)
+                string status = string.Empty;
+                WordTransaction.Run(WordApp, "公文:字体更改", delegate
                 {
-                    string f = cobNumber.Text?.Trim();
-                    if (string.IsNullOrEmpty(f))
+                    Document doc = WordApp.ActiveDocument;
+                    if (chkboxFont.Checked)
                     {
-                        MessageBox.Show("未指定数字字体!", this.Text);
-                        return;
+                        FontAuditService.ReplaceFont(doc, oldFont, newFont, false, true, 0f);
+                        status = oldFont + " 已改为: " + newFont;
                     }
-                    ChangeFont("^#", f);
-                    Properties.Settings.Default.数字字体 = f;
-                    status += " 数字字体改为:" + f;
-                }
 
-                if (chkLetter.Checked)
-                {
-                    string f = cobLetter.Text?.Trim();
-                    if (string.IsNullOrEmpty(f))
+                    FormatPreset preset = PresetService.Current.GetActivePreset();
+                    if (chkNumber.Checked)
                     {
-                        MessageBox.Show("未指定字母字体!", this.Text);
-                        return;
+                        FontAuditService.ReplaceAsciiCharTypeFont(doc, "^#", numFont, true);
+                        preset.NumberFontName = numFont;
+                        status += " 数字字体改为: " + numFont;
                     }
-                    ChangeFont("^$", f);
-                    Properties.Settings.Default.英文字体 = f;
-                    status += " 字母字体改为:" + f;
+
+                    if (chkLetter.Checked)
+                    {
+                        FontAuditService.ReplaceAsciiCharTypeFont(doc, "^$", letterFont, true);
+                        preset.LatinFontName = letterFont;
+                        status += " 字母字体改为: " + letterFont;
+                    }
+                });
+
+                PresetService.Current.Save();
+                if (Globals.Ribbons.Ribbon1 != null)
+                {
+                    Globals.Ribbons.Ribbon1.ReadSetting();
                 }
 
                 WordApp.StatusBar = status;
-                Properties.Settings.Default.Save();
                 this.Close();
             }
             catch (Exception ex)

@@ -1,0 +1,18 @@
+# Build outputs
+src/bin/
+src/obj/
+bin/
+obj/
+dist/
+packages/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Signing secrets
+*.pfx
+*.snk
+*.key

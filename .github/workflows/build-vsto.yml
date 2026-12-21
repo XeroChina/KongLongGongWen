@@ -1,0 +1,80 @@
+name: Build Word VSTO Add-in
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Prepare signing certificate
+        shell: pwsh
+        env:
+          SIGN_CERT_BASE64: ${{ secrets.SIGN_CERT_BASE64 }}
+          SIGN_CERT_PASSWORD: ${{ secrets.SIGN_CERT_PASSWORD }}
+        run: |
+          New-Item -ItemType Directory -Force -Path "dist" | Out-Null
+          if (-not [string]::IsNullOrWhiteSpace($env:SIGN_CERT_BASE64)) {
+            Write-Host "Using certificate from GitHub Secrets..."
+            $pfxPath = Join-Path $env:RUNNER_TEMP "sign.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:SIGN_CERT_BASE64))
+            $secPwd = ConvertTo-SecureString -String $env:SIGN_CERT_PASSWORD -Force -AsPlainText
+            $cert = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation "Cert:\CurrentUser\My" -Password $secPwd -Exportable
+            Export-Certificate -Cert $cert -FilePath "dist\KongLongGongWen.cer" -Type CERT | Out-Null
+            Remove-Item -Path $pfxPath -Force -ErrorAction SilentlyContinue
+            "CERT_THUMBPRINT=$($cert.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            "CERT_FILE_NAME=KongLongGongWen.cer" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          } else {
+            Write-Host "No SIGN_CERT_BASE64 secret configured; generating self-signed dev certificate..."
+            $cert = New-SelfSignedCertificate `
+              -Type CodeSigningCert `
+              -Subject "CN=KongLongGongWen Dev" `
+              -CertStoreLocation "Cert:\CurrentUser\My" `
+              -NotAfter (Get-Date).AddYears(3)
+            Export-Certificate -Cert $cert -FilePath "dist\KongLongGongWen-Dev.cer" -Type CERT | Out-Null
+            "CERT_THUMBPRINT=$($cert.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            "CERT_FILE_NAME=KongLongGongWen-Dev.cer" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+
+      - name: Build VSTO Add-in (Release)
+        shell: pwsh
+        run: |
+          msbuild "src\公文排版.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /p:SignManifests=true /p:ManifestCertificateThumbprint="$env:CERT_THUMBPRINT" /p:SignAssembly=false /v:minimal
+
+      - name: Package build artifacts
+        shell: pwsh
+        run: |
+          Copy-Item -Path "src\bin\Release\*" -Destination "dist\" -Recurse -Force
+          $guide = @(
+            "小恐龙公文排版助手（KongLongGongWen）Word 插件安装说明",
+            "============================================================",
+            "",
+            "1. 解压本压缩包到任意固定目录（例如 D:\Tools\KongLongGongWen）。",
+            "2. 如首次使用自签名测试证书，请先以管理员身份安装证书 $env:CERT_FILE_NAME：",
+            "   - 双击 .cer -> 安装证书 -> 本地计算机 -> 将所有的证书都放入下列存储：",
+            "     分别导入到「受信任的根证书颁发机构」和「受信任的发布者」。",
+            "3. 关闭 Microsoft Word，双击目录中的「公文排版.vsto」完成安装。",
+            "4. 重新打开 Microsoft Word，在顶部菜单栏查看「公文」选项卡。"
+          ) -join "`r`n"
+          [IO.File]::WriteAllText((Join-Path $PWD "dist\安装说明.txt"), $guide, [System.Text.Encoding]::UTF8)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KongLongGongWen-WordAddIn
+          path: dist/
+          retention-days: 30

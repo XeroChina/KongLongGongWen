@@ -112,6 +112,14 @@ namespace 公文排版
             this.mnuTitle1 = this.Factory.CreateRibbonMenu();
             this.mnuTitle2 = this.Factory.CreateRibbonMenu();
             this.buttonGroup2 = this.Factory.CreateRibbonButtonGroup();
+            this.btnInlineHeading = this.Factory.CreateRibbonButton();
+            this.mnuPreset = this.Factory.CreateRibbonMenu();
+            this.btnPresetAgency = this.Factory.CreateRibbonButton();
+            this.btnPresetStrict = this.Factory.CreateRibbonButton();
+            this.sepPreset1 = this.Factory.CreateRibbonSeparator();
+            this.btnToggleNumberMode = this.Factory.CreateRibbonButton();
+            this.btnFontCheck = this.Factory.CreateRibbonButton();
+            this.mnuCharMarks = this.Factory.CreateRibbonMenu();
             this.btnUnderDot = this.Factory.CreateRibbonToggleButton();
             this.btnHideFont = this.Factory.CreateRibbonToggleButton();
             this.separator3 = this.Factory.CreateRibbonSeparator();
@@ -120,8 +128,12 @@ namespace 公文排版
             this.glyFont = this.Factory.CreateRibbonGallery();
             this.btnFontFSgb2312 = this.Factory.CreateRibbonButton();
             this.btnFontFS = this.Factory.CreateRibbonButton();
+            this.btnFontFZFS2FS = this.Factory.CreateRibbonButton();
+            this.btnFontFS2FZFS = this.Factory.CreateRibbonButton();
             this.btnFontKTgb2312 = this.Factory.CreateRibbonButton();
             this.btnFontKT = this.Factory.CreateRibbonButton();
+            this.btnFontFZKT2KT = this.Factory.CreateRibbonButton();
+            this.btnFontKT2FZKT = this.Factory.CreateRibbonButton();
             this.btnFontBS2HT = this.Factory.CreateRibbonButton();
             this.btnFontHT2BS = this.Factory.CreateRibbonButton();
             this.btnFontChangeDialog = this.Factory.CreateRibbonButton();
@@ -529,17 +541,86 @@ namespace 公文排版
             this.mnuTitle2.Dynamic = true;
             this.mnuTitle2.Image = global::公文排版.Properties.Resources._2;
             this.mnuTitle2.KeyTip = "2";
-            this.mnuTitle2.Label = "标题(一)";
+            this.mnuTitle2.Label = "标题（一）";
             this.mnuTitle2.Name = "mnuTitle2";
             this.mnuTitle2.OfficeImageId = "_2";
-            this.mnuTitle2.ScreenTip = "选中文字时,设置标题序号和字体格式;  未选中文字时,只设置标题序号,不设置字体格式.";
+            this.mnuTitle2.ScreenTip = "按当前序号模式设置二级标题（默认纯文本序号+首行缩进2字符，保留导航大纲级别）。";
             this.mnuTitle2.ShowImage = true;
             // 
             // buttonGroup2
             // 
-            this.buttonGroup2.Items.Add(this.btnUnderDot);
-            this.buttonGroup2.Items.Add(this.btnHideFont);
+            this.buttonGroup2.Items.Add(this.btnInlineHeading);
+            this.buttonGroup2.Items.Add(this.mnuPreset);
             this.buttonGroup2.Name = "buttonGroup2";
+            // 
+            // btnInlineHeading
+            // 
+            this.btnInlineHeading.Label = "段内标题";
+            this.btnInlineHeading.Name = "btnInlineHeading";
+            this.btnInlineHeading.OfficeImageId = "Bold";
+            this.btnInlineHeading.ScreenTip = "段内标题（句号前）";
+            this.btnInlineHeading.ShowImage = true;
+            this.btnInlineHeading.ShowLabel = true;
+            this.btnInlineHeading.SuperTip = "仅将段落首个中文句号及之前文字套用对应标题字体（默认三级），句号后保持正文仿宋不加粗。";
+            this.btnInlineHeading.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnInlineHeading_Click);
+            // 
+            // mnuPreset
+            // 
+            this.mnuPreset.Items.Add(this.btnPresetAgency);
+            this.mnuPreset.Items.Add(this.btnPresetStrict);
+            this.mnuPreset.Items.Add(this.sepPreset1);
+            this.mnuPreset.Items.Add(this.btnToggleNumberMode);
+            this.mnuPreset.Items.Add(this.btnFontCheck);
+            this.mnuPreset.Label = "方案";
+            this.mnuPreset.Name = "mnuPreset";
+            this.mnuPreset.OfficeImageId = "QuickStylesSets";
+            this.mnuPreset.ScreenTip = "切换公文排版方案与序号模式";
+            this.mnuPreset.ShowImage = true;
+            // 
+            // btnPresetAgency
+            // 
+            this.btnPresetAgency.Label = "✓ 机关实务版（二/三级加粗）";
+            this.btnPresetAgency.Name = "btnPresetAgency";
+            this.btnPresetAgency.ScreenTip = "二级楷体加粗、三级仿宋加粗（默认）";
+            this.btnPresetAgency.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnPresetAgency_Click);
+            // 
+            // btnPresetStrict
+            // 
+            this.btnPresetStrict.Label = "GB/T 9704 严格版（不加粗）";
+            this.btnPresetStrict.Name = "btnPresetStrict";
+            this.btnPresetStrict.ScreenTip = "严格按 GB/T 9704—2012 条款 7.3.3 原文（二/三级不加粗）";
+            this.btnPresetStrict.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnPresetStrict_Click);
+            // 
+            // sepPreset1
+            // 
+            this.sepPreset1.Name = "sepPreset1";
+            // 
+            // btnToggleNumberMode
+            // 
+            this.btnToggleNumberMode.Label = "序号模式：纯文本序号（点击切换）";
+            this.btnToggleNumberMode.Name = "btnToggleNumberMode";
+            this.btnToggleNumberMode.ScreenTip = "在纯文本序号（推荐）与 Word 自动编号之间切换";
+            this.btnToggleNumberMode.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnToggleNumberMode_Click);
+            // 
+            // btnFontCheck
+            // 
+            this.btnFontCheck.Label = "检测本机公文字体...";
+            this.btnFontCheck.Name = "btnFontCheck";
+            this.btnFontCheck.OfficeImageId = "FontsReplaceFonts";
+            this.btnFontCheck.ScreenTip = "检查当前方案所需公文字体是否已在本机安装";
+            this.btnFontCheck.ShowImage = true;
+            this.btnFontCheck.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnFontCheck_Click);
+            // 
+            // mnuCharMarks
+            // 
+            this.mnuCharMarks.Items.Add(this.btnUnderDot);
+            this.mnuCharMarks.Items.Add(this.btnHideFont);
+            this.mnuCharMarks.Label = "字符标记";
+            this.mnuCharMarks.Name = "mnuCharMarks";
+            this.mnuCharMarks.OfficeImageId = "FontColorPicker";
+            this.mnuCharMarks.ScreenTip = "低频字符标记（着重号、隐藏文字）";
+            this.mnuCharMarks.ShowImage = true;
+            this.mnuCharMarks.SuperTip = "已从核心文字格式区移至此处，避免误触隐藏文字导致打印漏字。";
             // 
             // btnUnderDot
             // 
@@ -550,7 +631,7 @@ namespace 公文排版
             this.btnUnderDot.OfficeImageId = "E";
             this.btnUnderDot.ScreenTip = "给选定文字加着重号";
             this.btnUnderDot.ShowImage = true;
-            this.btnUnderDot.ShowLabel = false;
+            this.btnUnderDot.ShowLabel = true;
             this.btnUnderDot.SuperTip = "给选定文字加着重号,这是中文排版特有的一项格式,通常意味该段文字很重要.";
             this.btnUnderDot.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnUnderDot_Click);
             // 
@@ -558,13 +639,13 @@ namespace 公文排版
             // 
             this.btnHideFont.Image = global::公文排版.Properties.Resources.H;
             this.btnHideFont.KeyTip = "H";
-            this.btnHideFont.Label = "隐藏";
+            this.btnHideFont.Label = "隐藏文字（慎用）";
             this.btnHideFont.Name = "btnHideFont";
             this.btnHideFont.OfficeImageId = "H";
             this.btnHideFont.ScreenTip = "隐藏选定文字";
             this.btnHideFont.ShowImage = true;
-            this.btnHideFont.ShowLabel = false;
-            this.btnHideFont.SuperTip = "文字设为隐藏格式后,选项设置-打印,可以选择是否打印隐藏文字.适用于试卷或者不需要打印的文字.";
+            this.btnHideFont.ShowLabel = true;
+            this.btnHideFont.SuperTip = "非国标公文元素，设为隐藏后打印默认不输出，仅适用于特殊草稿或试卷。";
             this.btnHideFont.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHideFont_Click);
             // 
             // separator3
@@ -579,7 +660,7 @@ namespace 公文排版
             this.mnuTitle3.Label = "标题1.";
             this.mnuTitle3.Name = "mnuTitle3";
             this.mnuTitle3.OfficeImageId = "_3";
-            this.mnuTitle3.ScreenTip = "选中文字时,设置标题序号和字体格式;  未选中文字时,只设置标题序号,不设置字体格式.";
+            this.mnuTitle3.ScreenTip = "按当前序号模式设置三级标题（严格半角下脚点'.'+首行缩进2字符，支持段内句号前标题）。";
             this.mnuTitle3.ShowImage = true;
             // 
             // mnuTitle4
@@ -587,25 +668,29 @@ namespace 公文排版
             this.mnuTitle4.Dynamic = true;
             this.mnuTitle4.Image = global::公文排版.Properties.Resources._4;
             this.mnuTitle4.KeyTip = "4";
-            this.mnuTitle4.Label = "标题(1)";
+            this.mnuTitle4.Label = "标题（1）";
             this.mnuTitle4.Name = "mnuTitle4";
             this.mnuTitle4.OfficeImageId = "_4";
-            this.mnuTitle4.ScreenTip = "选中文字时,设置标题序号和字体格式;  未选中文字时,只设置标题序号,不设置字体格式.";
+            this.mnuTitle4.ScreenTip = "按当前序号模式设置四级标题（全角括号+首行缩进2字符，支持段内句号前标题）。";
             this.mnuTitle4.ShowImage = true;
             // 
             // glyFont
             // 
             this.glyFont.Buttons.Add(this.btnFontFSgb2312);
             this.glyFont.Buttons.Add(this.btnFontFS);
+            this.glyFont.Buttons.Add(this.btnFontFZFS2FS);
+            this.glyFont.Buttons.Add(this.btnFontFS2FZFS);
             this.glyFont.Buttons.Add(this.btnFontKTgb2312);
             this.glyFont.Buttons.Add(this.btnFontKT);
+            this.glyFont.Buttons.Add(this.btnFontFZKT2KT);
+            this.glyFont.Buttons.Add(this.btnFontKT2FZKT);
             this.glyFont.Buttons.Add(this.btnFontBS2HT);
             this.glyFont.Buttons.Add(this.btnFontHT2BS);
             this.glyFont.Buttons.Add(this.btnFontChangeDialog);
             this.glyFont.Label = "字体更改";
             this.glyFont.Name = "glyFont";
             this.glyFont.OfficeImageId = "FontsReplaceFonts";
-            this.glyFont.ScreenTip = "字体替换";
+            this.glyFont.ScreenTip = "字体替换（含页眉页脚与文本框）";
             this.glyFont.ShowImage = true;
             // 
             // btnFontFSgb2312
@@ -622,6 +707,20 @@ namespace 公文排版
             this.btnFontFS.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
             this.btnFontFS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFS_Click);
             // 
+            // btnFontFZFS2FS
+            // 
+            this.btnFontFZFS2FS.Label = "方正仿宋_GBK=>仿宋";
+            this.btnFontFZFS2FS.Name = "btnFontFZFS2FS";
+            this.btnFontFZFS2FS.ScreenTip = "将方正仿宋_GBK 替换为仿宋（含页眉页脚与文本框）";
+            this.btnFontFZFS2FS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFZFS2FS_Click);
+            // 
+            // btnFontFS2FZFS
+            // 
+            this.btnFontFS2FZFS.Label = "仿宋=>方正仿宋_GBK";
+            this.btnFontFS2FZFS.Name = "btnFontFS2FZFS";
+            this.btnFontFS2FZFS.ScreenTip = "将仿宋替换为方正仿宋_GBK（含页眉页脚与文本框）";
+            this.btnFontFS2FZFS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFS2FZFS_Click);
+            // 
             // btnFontKTgb2312
             // 
             this.btnFontKTgb2312.Label = "楷体GB2312=>楷体";
@@ -636,6 +735,20 @@ namespace 公文排版
             this.btnFontKT.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
             this.btnFontKT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontKT_Click);
             // 
+            // btnFontFZKT2KT
+            // 
+            this.btnFontFZKT2KT.Label = "方正楷体_GBK=>楷体";
+            this.btnFontFZKT2KT.Name = "btnFontFZKT2KT";
+            this.btnFontFZKT2KT.ScreenTip = "将方正楷体_GBK 替换为楷体（含页眉页脚与文本框）";
+            this.btnFontFZKT2KT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFZKT2KT_Click);
+            // 
+            // btnFontKT2FZKT
+            // 
+            this.btnFontKT2FZKT.Label = "楷体=>方正楷体_GBK";
+            this.btnFontKT2FZKT.Name = "btnFontKT2FZKT";
+            this.btnFontKT2FZKT.ScreenTip = "将楷体替换为方正楷体_GBK（含页眉页脚与文本框）";
+            this.btnFontKT2FZKT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontKT2FZKT_Click);
+            // 
             // btnFontBS2HT
             // 
             this.btnFontBS2HT.Label = "方正小标宋=>黑体";
@@ -645,9 +758,9 @@ namespace 公文排版
             // 
             // btnFontHT2BS
             // 
-            this.btnFontHT2BS.Label = "黑体=>方正小标宋_GBK";
+            this.btnFontHT2BS.Label = "二号黑体=>方正小标宋";
             this.btnFontHT2BS.Name = "btnFontHT2BS";
-            this.btnFontHT2BS.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
+            this.btnFontHT2BS.ScreenTip = "仅替换二号及以上黑体主标题，自动保护三号一级标题不被误伤";
             this.btnFontHT2BS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontHT2BS_Click);
             // 
             // btnFontChangeDialog
@@ -1093,6 +1206,7 @@ namespace 公文排版
             this.group6.Items.Add(this.glyBak);
             this.group6.Items.Add(this.btnProtectDoc);
             this.group6.Items.Add(this.glyPassword);
+            this.group6.Items.Add(this.mnuCharMarks);
             this.group6.Items.Add(this.buttonGroup1);
             this.group6.Label = "其他";
             this.group6.Name = "group6";
@@ -1608,6 +1722,14 @@ namespace 公文排版
         internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton btnUnderDot;
         internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton btnHideFont;
         internal Microsoft.Office.Tools.Ribbon.RibbonButtonGroup buttonGroup2;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnInlineHeading;
+        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuPreset;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnPresetAgency;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnPresetStrict;
+        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator sepPreset1;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnToggleNumberMode;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnFontCheck;
+        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuCharMarks;
         internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator3;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatDelSelectSpace;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatAddSpace;
@@ -1629,8 +1751,12 @@ namespace 公文排版
         internal Microsoft.Office.Tools.Ribbon.RibbonGallery glyFont;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFSgb2312;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFS;
+        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFZFS2FS;
+        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFS2FZFS;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontKTgb2312;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontKT;
+        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFZKT2KT;
+        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontKT2FZKT;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontBS2HT;
         private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontHT2BS;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHelp;
