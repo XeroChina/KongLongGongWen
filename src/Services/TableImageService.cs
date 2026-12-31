@@ -643,8 +643,8 @@ namespace 公文排版.Services
                 SetBorder(borders, MSWord.WdBorderType.wdBorderBottom, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth100pt);
                 SetBorder(borders, MSWord.WdBorderType.wdBorderLeft, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth100pt);
                 SetBorder(borders, MSWord.WdBorderType.wdBorderRight, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth100pt);
-                SetBorder(borders, MSWord.WdBorderType.wdBorderInsideHorizontal, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth050pt);
-                SetBorder(borders, MSWord.WdBorderType.wdBorderInsideVertical, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth050pt);
+                SetBorder(borders, MSWord.WdBorderType.wdBorderHorizontal, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth050pt);
+                SetBorder(borders, MSWord.WdBorderType.wdBorderVertical, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth050pt);
             }
             else
             {
@@ -653,8 +653,8 @@ namespace 公文排版.Services
                 SetBorder(borders, MSWord.WdBorderType.wdBorderBottom, MSWord.WdLineStyle.wdLineStyleSingle, MSWord.WdLineWidth.wdLineWidth150pt);
                 SetBorder(borders, MSWord.WdBorderType.wdBorderLeft, MSWord.WdLineStyle.wdLineStyleNone, MSWord.WdLineWidth.wdLineWidth050pt);
                 SetBorder(borders, MSWord.WdBorderType.wdBorderRight, MSWord.WdLineStyle.wdLineStyleNone, MSWord.WdLineWidth.wdLineWidth050pt);
-                SetBorder(borders, MSWord.WdBorderType.wdBorderInsideHorizontal, MSWord.WdLineStyle.wdLineStyleNone, MSWord.WdLineWidth.wdLineWidth050pt);
-                SetBorder(borders, MSWord.WdBorderType.wdBorderInsideVertical, MSWord.WdLineStyle.wdLineStyleNone, MSWord.WdLineWidth.wdLineWidth050pt);
+                SetBorder(borders, MSWord.WdBorderType.wdBorderHorizontal, MSWord.WdLineStyle.wdLineStyleNone, MSWord.WdLineWidth.wdLineWidth050pt);
+                SetBorder(borders, MSWord.WdBorderType.wdBorderVertical, MSWord.WdLineStyle.wdLineStyleNone, MSWord.WdLineWidth.wdLineWidth050pt);
 
                 ApplyHeaderBottomBorder(table);
             }
