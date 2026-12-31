@@ -891,4 +891,12 @@ namespace 公文排版
         internal RibbonButton btnXkonglong;
         internal RibbonButton btnEmail;
     }
+
+    partial class ThisRibbonCollection
+    {
+        internal Ribbon1 Ribbon1
+        {
+            get { return this.GetRibbon<Ribbon1>(); }
+        }
+    }
 }
