@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows.Forms;
 using MSWord = Microsoft.Office.Interop.Word;
 using Microsoft.Office.Tools.Ribbon;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -160,7 +161,12 @@ namespace 公文排版
         private void BtnSaveAsJPG_Click(object sender, RibbonControlEventArgs e)
         {
             float dpi = 150;
-            try { dpi = Properties.Settings.Default.DPI; } catch { }
+            try
+            {
+                float configuredDpi = PresetService.Current.GetAppPreferences().ExportDpi;
+                if (configuredDpi > 0f) dpi = configuredDpi;
+            }
+            catch { }
 
             if (!EnsureDocumentSaved("生成JPG副本提示")) return;
             try
@@ -271,6 +277,26 @@ namespace 公文排版
         private void GlyBak_ItemsLoading(object sender, RibbonControlEventArgs e)
         {
             // WPS 下如需动态图标可在此处理
+        }
+
+        private void btnPrintDirect_Click(object sender, RibbonControlEventArgs e)
+        {
+            QuickToolsService.PrintAll(WordApp);
+        }
+
+        private void btnPrintCurrentPage_Click(object sender, RibbonControlEventArgs e)
+        {
+            QuickToolsService.PrintCurrentPage(WordApp);
+        }
+
+        private void btnPrintOdd_Click(object sender, RibbonControlEventArgs e)
+        {
+            QuickToolsService.PrintOddPages(WordApp);
+        }
+
+        private void btnPrintEven_Click(object sender, RibbonControlEventArgs e)
+        {
+            QuickToolsService.PrintEvenPages(WordApp);
         }
     }
 }

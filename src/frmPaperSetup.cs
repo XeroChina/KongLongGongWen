@@ -286,7 +286,7 @@ namespace 公文排版
         {
             try
             {
-                Process.Start(Properties.Settings.Default.帮助_页面设置);
+                Process.Start(PresetService.Current.GetAppPreferences().HelpUrls.PaperSetupHelp);
             }
             catch (System.ComponentModel.Win32Exception w)
             {

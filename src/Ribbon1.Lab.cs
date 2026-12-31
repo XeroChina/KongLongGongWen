@@ -8,19 +8,6 @@ namespace 公文排版
 {
     public partial class Ribbon1
     {
-        private void Button2_Click(object sender, RibbonControlEventArgs e)
-        {
-            clearVBA();
-        }
-
-        private void Button3_Click(object sender, RibbonControlEventArgs e)
-        {
-            WordApp.Selection.TypeText("===========所有内置对话框 ===========\r\n");
-            ShwoAllDialog();
-            WordApp.Selection.TypeText("===========所有任务面板 ===========\r\n");
-            ShowAllPanes();
-        }
-
         private void ShowAllNumber()
         {
             MSWord.ListTemplate myTemplate = WordApp.ActiveDocument.ListTemplates.Add();

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using Microsoft.Office.Tools.Ribbon;
 
 namespace 公文排版
@@ -25,7 +26,6 @@ namespace 公文排版
             if (disposing && (components != null))
             {
                 components.Dispose();
-                //sp.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -33,1784 +33,862 @@ namespace 公文排版
         #region 组件设计器生成的代码
 
         /// <summary>
-        /// 设计器支持所需的方法 - 不要修改
-        /// 使用代码编辑器修改此方法的内容。
+        /// CPAHelper 风格 7 组 3 行网格 Ribbon：每组 1 个大按钮 + N 列严格 3 行小按钮。
         /// </summary>
         private void InitializeComponent()
         {
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl1 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl2 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl1 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl3 = this.Factory.CreateRibbonDialogLauncher();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Ribbon1));
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl2 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl3 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl4 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl5 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl6 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl7 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl8 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl9 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl10 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl11 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl12 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl13 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl14 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl15 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl16 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl17 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl18 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl19 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl20 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl21 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl22 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl23 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl24 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl25 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl26 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl27 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl28 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl29 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl30 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl31 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl32 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl33 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl4 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl34 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl35 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl36 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDropDownItem ribbonDropDownItemImpl37 = this.Factory.CreateRibbonDropDownItem();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl5 = this.Factory.CreateRibbonDialogLauncher();
-            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl6 = this.Factory.CreateRibbonDialogLauncher();
+            RibbonDialogLauncher dlGroup1 = this.Factory.CreateRibbonDialogLauncher();
+            RibbonDialogLauncher dlGroup3 = this.Factory.CreateRibbonDialogLauncher();
+            RibbonDialogLauncher dlGroup6 = this.Factory.CreateRibbonDialogLauncher();
+            RibbonDialogLauncher dlGroup5 = this.Factory.CreateRibbonDialogLauncher();
+
             this.tabXKl = this.Factory.CreateRibbonTab();
+
+            // ==================== 组 1：版面 ====================
             this.group1 = this.Factory.CreateRibbonGroup();
-            this.btnPaper = this.Factory.CreateRibbonToggleButton();
-            this.btnInsert2 = this.Factory.CreateRibbonButton();
-            this.btnLeft = this.Factory.CreateRibbonButton();
-            this.btnHeadDelete = this.Factory.CreateRibbonButton();
-            this.btnHeadNoLine = this.Factory.CreateRibbonButton();
-            this.glyFormat = this.Factory.CreateRibbonGallery();
-            this.btnFormatFullLine = this.Factory.CreateRibbonButton();
-            this.btnFormatR2N = this.Factory.CreateRibbonButton();
-            this.btnFormatDelSpace = this.Factory.CreateRibbonButton();
-            this.btnFormatDelSelectSpace = this.Factory.CreateRibbonButton();
-            this.btnFormatDelEmptyLine = this.Factory.CreateRibbonButton();
-            this.btnFormatDelSelectEmptyLine = this.Factory.CreateRibbonButton();
-            this.btnFormatDelGraphic = this.Factory.CreateRibbonButton();
-            this.btnFormatRemoveURL = this.Factory.CreateRibbonButton();
-            this.btnFormatAddSpace = this.Factory.CreateRibbonButton();
-            this.btnFormatE2C = this.Factory.CreateRibbonButton();
-            this.btnFormatC2E = this.Factory.CreateRibbonButton();
-            this.btnFormatFrame2txt = this.Factory.CreateRibbonButton();
-            this.btnFormatParaPage = this.Factory.CreateRibbonButton();
-            this.group2 = this.Factory.CreateRibbonGroup();
-            this.btnTitleHei = this.Factory.CreateRibbonButton();
-            this.cobFonts = this.Factory.CreateRibbonComboBox();
-            this.group3 = this.Factory.CreateRibbonGroup();
-            this.btnNormal = this.Factory.CreateRibbonButton();
-            this.separator2 = this.Factory.CreateRibbonSeparator();
-            this.mnuTitle1 = this.Factory.CreateRibbonMenu();
-            this.mnuTitle2 = this.Factory.CreateRibbonMenu();
-            this.buttonGroup2 = this.Factory.CreateRibbonButtonGroup();
-            this.btnInlineHeading = this.Factory.CreateRibbonButton();
-            this.mnuPreset = this.Factory.CreateRibbonMenu();
-            this.btnPresetAgency = this.Factory.CreateRibbonButton();
-            this.btnPresetStrict = this.Factory.CreateRibbonButton();
-            this.sepPreset1 = this.Factory.CreateRibbonSeparator();
-            this.btnToggleNumberMode = this.Factory.CreateRibbonButton();
-            this.btnFontCheck = this.Factory.CreateRibbonButton();
-            this.mnuCharMarks = this.Factory.CreateRibbonMenu();
-            this.btnUnderDot = this.Factory.CreateRibbonToggleButton();
-            this.btnHideFont = this.Factory.CreateRibbonToggleButton();
-            this.separator3 = this.Factory.CreateRibbonSeparator();
-            this.mnuTitle3 = this.Factory.CreateRibbonMenu();
-            this.mnuTitle4 = this.Factory.CreateRibbonMenu();
-            this.glyFont = this.Factory.CreateRibbonGallery();
-            this.btnFontFSgb2312 = this.Factory.CreateRibbonButton();
-            this.btnFontFS = this.Factory.CreateRibbonButton();
-            this.btnFontFZFS2FS = this.Factory.CreateRibbonButton();
-            this.btnFontFS2FZFS = this.Factory.CreateRibbonButton();
-            this.btnFontKTgb2312 = this.Factory.CreateRibbonButton();
-            this.btnFontKT = this.Factory.CreateRibbonButton();
-            this.btnFontFZKT2KT = this.Factory.CreateRibbonButton();
-            this.btnFontKT2FZKT = this.Factory.CreateRibbonButton();
-            this.btnFontBS2HT = this.Factory.CreateRibbonButton();
-            this.btnFontHT2BS = this.Factory.CreateRibbonButton();
-            this.btnFontChangeDialog = this.Factory.CreateRibbonButton();
-            this.btnNum2Txt = this.Factory.CreateRibbonButton();
-            this.separator1 = this.Factory.CreateRibbonSeparator();
-            this.btnHead = this.Factory.CreateRibbonButton();
-            this.btnName = this.Factory.CreateRibbonButton();
-            this.btnFoot = this.Factory.CreateRibbonButton();
-            this.btnStyle = this.Factory.CreateRibbonSplitButton();
-            this.btnStyleR = this.Factory.CreateRibbonButton();
-            this.group4 = this.Factory.CreateRibbonGroup();
-            this.mnuInsertGWObject = this.Factory.CreateRibbonMenu();
-            this.btnHeadSingle = this.Factory.CreateRibbonButton();
-            this.btnHeadMulti = this.Factory.CreateRibbonButton();
-            this.separator5 = this.Factory.CreateRibbonSeparator();
-            this.btnLine1 = this.Factory.CreateRibbonButton();
-            this.btnLineH1 = this.Factory.CreateRibbonButton();
-            this.btnLineH2 = this.Factory.CreateRibbonButton();
-            this.btnBindLine = this.Factory.CreateRibbonButton();
-            this.separator6 = this.Factory.CreateRibbonSeparator();
-            this.btnFootSingle = this.Factory.CreateRibbonButton();
-            this.btnFootDouble = this.Factory.CreateRibbonButton();
-            this.btnDate = this.Factory.CreateRibbonButton();
-            this.btnInsertPaper = this.Factory.CreateRibbonButton();
-            this.glyFoot = this.Factory.CreateRibbonGallery();
-            this.btnNumberCenter = this.Factory.CreateRibbonButton();
-            this.btnNumberRight = this.Factory.CreateRibbonButton();
-            this.btnNumberOutside = this.Factory.CreateRibbonButton();
-            this.btnNumberOnLocation = this.Factory.CreateRibbonButton();
-            this.glySymbol = this.Factory.CreateRibbonGallery();
-            this.btnSymbol_zkh = this.Factory.CreateRibbonButton();
-            this.btnSymbol_hkh = this.Factory.CreateRibbonButton();
-            this.btnSymbol_index = this.Factory.CreateRibbonButton();
-            this.btnInsertSignPic = this.Factory.CreateRibbonSplitButton();
-            this.btnInsertSignPicLink = this.Factory.CreateRibbonButton();
-            this.btnInsertSignPicSave = this.Factory.CreateRibbonButton();
-            this.group6 = this.Factory.CreateRibbonGroup();
-            this.glyBak = this.Factory.CreateRibbonGallery();
-            this.btnSaveAsPDF = this.Factory.CreateRibbonButton();
-            this.btnSaveAsDoc = this.Factory.CreateRibbonButton();
-            this.btnSaveAsPic = this.Factory.CreateRibbonButton();
-            this.btnSaveAsJPG = this.Factory.CreateRibbonButton();
-            this.btnSaveAsPicAt = this.Factory.CreateRibbonButton();
-            this.btnProtectDoc = this.Factory.CreateRibbonToggleButton();
-            this.glyPassword = this.Factory.CreateRibbonGallery();
-            this.btnSetPW = this.Factory.CreateRibbonButton();
-            this.btnClearOpenPW = this.Factory.CreateRibbonButton();
-            this.btnClearProtectPW = this.Factory.CreateRibbonButton();
-            this.buttonGroup1 = this.Factory.CreateRibbonButtonGroup();
-            this.btnSpeak = this.Factory.CreateRibbonSplitButton();
-            this.btnSpeakOption = this.Factory.CreateRibbonButton();
-            this.group5 = this.Factory.CreateRibbonGroup();
-            this.btnAbout = this.Factory.CreateRibbonButton();
-            this.btnXkonglong = this.Factory.CreateRibbonButton();
-            this.btnHelp = this.Factory.CreateRibbonButton();
-            this.btnEmail = this.Factory.CreateRibbonButton();
-            this.groupTest = this.Factory.CreateRibbonGroup();
-            this.mnuSelect = this.Factory.CreateRibbonMenu();
-            this.btnSelectSharp = this.Factory.CreateRibbonButton();
-            this.btnSelectTables = this.Factory.CreateRibbonButton();
-            this.btnSelectCurrentPage = this.Factory.CreateRibbonButton();
-            this.btnSelectObject = this.Factory.CreateRibbonButton();
-            this.mnuConvert = this.Factory.CreateRibbonMenu();
-            this.mnuInLineSharp = this.Factory.CreateRibbonMenu();
-            this.btnSharp2OnText = this.Factory.CreateRibbonButton();
-            this.btnSharp2Wrapping = this.Factory.CreateRibbonButton();
-            this.btnSharp2TopBonttom = this.Factory.CreateRibbonButton();
-            this.btnSharp2Top = this.Factory.CreateRibbonButton();
-            this.btnVBA = this.Factory.CreateRibbonSplitButton();
-            this.btnClearVBA = this.Factory.CreateRibbonButton();
-            this.separator4 = this.Factory.CreateRibbonSeparator();
-            this.mnuVBA = this.Factory.CreateRibbonMenu();
-            this.mnuScript = this.Factory.CreateRibbonMenu();
-            this.btnAI = this.Factory.CreateRibbonMenu();
-            this.btnAI_Check = this.Factory.CreateRibbonButton();
-            this.button2 = this.Factory.CreateRibbonButton();
-            this.button3 = this.Factory.CreateRibbonButton();
-            this.button1 = this.Factory.CreateRibbonButton();
-            this.tabXKl.SuspendLayout();
-            this.group1.SuspendLayout();
-            this.group2.SuspendLayout();
-            this.group3.SuspendLayout();
-            this.buttonGroup2.SuspendLayout();
-            this.group4.SuspendLayout();
-            this.group6.SuspendLayout();
-            this.buttonGroup1.SuspendLayout();
-            this.group5.SuspendLayout();
-            this.groupTest.SuspendLayout();
-            this.SuspendLayout();
-            // 
-            // tabXKl
-            // 
-            this.tabXKl.Groups.Add(this.group1);
-            this.tabXKl.Groups.Add(this.group2);
-            this.tabXKl.Groups.Add(this.group3);
-            this.tabXKl.Groups.Add(this.group4);
-            this.tabXKl.Groups.Add(this.group6);
-            this.tabXKl.Groups.Add(this.group5);
-            this.tabXKl.Groups.Add(this.groupTest);
-            this.tabXKl.KeyTip = "XKL";
-            this.tabXKl.Label = "公文";
-            this.tabXKl.Name = "tabXKl";
-            // 
-            // group1
-            // 
-            ribbonDialogLauncherImpl1.ScreenTip = "打开页面设置对话框";
-            this.group1.DialogLauncher = ribbonDialogLauncherImpl1;
-            this.group1.Items.Add(this.btnPaper);
-            this.group1.Items.Add(this.btnInsert2);
-            this.group1.Items.Add(this.btnLeft);
-            this.group1.Items.Add(this.btnHeadDelete);
-            this.group1.Items.Add(this.btnHeadNoLine);
-            this.group1.Items.Add(this.glyFormat);
+
+            this.mnuAutoFormat = this.MakeMenu("mnuAutoFormat", "一键排版", "一键排版（B1 阶段接入全自动流水线）", global::公文排版.Properties.Resources.icon_auto_format_32);
+            this.mnuAutoFormat.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnAutoFormatPlan = this.MakeButton("btnAutoFormatPlan", "一键排版全文（B1）", "自动完成公文全文排版", global::公文排版.Properties.Resources.icon_auto_format_32, this.PlannedFeature_Click);
+            this.mnuAutoFormat.Items.Add(this.btnAutoFormatPlan);
+
+            this.mnuPageMargin = this.MakeMenu("mnuPageMargin", "边距设置", "页面边距、纸张方向与装订线设置", global::公文排版.Properties.Resources.icon_margin_16);
+            this.btnPaper = this.MakeToggle("btnPaper", "页面设置窗体", "打开页面设置窗体", global::公文排版.Properties.Resources.icon_margin_16, this.btnPaper_Click);
+            this.btnPaper.Description = "打开页面设置对话框";
+            this.btnPaper.SuperTip = "切换显示公文助手页面设置面板";
+            this.mnuPageMargin.Items.Add(this.btnPaper);
+            this.mnuPageMargin.Items.Add(this.MakeSep());
+            this.btnMarginOfficial = this.MakeButton("btnMarginOfficial", "公文边距", "应用标准公文页边距：上37mm、下35mm、左28mm、右26mm、页脚24.7mm（A4）", global::公文排版.Properties.Resources.icon_margin_16, this.btnMarginOfficial_Click);
+            this.mnuPageMargin.Items.Add(this.btnMarginOfficial);
+            this.btnMarginLetter = this.MakeButton("btnMarginLetter", "信函边距", "应用信函页边距：上27mm、下20mm、左28mm、右26mm（A4）", global::公文排版.Properties.Resources.icon_margin_16, this.btnMarginLetter_Click);
+            this.mnuPageMargin.Items.Add(this.btnMarginLetter);
+            this.btnMarginDefault = this.MakeButton("btnMarginDefault", "默认边距", "恢复 Word 默认页边距：上25.4mm、下25.4mm、左31.8mm、右31.8mm", global::公文排版.Properties.Resources.icon_margin_16, this.btnMarginDefault_Click);
+            this.mnuPageMargin.Items.Add(this.btnMarginDefault);
+            this.mnuPageMargin.Items.Add(this.MakeSep());
+            this.btnPageOrientation = this.MakeButton("btnPageOrientation", "横纵向切换", "切换当前节页面横向/纵向", global::公文排版.Properties.Resources.icon_margin_16, this.btnPageOrientation_Click);
+            this.mnuPageMargin.Items.Add(this.btnPageOrientation);
+            this.btnInsertPaper = this.MakeButton("btnInsertPaper", "插入横页", "在当前页之后插入一个横向的A4页面", global::公文排版.Properties.Resources.icon_margin_16, this.btnInsertPaper_Click);
+            this.mnuPageMargin.Items.Add(this.btnInsertPaper);
+            this.btnInsertPortraitPage = this.MakeButton("btnInsertPortraitPage", "插入竖页", "在当前页之后插入竖向页面", global::公文排版.Properties.Resources.icon_margin_16, this.btnInsertPortraitPage_Click);
+            this.mnuPageMargin.Items.Add(this.btnInsertPortraitPage);
+            this.btnBindLine = this.MakeButton("btnBindLine", "插入装订线", "在页面左侧插入装订线", global::公文排版.Properties.Resources.icon_margin_16, this.BtnBindLine_Click);
+            this.mnuPageMargin.Items.Add(this.btnBindLine);
+            this.btnRemoveBindLine = this.MakeButton("btnRemoveBindLine", "删除装订线", "删除文档中由插件插入的装订线对象", global::公文排版.Properties.Resources.icon_margin_16, this.btnRemoveBindLine_Click);
+            this.mnuPageMargin.Items.Add(this.btnRemoveBindLine);
+
+            this.mnuIndent = this.MakeMenu("mnuIndent", "段落缩进", "段落缩进与顶格设置", global::公文排版.Properties.Resources.icon_indent_16);
+            this.btnInsert2 = this.MakeButton("btnInsert2", "首行缩进2字符", "首行缩进2字符", global::公文排版.Properties.Resources.icon_indent_16, this.btnInsert2_Click);
+            this.mnuIndent.Items.Add(this.btnInsert2);
+            this.btnLeft = this.MakeButton("btnLeft", "段落顶格", "取消缩进和悬挂至文字顶格", global::公文排版.Properties.Resources.icon_indent_16, this.btnLeft_Click);
+            this.mnuIndent.Items.Add(this.btnLeft);
+            this.mnuIndent.Items.Add(this.MakeSep());
+            this.btnIndentLeft1 = this.MakeButton("btnIndentLeft1", "左空1字", "左缩进1字符", global::公文排版.Properties.Resources.icon_indent_16, this.btnIndentLeft1_Click);
+            this.mnuIndent.Items.Add(this.btnIndentLeft1);
+            this.btnIndentLeft2 = this.MakeButton("btnIndentLeft2", "左空2字", "左缩进2字符", global::公文排版.Properties.Resources.icon_indent_16, this.btnIndentLeft2_Click);
+            this.mnuIndent.Items.Add(this.btnIndentLeft2);
+            this.btnIndentRight1 = this.MakeButton("btnIndentRight1", "右空1字", "右缩进1字符", global::公文排版.Properties.Resources.icon_indent_16, this.btnIndentRight1_Click);
+            this.mnuIndent.Items.Add(this.btnIndentRight1);
+            this.btnIndentRight2 = this.MakeButton("btnIndentRight2", "右空2字", "右缩进2字符", global::公文排版.Properties.Resources.icon_indent_16, this.btnIndentRight2_Click);
+            this.mnuIndent.Items.Add(this.btnIndentRight2);
+            this.btnIndentRight4 = this.MakeButton("btnIndentRight4", "右空4字", "右缩进4字符", global::公文排版.Properties.Resources.icon_indent_16, this.btnIndentRight4_Click);
+            this.mnuIndent.Items.Add(this.btnIndentRight4);
+            this.mnuIndent.Items.Add(this.MakeSep());
+            this.btnParagraphDialog = this.MakeButton("btnParagraphDialog", "段落设置对话框...", "打开段落设置对话框", global::公文排版.Properties.Resources.icon_indent_16, this.btnParagraphDialog_Click);
+            this.mnuIndent.Items.Add(this.btnParagraphDialog);
+
+            this.mnuLineSpacing = this.MakeMenu("mnuLineSpacing", "段落行距", "段落行距设置", global::公文排版.Properties.Resources.icon_line_spacing_16);
+            this.btnSpacingFixed28 = this.MakeButton("btnSpacingFixed28", "固定28磅", "固定行距28磅", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacingFixed28_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacingFixed28);
+            this.btnSpacingFixed2895 = this.MakeButton("btnSpacingFixed2895", "固定28.95磅", "固定行距28.95磅", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacingFixed2895_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacingFixed2895);
+            this.btnSpacingFixed12 = this.MakeButton("btnSpacingFixed12", "固定12磅", "固定行距12磅", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacingFixed12_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacingFixed12);
+            this.btnSpacingSingle = this.MakeButton("btnSpacingSingle", "单倍行距", "单倍行距", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacingSingle_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacingSingle);
+            this.btnSpacing12 = this.MakeButton("btnSpacing12", "1.2倍行距", "1.2倍行距", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacing12_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacing12);
+            this.btnSpacing15 = this.MakeButton("btnSpacing15", "1.5倍行距", "1.5倍行距", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacing15_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacing15);
+            this.btnSpacing2 = this.MakeButton("btnSpacing2", "2倍行距", "2倍行距", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacing2_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacing2);
+            this.btnSpacing25 = this.MakeButton("btnSpacing25", "2.5倍行距", "2.5倍行距", global::公文排版.Properties.Resources.icon_line_spacing_16, this.btnSpacing25_Click);
+            this.mnuLineSpacing.Items.Add(this.btnSpacing25);
+
+            this.group1.Items.Add(this.mnuAutoFormat);
+            this.group1.Items.Add(this.mnuPageMargin);
+            this.group1.Items.Add(this.mnuIndent);
+            this.group1.Items.Add(this.mnuLineSpacing);
             this.group1.KeyTip = "B1";
             this.group1.Label = "版面";
             this.group1.Name = "group1";
-            this.group1.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group1_DialogLauncherClick);
-            // 
-            // btnPaper
-            // 
-            this.btnPaper.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnPaper.Description = "打开页面设置对话框";
-            this.btnPaper.Label = "页面设置";
-            this.btnPaper.Name = "btnPaper";
-            this.btnPaper.OfficeImageId = "PageMarginsGallery";
-            this.btnPaper.ScreenTip = "页面设置";
-            this.btnPaper.ShowImage = true;
-            this.btnPaper.SuperTip = "切换显示公文助手面板";
-            this.btnPaper.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnPaper_Click);
-            // 
-            // btnInsert2
-            // 
-            this.btnInsert2.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnInsert2.Label = "中文缩进";
-            this.btnInsert2.Name = "btnInsert2";
-            this.btnInsert2.OfficeImageId = "AlignJustifyMedium";
-            this.btnInsert2.ScreenTip = "中文缩进";
-            this.btnInsert2.ShowImage = true;
-            this.btnInsert2.SuperTip = "首行缩进2字符";
-            this.btnInsert2.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnInsert2_Click);
-            // 
-            // btnLeft
-            // 
-            this.btnLeft.Label = "段落顶格";
-            this.btnLeft.Name = "btnLeft";
-            this.btnLeft.OfficeImageId = "IndentDecrease";
-            this.btnLeft.ScreenTip = "段落顶格";
-            this.btnLeft.ShowImage = true;
-            this.btnLeft.SuperTip = "取消缩进和悬挂至文字顶格";
-            this.btnLeft.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnLeft_Click);
-            // 
-            // btnHeadDelete
-            // 
-            this.btnHeadDelete.Label = "删除页眉";
-            this.btnHeadDelete.Name = "btnHeadDelete";
-            this.btnHeadDelete.ScreenTip = "删除页眉";
-            this.btnHeadDelete.Visible = false;
-            this.btnHeadDelete.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnHeadDelete_Click);
-            // 
-            // btnHeadNoLine
-            // 
-            this.btnHeadNoLine.Label = "删除页眉横线";
-            this.btnHeadNoLine.Name = "btnHeadNoLine";
-            this.btnHeadNoLine.ScreenTip = "删除页眉横线";
-            this.btnHeadNoLine.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHeadNoLine_Click);
-            // 
-            // glyFormat
-            // 
-            this.glyFormat.Buttons.Add(this.btnFormatFullLine);
-            this.glyFormat.Buttons.Add(this.btnFormatR2N);
-            this.glyFormat.Buttons.Add(this.btnFormatDelSpace);
-            this.glyFormat.Buttons.Add(this.btnFormatDelSelectSpace);
-            this.glyFormat.Buttons.Add(this.btnFormatDelEmptyLine);
-            this.glyFormat.Buttons.Add(this.btnFormatDelSelectEmptyLine);
-            this.glyFormat.Buttons.Add(this.btnFormatDelGraphic);
-            this.glyFormat.Buttons.Add(this.btnFormatRemoveURL);
-            this.glyFormat.Buttons.Add(this.btnFormatAddSpace);
-            this.glyFormat.Buttons.Add(this.btnFormatE2C);
-            this.glyFormat.Buttons.Add(this.btnFormatC2E);
-            this.glyFormat.Buttons.Add(this.btnFormatFrame2txt);
-            this.glyFormat.Buttons.Add(this.btnFormatParaPage);
-            this.glyFormat.ColumnCount = 1;
-            this.glyFormat.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.glyFormat.Label = "排版\r";
-            this.glyFormat.Name = "glyFormat";
-            this.glyFormat.OfficeImageId = "AsianTypography";
-            this.glyFormat.ScreenTip = "文字排版工具";
-            this.glyFormat.ShowImage = true;
-            this.glyFormat.SuperTip = "一些常用的文字替换和格式工具";
-            // 
-            // btnFormatFullLine
-            // 
-            this.btnFormatFullLine.Description = "恢复不正确的换行";
-            this.btnFormatFullLine.Label = "断行重排";
-            this.btnFormatFullLine.Name = "btnFormatFullLine";
-            this.btnFormatFullLine.OfficeImageId = "ArrowsMore";
-            this.btnFormatFullLine.ScreenTip = "恢复不正确的换行";
-            this.btnFormatFullLine.ShowImage = true;
-            this.btnFormatFullLine.SuperTip = "支持选定范围或全局";
-            this.btnFormatFullLine.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatFullLine_Click);
-            // 
-            // btnFormatR2N
-            // 
-            this.btnFormatR2N.Label = "换行符转回车";
-            this.btnFormatR2N.Name = "btnFormatR2N";
-            this.btnFormatR2N.OfficeImageId = "FormattingMarksMenu";
-            this.btnFormatR2N.ScreenTip = "将软回车转换为硬回车";
-            this.btnFormatR2N.ShowImage = true;
-            this.btnFormatR2N.SuperTip = "支持选定范围或全局";
-            this.btnFormatR2N.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatR2N_Click);
-            // 
-            // btnFormatDelSpace
-            // 
-            this.btnFormatDelSpace.Label = "删除空白";
-            this.btnFormatDelSpace.Name = "btnFormatDelSpace";
-            this.btnFormatDelSpace.OfficeImageId = "DeleteColumn";
-            this.btnFormatDelSpace.ScreenTip = "删除文档中的各类空格";
-            this.btnFormatDelSpace.ShowImage = true;
-            this.btnFormatDelSpace.SuperTip = "支持选定范围或全局";
-            this.btnFormatDelSpace.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatDelSpace_Click);
-            // 
-            // btnFormatDelSelectSpace
-            // 
-            this.btnFormatDelSelectSpace.Label = "删除半角空格";
-            this.btnFormatDelSelectSpace.Name = "btnFormatDelSelectSpace";
-            this.btnFormatDelSelectSpace.OfficeImageId = "Delete";
-            this.btnFormatDelSelectSpace.ScreenTip = "删除半角空格";
-            this.btnFormatDelSelectSpace.ShowImage = true;
-            this.btnFormatDelSelectSpace.SuperTip = "支持选定范围或全局";
-            this.btnFormatDelSelectSpace.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatDelSelectSpace_Click);
-            // 
-            // btnFormatDelEmptyLine
-            // 
-            this.btnFormatDelEmptyLine.Label = "删除空行";
-            this.btnFormatDelEmptyLine.Name = "btnFormatDelEmptyLine";
-            this.btnFormatDelEmptyLine.OfficeImageId = "DeleteRows";
-            this.btnFormatDelEmptyLine.ScreenTip = "删除文档中多余的空行";
-            this.btnFormatDelEmptyLine.ShowImage = true;
-            this.btnFormatDelEmptyLine.SuperTip = "支持选定范围或全局";
-            this.btnFormatDelEmptyLine.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatDelEmptyLine_Click);
-            // 
-            // btnFormatDelSelectEmptyLine
-            // 
-            this.btnFormatDelSelectEmptyLine.Enabled = false;
-            this.btnFormatDelSelectEmptyLine.Label = "删除空段落(选择范围)";
-            this.btnFormatDelSelectEmptyLine.Name = "btnFormatDelSelectEmptyLine";
-            this.btnFormatDelSelectEmptyLine.OfficeImageId = "AfterDelete";
-            this.btnFormatDelSelectEmptyLine.ScreenTip = "删除文档中选定范围内的空段落(非空行).";
-            this.btnFormatDelSelectEmptyLine.ShowImage = true;
-            this.btnFormatDelSelectEmptyLine.Visible = false;
-            this.btnFormatDelSelectEmptyLine.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatDelSelectEmptyLine_Click);
-            // 
-            // btnFormatDelGraphic
-            // 
-            this.btnFormatDelGraphic.Label = "删除图形";
-            this.btnFormatDelGraphic.Name = "btnFormatDelGraphic";
-            this.btnFormatDelGraphic.OfficeImageId = "OmsDelete";
-            this.btnFormatDelGraphic.ScreenTip = "删除图片、图表，图标";
-            this.btnFormatDelGraphic.ShowImage = true;
-            this.btnFormatDelGraphic.SuperTip = "支持选定范围或全局";
-            this.btnFormatDelGraphic.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatDelGraphic_Click);
-            // 
-            // btnFormatRemoveURL
-            // 
-            this.btnFormatRemoveURL.Label = "移除超链接";
-            this.btnFormatRemoveURL.Name = "btnFormatRemoveURL";
-            this.btnFormatRemoveURL.OfficeImageId = "HyperlinkRemove";
-            this.btnFormatRemoveURL.ScreenTip = "删除超链接,保留链接文字";
-            this.btnFormatRemoveURL.ShowImage = true;
-            this.btnFormatRemoveURL.SuperTip = "支持选定范围或全局";
-            this.btnFormatRemoveURL.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatRemoveURL_Click);
-            // 
-            // btnFormatAddSpace
-            // 
-            this.btnFormatAddSpace.Label = "中英文之间添加空格";
-            this.btnFormatAddSpace.Name = "btnFormatAddSpace";
-            this.btnFormatAddSpace.OfficeImageId = "ColumnInsert";
-            this.btnFormatAddSpace.ScreenTip = "在中文和英文之间添加半角空格";
-            this.btnFormatAddSpace.ShowImage = true;
-            this.btnFormatAddSpace.SuperTip = "支持选定范围或全局";
-            this.btnFormatAddSpace.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatAddSpace_Click);
-            // 
-            // btnFormatE2C
-            // 
-            this.btnFormatE2C.Label = "标点符号(英转中)";
-            this.btnFormatE2C.Name = "btnFormatE2C";
-            this.btnFormatE2C.OfficeImageId = "CommaSign";
-            this.btnFormatE2C.ScreenTip = "转换为中文全角格式的标点符号.";
-            this.btnFormatE2C.ShowImage = true;
-            this.btnFormatE2C.SuperTip = "支持选定范围或全局";
-            this.btnFormatE2C.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatE2C_Click);
-            // 
-            // btnFormatC2E
-            // 
-            this.btnFormatC2E.Label = "标点符号(中转英)";
-            this.btnFormatC2E.Name = "btnFormatC2E";
-            this.btnFormatC2E.OfficeImageId = "CommaSign";
-            this.btnFormatC2E.ScreenTip = "转换为英文半角格式的标点符号.";
-            this.btnFormatC2E.ShowImage = true;
-            this.btnFormatC2E.SuperTip = "支持选定范围或全局";
-            this.btnFormatC2E.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatC2E_Click);
-            // 
-            // btnFormatFrame2txt
-            // 
-            this.btnFormatFrame2txt.Label = "文本框转文字";
-            this.btnFormatFrame2txt.Name = "btnFormatFrame2txt";
-            this.btnFormatFrame2txt.OfficeImageId = "DrawTextBox";
-            this.btnFormatFrame2txt.ScreenTip = "将单个文本框转换为文字, 但可能无法保留排版格式.";
-            this.btnFormatFrame2txt.ShowImage = true;
-            this.btnFormatFrame2txt.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatFrame2txt_Click);
-            // 
-            // btnFormatParaPage
-            // 
-            this.btnFormatParaPage.Label = "段前分页";
-            this.btnFormatParaPage.Name = "btnFormatParaPage";
-            this.btnFormatParaPage.OfficeImageId = "NewPageFromTemplate";
-            this.btnFormatParaPage.ScreenTip = "切换所选段落强制分页(非分页符)";
-            this.btnFormatParaPage.ShowImage = true;
-            this.btnFormatParaPage.SuperTip = "适合每个标题为一页的情况";
-            this.btnFormatParaPage.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFormatParaPage_Click);
-            // 
-            // group2
-            // 
-            ribbonDialogLauncherImpl2.ScreenTip = "打开段落设置对话框";
-            this.group2.DialogLauncher = ribbonDialogLauncherImpl2;
-            this.group2.Items.Add(this.btnTitleHei);
-            this.group2.Items.Add(this.cobFonts);
-            this.group2.Label = "公文标题";
-            this.group2.Name = "group2";
-            this.group2.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group2_DialogLauncherClick);
-            // 
-            // btnTitleHei
-            // 
-            this.btnTitleHei.Label = "公文标题";
-            this.btnTitleHei.Name = "btnTitleHei";
-            this.btnTitleHei.OfficeImageId = "TableCellAlignTop";
-            this.btnTitleHei.ScreenTip = "公文标题";
-            this.btnTitleHei.ShowImage = true;
-            this.btnTitleHei.SuperTip = "设置公文标题格式,二号黑体居中";
-            this.btnTitleHei.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnTitleHei_Click);
-            // 
-            // cobFonts
-            // 
-            ribbonDropDownItemImpl1.Label = "Item2";
-            this.cobFonts.Items.Add(ribbonDropDownItemImpl1);
-            this.cobFonts.Label = "二号";
-            this.cobFonts.Name = "cobFonts";
-            this.cobFonts.ScreenTip = "公文标题";
-            this.cobFonts.SizeString = "XXXXXXXX";
-            this.cobFonts.SuperTip = "根据所选的中文字体设置为二号字标题,居中";
-            this.cobFonts.Text = null;
-            this.cobFonts.TextChanged += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.cobFonts_TextChanged);
-            // 
-            // group3
-            // 
-            ribbonDialogLauncherImpl3.ScreenTip = "打开字体设置对话框";
-            this.group3.DialogLauncher = ribbonDialogLauncherImpl3;
+            dlGroup1.ScreenTip = "打开页面设置对话框";
+            this.group1.DialogLauncher = dlGroup1;
+            this.group1.DialogLauncherClick += this.group1_DialogLauncherClick;
+
+            // ==================== 组 2：层级与文字 ====================
+            this.group3 = this.Factory.CreateRibbonGroup();
+
+            this.btnNormal = this.MakeLargeButton("btnNormal", "正文格式", "设置所选段落为公文正文（仿宋3号、首行缩进2字符）", global::公文排版.Properties.Resources.icon_body_text_32, this.BtnNormal_Click);
+
+            this.btnTitleHei = this.MakeButton("btnTitleHei", "公文主标", "设置公文大标题，二号方正小标宋简体，居中", global::公文排版.Properties.Resources.icon_title_16, this.btnTitleHei_Click);
+            this.btnSubTitle = this.MakeButton("btnSubTitle", "公文副标", "设置公文副标题：三号楷体，默认居中；已居中时再次点击切换右对齐", global::公文排版.Properties.Resources.icon_subtitle_16, this.btnSubTitle_Click);
+            this.btnInlineHeading = this.MakeButton("btnInlineHeading", "段内标题", "仅将段落首个中文句号及之前文字套用对应标题字体", global::公文排版.Properties.Resources.icon_inline_heading_16, this.BtnInlineHeading_Click);
+            this.btnInlineHeading.ShowLabel = true;
+
+            this.mnuTitle1 = this.MakeMenu("mnuTitle1", "一级 一、", "选中文字时设置标题序号和字体格式；未选中文字时只设置序号", global::公文排版.Properties.Resources.icon_title1_16);
+            this.mnuTitle1.Dynamic = true;
+            this.mnuTitle1.KeyTip = "1";
+            this.mnuTitle2 = this.MakeMenu("mnuTitle2", "二级 （一）", "按当前序号模式设置二级标题", global::公文排版.Properties.Resources.icon_title2_16);
+            this.mnuTitle2.Dynamic = true;
+            this.mnuTitle2.KeyTip = "2";
+            this.mnuTitle3 = this.MakeMenu("mnuTitle3", "三级 1.", "按当前序号模式设置三级标题", global::公文排版.Properties.Resources.icon_title3_16);
+            this.mnuTitle3.Dynamic = true;
+            this.mnuTitle3.KeyTip = "3";
+            this.mnuTitle4 = this.MakeMenu("mnuTitle4", "四级 （1）", "按当前序号模式设置四级标题", global::公文排版.Properties.Resources.icon_title4_16);
+            this.mnuTitle4.Dynamic = true;
+            this.mnuTitle4.KeyTip = "4";
+
+            this.btnRenumber = this.MakeButton("btnRenumber", "序号顺号", "自动顺排标题序号（B2 阶段上线）", global::公文排版.Properties.Resources.icon_renumber_16, this.PlannedFeature_Click);
+
+            this.mnuStyle = this.MakeMenu("mnuStyle", "公文样式", "公文专用样式与常用字符格式", global::公文排版.Properties.Resources.icon_style_16);
+            this.btnStyle = this.MakeButton("btnStyle", "公文样式面板", "生成公文专用样式并在样式面板中预览", global::公文排版.Properties.Resources.icon_style_16, this.btnStyle_Click);
+            this.mnuStyle.Items.Add(this.btnStyle);
+            this.btnStyleR = this.MakeButton("btnStyleR", "强制重建样式", "强制重建公文样式", global::公文排版.Properties.Resources.icon_style_16, this.btnStyleR_Click);
+            this.mnuStyle.Items.Add(this.btnStyleR);
+            this.mnuStyle.Items.Add(this.MakeSep());
+            this.btnHead = this.MakeButton("btnHead", "三号黑体", "选定文字设为三号黑体", global::公文排版.Properties.Resources.icon_style_16, this.btnHead_Click);
+            this.mnuStyle.Items.Add(this.btnHead);
+            this.btnName = this.MakeButton("btnName", "三号楷体", "设置所选文字为三号楷体", global::公文排版.Properties.Resources.icon_style_16, this.btnName_Click);
+            this.mnuStyle.Items.Add(this.btnName);
+            this.btnFoot = this.MakeButton("btnFoot", "四号仿宋", "设置所选文字为四号仿宋", global::公文排版.Properties.Resources.icon_style_16, this.btnFoot_Click);
+            this.mnuStyle.Items.Add(this.btnFoot);
+            this.mnuStyle.Items.Add(this.MakeSep());
+            this.btnNum2Txt = this.MakeButton("btnNum2Txt", "编号转文字", "将文档自动编号改为文字方式", global::公文排版.Properties.Resources.icon_style_16, this.BtnNum2Txt_Click);
+            this.mnuStyle.Items.Add(this.btnNum2Txt);
+            this.mnuStyle.Items.Add(this.MakeSep());
+            this.btnClearFormat = this.MakeButton("btnClearFormat", "清除格式", "清除所选内容的字符与段落直接格式", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnClearFormat_Click);
+            this.mnuStyle.Items.Add(this.btnClearFormat);
+
             this.group3.Items.Add(this.btnNormal);
-            this.group3.Items.Add(this.separator2);
+            this.group3.Items.Add(this.btnTitleHei);
+            this.group3.Items.Add(this.btnSubTitle);
+            this.group3.Items.Add(this.btnInlineHeading);
             this.group3.Items.Add(this.mnuTitle1);
             this.group3.Items.Add(this.mnuTitle2);
-            this.group3.Items.Add(this.buttonGroup2);
-            this.group3.Items.Add(this.separator3);
             this.group3.Items.Add(this.mnuTitle3);
             this.group3.Items.Add(this.mnuTitle4);
-            this.group3.Items.Add(this.glyFont);
-            this.group3.Items.Add(this.btnNum2Txt);
-            this.group3.Items.Add(this.separator1);
-            this.group3.Items.Add(this.btnHead);
-            this.group3.Items.Add(this.btnName);
-            this.group3.Items.Add(this.btnFoot);
-            this.group3.Items.Add(this.btnStyle);
-            this.group3.Label = "文字格式";
+            this.group3.Items.Add(this.btnRenumber);
+            this.group3.Items.Add(this.mnuStyle);
+            this.group3.Label = "层级与文字";
             this.group3.Name = "group3";
-            this.group3.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group3_DialogLauncherClick);
-            // 
-            // btnNormal
-            // 
-            this.btnNormal.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnNormal.Label = "正文\r";
-            this.btnNormal.Name = "btnNormal";
-            this.btnNormal.OfficeImageId = "GroupTextBoxText";
-            this.btnNormal.ScreenTip = "公文正文";
-            this.btnNormal.ShowImage = true;
-            this.btnNormal.SuperTip = "设置所选文字为正文格式,仿宋3号";
-            this.btnNormal.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnNormal_Click);
-            // 
-            // separator2
-            // 
-            this.separator2.Name = "separator2";
-            // 
-            // mnuTitle1
-            // 
-            this.mnuTitle1.Dynamic = true;
-            this.mnuTitle1.Image = global::公文排版.Properties.Resources._1;
-            this.mnuTitle1.KeyTip = "1";
-            this.mnuTitle1.Label = "标题一、";
-            this.mnuTitle1.Name = "mnuTitle1";
-            this.mnuTitle1.OfficeImageId = "_1";
-            this.mnuTitle1.ScreenTip = "选中文字时,设置标题序号和字体格式;  未选中文字时,只设置标题序号,不设置字体格式.";
-            this.mnuTitle1.ShowImage = true;
-            // 
-            // mnuTitle2
-            // 
-            this.mnuTitle2.Dynamic = true;
-            this.mnuTitle2.Image = global::公文排版.Properties.Resources._2;
-            this.mnuTitle2.KeyTip = "2";
-            this.mnuTitle2.Label = "标题（一）";
-            this.mnuTitle2.Name = "mnuTitle2";
-            this.mnuTitle2.OfficeImageId = "_2";
-            this.mnuTitle2.ScreenTip = "按当前序号模式设置二级标题（默认纯文本序号+首行缩进2字符，保留导航大纲级别）。";
-            this.mnuTitle2.ShowImage = true;
-            // 
-            // buttonGroup2
-            // 
-            this.buttonGroup2.Items.Add(this.btnInlineHeading);
-            this.buttonGroup2.Items.Add(this.mnuPreset);
-            this.buttonGroup2.Name = "buttonGroup2";
-            // 
-            // btnInlineHeading
-            // 
-            this.btnInlineHeading.Label = "段内标题";
-            this.btnInlineHeading.Name = "btnInlineHeading";
-            this.btnInlineHeading.OfficeImageId = "Bold";
-            this.btnInlineHeading.ScreenTip = "段内标题（句号前）";
-            this.btnInlineHeading.ShowImage = true;
-            this.btnInlineHeading.ShowLabel = true;
-            this.btnInlineHeading.SuperTip = "仅将段落首个中文句号及之前文字套用对应标题字体（默认三级），句号后保持正文仿宋不加粗。";
-            this.btnInlineHeading.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnInlineHeading_Click);
-            // 
-            // mnuPreset
-            // 
-            this.mnuPreset.Items.Add(this.btnPresetAgency);
-            this.mnuPreset.Items.Add(this.btnPresetStrict);
-            this.mnuPreset.Items.Add(this.sepPreset1);
-            this.mnuPreset.Items.Add(this.btnToggleNumberMode);
-            this.mnuPreset.Items.Add(this.btnFontCheck);
-            this.mnuPreset.Label = "方案";
-            this.mnuPreset.Name = "mnuPreset";
-            this.mnuPreset.OfficeImageId = "QuickStylesSets";
-            this.mnuPreset.ScreenTip = "切换公文排版方案与序号模式";
-            this.mnuPreset.ShowImage = true;
-            // 
-            // btnPresetAgency
-            // 
-            this.btnPresetAgency.Label = "✓ 机关实务版（二/三级加粗）";
-            this.btnPresetAgency.Name = "btnPresetAgency";
-            this.btnPresetAgency.ScreenTip = "二级楷体加粗、三级仿宋加粗（默认）";
-            this.btnPresetAgency.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnPresetAgency_Click);
-            // 
-            // btnPresetStrict
-            // 
-            this.btnPresetStrict.Label = "GB/T 9704 严格版（不加粗）";
-            this.btnPresetStrict.Name = "btnPresetStrict";
-            this.btnPresetStrict.ScreenTip = "严格按 GB/T 9704—2012 条款 7.3.3 原文（二/三级不加粗）";
-            this.btnPresetStrict.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnPresetStrict_Click);
-            // 
-            // sepPreset1
-            // 
-            this.sepPreset1.Name = "sepPreset1";
-            // 
-            // btnToggleNumberMode
-            // 
-            this.btnToggleNumberMode.Label = "序号模式：纯文本序号（点击切换）";
-            this.btnToggleNumberMode.Name = "btnToggleNumberMode";
-            this.btnToggleNumberMode.ScreenTip = "在纯文本序号（推荐）与 Word 自动编号之间切换";
-            this.btnToggleNumberMode.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnToggleNumberMode_Click);
-            // 
-            // btnFontCheck
-            // 
-            this.btnFontCheck.Label = "检测本机公文字体...";
-            this.btnFontCheck.Name = "btnFontCheck";
-            this.btnFontCheck.OfficeImageId = "FontsReplaceFonts";
-            this.btnFontCheck.ScreenTip = "检查当前方案所需公文字体是否已在本机安装";
-            this.btnFontCheck.ShowImage = true;
-            this.btnFontCheck.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnFontCheck_Click);
-            // 
-            // mnuCharMarks
-            // 
-            this.mnuCharMarks.Items.Add(this.btnUnderDot);
-            this.mnuCharMarks.Items.Add(this.btnHideFont);
-            this.mnuCharMarks.Label = "字符标记";
-            this.mnuCharMarks.Name = "mnuCharMarks";
-            this.mnuCharMarks.OfficeImageId = "FontColorPicker";
-            this.mnuCharMarks.ScreenTip = "低频字符标记（着重号、隐藏文字）";
-            this.mnuCharMarks.ShowImage = true;
-            this.mnuCharMarks.SuperTip = "已从核心文字格式区移至此处，避免误触隐藏文字导致打印漏字。";
-            // 
-            // btnUnderDot
-            // 
-            this.btnUnderDot.Image = global::公文排版.Properties.Resources.E;
-            this.btnUnderDot.KeyTip = "E";
-            this.btnUnderDot.Label = "着重号";
-            this.btnUnderDot.Name = "btnUnderDot";
-            this.btnUnderDot.OfficeImageId = "E";
-            this.btnUnderDot.ScreenTip = "给选定文字加着重号";
-            this.btnUnderDot.ShowImage = true;
-            this.btnUnderDot.ShowLabel = true;
-            this.btnUnderDot.SuperTip = "给选定文字加着重号,这是中文排版特有的一项格式,通常意味该段文字很重要.";
-            this.btnUnderDot.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnUnderDot_Click);
-            // 
-            // btnHideFont
-            // 
-            this.btnHideFont.Image = global::公文排版.Properties.Resources.H;
-            this.btnHideFont.KeyTip = "H";
-            this.btnHideFont.Label = "隐藏文字（慎用）";
-            this.btnHideFont.Name = "btnHideFont";
-            this.btnHideFont.OfficeImageId = "H";
-            this.btnHideFont.ScreenTip = "隐藏选定文字";
-            this.btnHideFont.ShowImage = true;
-            this.btnHideFont.ShowLabel = true;
-            this.btnHideFont.SuperTip = "非国标公文元素，设为隐藏后打印默认不输出，仅适用于特殊草稿或试卷。";
-            this.btnHideFont.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHideFont_Click);
-            // 
-            // separator3
-            // 
-            this.separator3.Name = "separator3";
-            // 
-            // mnuTitle3
-            // 
-            this.mnuTitle3.Dynamic = true;
-            this.mnuTitle3.Image = global::公文排版.Properties.Resources._3;
-            this.mnuTitle3.KeyTip = "3";
-            this.mnuTitle3.Label = "标题1.";
-            this.mnuTitle3.Name = "mnuTitle3";
-            this.mnuTitle3.OfficeImageId = "_3";
-            this.mnuTitle3.ScreenTip = "按当前序号模式设置三级标题（严格半角下脚点'.'+首行缩进2字符，支持段内句号前标题）。";
-            this.mnuTitle3.ShowImage = true;
-            // 
-            // mnuTitle4
-            // 
-            this.mnuTitle4.Dynamic = true;
-            this.mnuTitle4.Image = global::公文排版.Properties.Resources._4;
-            this.mnuTitle4.KeyTip = "4";
-            this.mnuTitle4.Label = "标题（1）";
-            this.mnuTitle4.Name = "mnuTitle4";
-            this.mnuTitle4.OfficeImageId = "_4";
-            this.mnuTitle4.ScreenTip = "按当前序号模式设置四级标题（全角括号+首行缩进2字符，支持段内句号前标题）。";
-            this.mnuTitle4.ShowImage = true;
-            // 
-            // glyFont
-            // 
-            this.glyFont.Buttons.Add(this.btnFontFSgb2312);
-            this.glyFont.Buttons.Add(this.btnFontFS);
-            this.glyFont.Buttons.Add(this.btnFontFZFS2FS);
-            this.glyFont.Buttons.Add(this.btnFontFS2FZFS);
-            this.glyFont.Buttons.Add(this.btnFontKTgb2312);
-            this.glyFont.Buttons.Add(this.btnFontKT);
-            this.glyFont.Buttons.Add(this.btnFontFZKT2KT);
-            this.glyFont.Buttons.Add(this.btnFontKT2FZKT);
-            this.glyFont.Buttons.Add(this.btnFontBS2HT);
-            this.glyFont.Buttons.Add(this.btnFontHT2BS);
-            this.glyFont.Buttons.Add(this.btnFontChangeDialog);
-            this.glyFont.Label = "字体更改";
-            this.glyFont.Name = "glyFont";
-            this.glyFont.OfficeImageId = "FontsReplaceFonts";
-            this.glyFont.ScreenTip = "字体替换（含页眉页脚与文本框）";
-            this.glyFont.ShowImage = true;
-            // 
-            // btnFontFSgb2312
-            // 
-            this.btnFontFSgb2312.Label = "仿宋GB2312=>仿宋";
-            this.btnFontFSgb2312.Name = "btnFontFSgb2312";
-            this.btnFontFSgb2312.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
-            this.btnFontFSgb2312.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFSgb2312_Click);
-            // 
-            // btnFontFS
-            // 
-            this.btnFontFS.Label = "仿宋=>仿宋GB2312";
-            this.btnFontFS.Name = "btnFontFS";
-            this.btnFontFS.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
-            this.btnFontFS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFS_Click);
-            // 
-            // btnFontFZFS2FS
-            // 
-            this.btnFontFZFS2FS.Label = "方正仿宋_GBK=>仿宋";
-            this.btnFontFZFS2FS.Name = "btnFontFZFS2FS";
-            this.btnFontFZFS2FS.ScreenTip = "将方正仿宋_GBK 替换为仿宋（含页眉页脚与文本框）";
-            this.btnFontFZFS2FS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFZFS2FS_Click);
-            // 
-            // btnFontFS2FZFS
-            // 
-            this.btnFontFS2FZFS.Label = "仿宋=>方正仿宋_GBK";
-            this.btnFontFS2FZFS.Name = "btnFontFS2FZFS";
-            this.btnFontFS2FZFS.ScreenTip = "将仿宋替换为方正仿宋_GBK（含页眉页脚与文本框）";
-            this.btnFontFS2FZFS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFS2FZFS_Click);
-            // 
-            // btnFontKTgb2312
-            // 
-            this.btnFontKTgb2312.Label = "楷体GB2312=>楷体";
-            this.btnFontKTgb2312.Name = "btnFontKTgb2312";
-            this.btnFontKTgb2312.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
-            this.btnFontKTgb2312.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontKTgb2312_Click);
-            // 
-            // btnFontKT
-            // 
-            this.btnFontKT.Label = "楷体=>楷体GB2312";
-            this.btnFontKT.Name = "btnFontKT";
-            this.btnFontKT.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
-            this.btnFontKT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontKT_Click);
-            // 
-            // btnFontFZKT2KT
-            // 
-            this.btnFontFZKT2KT.Label = "方正楷体_GBK=>楷体";
-            this.btnFontFZKT2KT.Name = "btnFontFZKT2KT";
-            this.btnFontFZKT2KT.ScreenTip = "将方正楷体_GBK 替换为楷体（含页眉页脚与文本框）";
-            this.btnFontFZKT2KT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontFZKT2KT_Click);
-            // 
-            // btnFontKT2FZKT
-            // 
-            this.btnFontKT2FZKT.Label = "楷体=>方正楷体_GBK";
-            this.btnFontKT2FZKT.Name = "btnFontKT2FZKT";
-            this.btnFontKT2FZKT.ScreenTip = "将楷体替换为方正楷体_GBK（含页眉页脚与文本框）";
-            this.btnFontKT2FZKT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontKT2FZKT_Click);
-            // 
-            // btnFontBS2HT
-            // 
-            this.btnFontBS2HT.Label = "方正小标宋=>黑体";
-            this.btnFontBS2HT.Name = "btnFontBS2HT";
-            this.btnFontBS2HT.ScreenTip = "仅适用中文字符的替换, 如果要替换所有字符或者字母数字请选择\"指定字体更改...\"";
-            this.btnFontBS2HT.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontBS2HT_Click);
-            // 
-            // btnFontHT2BS
-            // 
-            this.btnFontHT2BS.Label = "二号黑体=>方正小标宋";
-            this.btnFontHT2BS.Name = "btnFontHT2BS";
-            this.btnFontHT2BS.ScreenTip = "仅替换二号及以上黑体主标题，自动保护三号一级标题不被误伤";
-            this.btnFontHT2BS.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFontHT2BS_Click);
-            // 
-            // btnFontChangeDialog
-            // 
-            this.btnFontChangeDialog.Label = "指定字体更改...";
-            this.btnFontChangeDialog.Name = "btnFontChangeDialog";
-            this.btnFontChangeDialog.OfficeImageId = "OutlineShowTextFormatting";
-            this.btnFontChangeDialog.ScreenTip = "可指定替换中英文和数字字体";
-            this.btnFontChangeDialog.ShowImage = true;
-            this.btnFontChangeDialog.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnFontChangeDialog_Click);
-            // 
-            // btnNum2Txt
-            // 
-            this.btnNum2Txt.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnNum2Txt.Label = "编号转文字";
-            this.btnNum2Txt.Name = "btnNum2Txt";
-            this.btnNum2Txt.OfficeImageId = "FormattingUnique";
-            this.btnNum2Txt.ScreenTip = "编号转换为文字格式";
-            this.btnNum2Txt.ShowImage = true;
-            this.btnNum2Txt.SuperTip = "将文档自动编号改为文字方式.转换后无法自动编号.";
-            this.btnNum2Txt.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnNum2Txt_Click);
-            // 
-            // separator1
-            // 
-            this.separator1.Name = "separator1";
-            // 
-            // btnHead
-            // 
-            this.btnHead.Label = "三号黑体";
-            this.btnHead.Name = "btnHead";
-            this.btnHead.OfficeImageId = "HeaderFooterEditHeader";
-            this.btnHead.ScreenTip = "选定文字设为三号黑体";
-            this.btnHead.ShowImage = true;
-            this.btnHead.SuperTip = "公文中常用于二级标题和密级等文字.";
-            this.btnHead.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHead_Click);
-            // 
-            // btnName
-            // 
-            this.btnName.Label = "三号楷体";
-            this.btnName.Name = "btnName";
-            this.btnName.OfficeImageId = "NewDistributionList";
-            this.btnName.ScreenTip = "设置所选文字为三号楷体";
-            this.btnName.ShowImage = true;
-            this.btnName.SuperTip = "公文中常用于签发人姓名.";
-            this.btnName.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnName_Click);
-            // 
-            // btnFoot
-            // 
-            this.btnFoot.Label = "四号仿宋";
-            this.btnFoot.Name = "btnFoot";
-            this.btnFoot.OfficeImageId = "HeaderFooterEditFooter";
-            this.btnFoot.ScreenTip = "设置所选文字为四号仿宋";
-            this.btnFoot.ShowImage = true;
-            this.btnFoot.SuperTip = "公文中常用于版记部分的文字";
-            this.btnFoot.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFoot_Click);
-            // 
-            // btnStyle
-            // 
-            this.btnStyle.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnStyle.Items.Add(this.btnStyleR);
-            this.btnStyle.Label = "样式\r";
-            this.btnStyle.Name = "btnStyle";
-            this.btnStyle.OfficeImageId = "ChangeStylesMenu";
-            this.btnStyle.ScreenTip = "公文专用样式";
-            this.btnStyle.SuperTip = "生成公文专用的样式,并在样式面板中预览.";
-            this.btnStyle.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnStyle_Click);
-            // 
-            // btnStyleR
-            // 
-            this.btnStyleR.Label = "强制重建";
-            this.btnStyleR.Name = "btnStyleR";
-            this.btnStyleR.OfficeImageId = "QuickStylesSets";
-            this.btnStyleR.ScreenTip = "强制重建公文样式";
-            this.btnStyleR.ShowImage = true;
-            this.btnStyleR.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnStyleR_Click);
-            // 
-            // group4
-            // 
-            this.group4.Items.Add(this.mnuInsertGWObject);
-            this.group4.Items.Add(this.btnDate);
-            this.group4.Items.Add(this.btnInsertPaper);
-            this.group4.Items.Add(this.glyFoot);
-            this.group4.Items.Add(this.glySymbol);
-            this.group4.Items.Add(this.btnInsertSignPic);
-            this.group4.Label = "插入";
-            this.group4.Name = "group4";
-            // 
-            // mnuInsertGWObject
-            // 
-            this.mnuInsertGWObject.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.mnuInsertGWObject.Description = "快速选择指定内容项目";
-            this.mnuInsertGWObject.Items.Add(this.btnHeadSingle);
-            this.mnuInsertGWObject.Items.Add(this.btnHeadMulti);
-            this.mnuInsertGWObject.Items.Add(this.separator5);
-            this.mnuInsertGWObject.Items.Add(this.btnLine1);
-            this.mnuInsertGWObject.Items.Add(this.btnLineH1);
-            this.mnuInsertGWObject.Items.Add(this.btnLineH2);
-            this.mnuInsertGWObject.Items.Add(this.btnBindLine);
-            this.mnuInsertGWObject.Items.Add(this.separator6);
-            this.mnuInsertGWObject.Items.Add(this.btnFootSingle);
-            this.mnuInsertGWObject.Items.Add(this.btnFootDouble);
-            this.mnuInsertGWObject.Label = "公文部件\r";
-            this.mnuInsertGWObject.Name = "mnuInsertGWObject";
-            this.mnuInsertGWObject.OfficeImageId = "QuickSearchSubject";
-            this.mnuInsertGWObject.ScreenTip = "插入公文部件";
-            this.mnuInsertGWObject.ShowImage = true;
-            // 
-            // btnHeadSingle
-            // 
-            this.btnHeadSingle.Image = global::公文排版.Properties.Resources.GWHeadSingle_16;
-            this.btnHeadSingle.Label = "单行发文机关";
-            this.btnHeadSingle.Name = "btnHeadSingle";
-            this.btnHeadSingle.ScreenTip = "插入-单行发文机关";
-            this.btnHeadSingle.ShowImage = true;
-            this.btnHeadSingle.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHeadSingle_Click);
-            // 
-            // btnHeadMulti
-            // 
-            this.btnHeadMulti.Image = global::公文排版.Properties.Resources.GWHeadMutil_16;
-            this.btnHeadMulti.Label = "联合发文机关";
-            this.btnHeadMulti.Name = "btnHeadMulti";
-            this.btnHeadMulti.ScreenTip = "插入-联合发文机关";
-            this.btnHeadMulti.ShowImage = true;
-            this.btnHeadMulti.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHeadMulti_Click);
-            // 
-            // separator5
-            // 
-            this.separator5.Name = "separator5";
-            // 
-            // btnLine1
-            // 
-            this.btnLine1.Image = ((System.Drawing.Image)(resources.GetObject("btnLine1.Image")));
-            this.btnLine1.Label = "间隔线";
-            this.btnLine1.Name = "btnLine1";
-            this.btnLine1.ScreenTip = "插入-红色间隔线(反线)";
-            this.btnLine1.ShowImage = true;
-            this.btnLine1.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnLine1_Click);
-            // 
-            // btnLineH1
-            // 
-            this.btnLineH1.Image = global::公文排版.Properties.Resources.GWline2_16;
-            this.btnLineH1.Label = "函线(上)";
-            this.btnLineH1.Name = "btnLineH1";
-            this.btnLineH1.ScreenTip = "插入-红色函线(上沿)";
-            this.btnLineH1.ShowImage = true;
-            this.btnLineH1.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnLineH1_Click);
-            // 
-            // btnLineH2
-            // 
-            this.btnLineH2.Image = global::公文排版.Properties.Resources.GWline3_16;
-            this.btnLineH2.Label = "函线(下)";
-            this.btnLineH2.Name = "btnLineH2";
-            this.btnLineH2.ScreenTip = "插入-红色函线(下沿)";
-            this.btnLineH2.ShowImage = true;
-            this.btnLineH2.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnLineH2_Click);
-            // 
-            // btnBindLine
-            // 
-            this.btnBindLine.Image = global::公文排版.Properties.Resources.LogicBoldItalicAction;
-            this.btnBindLine.Label = "装订线";
-            this.btnBindLine.Name = "btnBindLine";
-            this.btnBindLine.ScreenTip = "在页面左侧插入装订线";
-            this.btnBindLine.ShowImage = true;
-            this.btnBindLine.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnBindLine_Click);
-            // 
-            // separator6
-            // 
-            this.separator6.Name = "separator6";
-            // 
-            // btnFootSingle
-            // 
-            this.btnFootSingle.KeyTip = "1";
-            this.btnFootSingle.Label = "单行版记";
-            this.btnFootSingle.Name = "btnFootSingle";
-            this.btnFootSingle.OfficeImageId = "TableCellAlignBottom";
-            this.btnFootSingle.ScreenTip = "插入-单行版记线";
-            this.btnFootSingle.ShowImage = true;
-            this.btnFootSingle.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFootSingle_Click);
-            // 
-            // btnFootDouble
-            // 
-            this.btnFootDouble.KeyTip = "2";
-            this.btnFootDouble.Label = "双行版记";
-            this.btnFootDouble.Name = "btnFootDouble";
-            this.btnFootDouble.OfficeImageId = "TableCellAlignBottomCenter";
-            this.btnFootDouble.ScreenTip = "插入-双行版记线";
-            this.btnFootDouble.ShowImage = true;
-            this.btnFootDouble.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnFootDouble_Click);
-            // 
-            // btnDate
-            // 
-            this.btnDate.Label = "日期";
-            this.btnDate.Name = "btnDate";
-            this.btnDate.OfficeImageId = "DateAndTimeInsert";
-            this.btnDate.ScreenTip = "插入公文日期";
-            this.btnDate.ShowImage = true;
-            this.btnDate.SuperTip = "插入公文格式日期 例如:2017年1月12日";
-            this.btnDate.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnDate_Click);
-            // 
-            // btnInsertPaper
-            // 
-            this.btnInsertPaper.Label = "横页";
-            this.btnInsertPaper.Name = "btnInsertPaper";
-            this.btnInsertPaper.OfficeImageId = "PageOrientationPortraitLandscape";
-            this.btnInsertPaper.ScreenTip = "插入横向页面";
-            this.btnInsertPaper.ShowImage = true;
-            this.btnInsertPaper.SuperTip = "在当前页之后插入一个横向的A4页面";
-            this.btnInsertPaper.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnInsertPaper_Click);
-            // 
-            // glyFoot
-            // 
-            this.glyFoot.Buttons.Add(this.btnNumberCenter);
-            this.glyFoot.Buttons.Add(this.btnNumberRight);
-            this.glyFoot.Buttons.Add(this.btnNumberOutside);
-            this.glyFoot.Buttons.Add(this.btnNumberOnLocation);
-            this.glyFoot.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            dlGroup3.ScreenTip = "打开字体设置对话框";
+            this.group3.DialogLauncher = dlGroup3;
+            this.group3.DialogLauncherClick += this.group3_DialogLauncherClick;
+
+            // ==================== 组 3：公文部件 ====================
+            this.group4 = this.Factory.CreateRibbonGroup();
+
+            this.mnuRedHeader = this.MakeMenu("mnuRedHeader", "红头向导", "插入红头与发文机关", global::公文排版.Properties.Resources.icon_red_header_32);
+            this.mnuRedHeader.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnHeadSingle = this.MakeButton("btnHeadSingle", "单行发文机关", "插入-单行发文机关", global::公文排版.Properties.Resources.icon_red_header_16, this.btnHeadSingle_Click);
+            this.mnuRedHeader.Items.Add(this.btnHeadSingle);
+            this.btnHeadMulti = this.MakeButton("btnHeadMulti", "联合发文机关", "插入-联合发文机关", global::公文排版.Properties.Resources.icon_red_header_16, this.btnHeadMulti_Click);
+            this.mnuRedHeader.Items.Add(this.btnHeadMulti);
+            this.mnuRedHeader.Items.Add(this.MakeSep());
+            this.btnRedHeaderWizard = this.MakeButton("btnRedHeaderWizard", "可视化红头向导（C1）", "可视化红头向导（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_header_16, this.PlannedFeature_Click);
+            this.mnuRedHeader.Items.Add(this.btnRedHeaderWizard);
+
+            this.mnuRedLine = this.MakeMenu("mnuRedLine", "公文函线", "插入红色间隔线与函线", global::公文排版.Properties.Resources.icon_red_line_16);
+            this.btnLine1 = this.MakeButton("btnLine1", "普通红线", "插入红色间隔线(反线)", global::公文排版.Properties.Resources.icon_red_line_16, this.btnLine1_Click);
+            this.mnuRedLine.Items.Add(this.btnLine1);
+            this.btnLineH1 = this.MakeButton("btnLineH1", "函线(上沿)", "插入红色函线(上沿)", global::公文排版.Properties.Resources.icon_red_line_16, this.BtnLineH1_Click);
+            this.mnuRedLine.Items.Add(this.btnLineH1);
+            this.btnLineH2 = this.MakeButton("btnLineH2", "函线(下沿)", "插入红色函线(下沿)", global::公文排版.Properties.Resources.icon_red_line_16, this.BtnLineH2_Click);
+            this.mnuRedLine.Items.Add(this.btnLineH2);
+            this.mnuRedLine.Items.Add(this.MakeSep());
+            this.btnRedLineStar = this.MakeButton("btnRedLineStar", "五角星函线（C1）", "五角星函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.mnuRedLine.Items.Add(this.btnRedLineStar);
+            this.btnRedLineParty = this.MakeButton("btnRedLineParty", "党发函线（C1）", "党发函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.mnuRedLine.Items.Add(this.btnRedLineParty);
+            this.btnRedLineEqual = this.MakeButton("btnRedLineEqual", "等宽函线（C1）", "等宽函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.mnuRedLine.Items.Add(this.btnRedLineEqual);
+            this.btnRedLineTopBottom = this.MakeButton("btnRedLineTopBottom", "上文武线（C1）", "上文武线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.mnuRedLine.Items.Add(this.btnRedLineTopBottom);
+            this.btnRedLineBottomTop = this.MakeButton("btnRedLineBottomTop", "下文武线（C1）", "下文武线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.mnuRedLine.Items.Add(this.btnRedLineBottomTop);
+            this.btnRedLineClear = this.MakeButton("btnRedLineClear", "清除函线（C1）", "清除函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.mnuRedLine.Items.Add(this.btnRedLineClear);
+
+            this.mnuBanjiClosing = this.MakeMenu("mnuBanjiClosing", "版记落款", "插入版记、落款与日期", global::公文排版.Properties.Resources.icon_banji_16);
+            this.btnFootSingle = this.MakeButton("btnFootSingle", "单行版记", "插入-单行版记线", global::公文排版.Properties.Resources.icon_banji_16, this.btnFootSingle_Click);
+            this.mnuBanjiClosing.Items.Add(this.btnFootSingle);
+            this.btnFootDouble = this.MakeButton("btnFootDouble", "双行版记", "插入-双行版记线", global::公文排版.Properties.Resources.icon_banji_16, this.btnFootDouble_Click);
+            this.mnuBanjiClosing.Items.Add(this.btnFootDouble);
+            this.btnDate = this.MakeButton("btnDate", "插入日期", "插入公文格式日期 例如:2017年1月12日", global::公文排版.Properties.Resources.icon_banji_16, this.btnDate_Click);
+            this.mnuBanjiClosing.Items.Add(this.btnDate);
+            this.mnuBanjiClosing.Items.Add(this.MakeSep());
+            this.btnBanjiWizard = this.MakeButton("btnBanjiWizard", "可视化版记（C2）", "可视化版记（C2 阶段上线）", global::公文排版.Properties.Resources.icon_banji_16, this.PlannedFeature_Click);
+            this.mnuBanjiClosing.Items.Add(this.btnBanjiWizard);
+            this.btnClosingAlign = this.MakeButton("btnClosingAlign", "落款对齐（C2）", "落款对齐（C2 阶段上线）", global::公文排版.Properties.Resources.icon_banji_16, this.PlannedFeature_Click);
+            this.mnuBanjiClosing.Items.Add(this.btnClosingAlign);
+            this.btnDateChinese = this.MakeButton("btnDateChinese", "中文大写日期（C2）", "中文大写日期（C2 阶段上线）", global::公文排版.Properties.Resources.icon_banji_16, this.PlannedFeature_Click);
+            this.mnuBanjiClosing.Items.Add(this.btnDateChinese);
+
+            this.glyFoot = this.MakeGallery("glyFoot", "插入页码", "插入公文格式页码", global::公文排版.Properties.Resources.icon_page_number_16, false);
             this.glyFoot.Description = "插入公文格式页码.";
             this.glyFoot.KeyTip = "#";
-            this.glyFoot.Label = "页码\r";
-            this.glyFoot.Name = "glyFoot";
-            this.glyFoot.OfficeImageId = "HeaderFooterPageNumberInsert";
-            this.glyFoot.ScreenTip = "插入公文页码";
-            this.glyFoot.ShowImage = true;
             this.glyFoot.ShowItemImage = false;
-            this.glyFoot.SuperTip = "插入公文格式页码.";
-            // 
-            // btnNumberCenter
-            // 
-            this.btnNumberCenter.Description = "每页居中显示 — 1 —";
-            this.btnNumberCenter.KeyTip = "1";
-            this.btnNumberCenter.Label = "居中";
-            this.btnNumberCenter.Name = "btnNumberCenter";
-            this.btnNumberCenter.OfficeImageId = "AlignCenter";
-            this.btnNumberCenter.ScreenTip = "每页居中显示— 1 —";
-            this.btnNumberCenter.ShowImage = true;
-            this.btnNumberCenter.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnNumberCenter_Click);
-            // 
-            // btnNumberRight
-            // 
-            this.btnNumberRight.Description = "每页居右显示 — 1 —";
-            this.btnNumberRight.Label = "居右";
-            this.btnNumberRight.Name = "btnNumberRight";
-            this.btnNumberRight.OfficeImageId = "AlignRight";
-            this.btnNumberRight.ScreenTip = "每页居右显示— 1 —";
-            this.btnNumberRight.ShowImage = true;
-            this.btnNumberRight.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnNumberRight_Click);
-            // 
-            // btnNumberOutside
-            // 
-            this.btnNumberOutside.Description = "奇数页右侧,偶数页左侧";
-            this.btnNumberOutside.KeyTip = "2";
-            this.btnNumberOutside.Label = "外侧";
-            this.btnNumberOutside.Name = "btnNumberOutside";
-            this.btnNumberOutside.OfficeImageId = "AlignRight";
-            this.btnNumberOutside.ScreenTip = "每页外侧显示— 1 —";
-            this.btnNumberOutside.ShowImage = true;
-            this.btnNumberOutside.SuperTip = "奇数页右侧,偶数页左侧";
-            this.btnNumberOutside.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnNumberOutside_Click);
-            // 
-            // btnNumberOnLocation
-            // 
-            this.btnNumberOnLocation.Label = "光标处";
-            this.btnNumberOnLocation.Name = "btnNumberOnLocation";
-            this.btnNumberOnLocation.OfficeImageId = "CustomPageMargins";
-            this.btnNumberOnLocation.ScreenTip = "在光标所在位置插入页码,通常用于横页页码等特殊场景.";
-            this.btnNumberOnLocation.ShowImage = true;
-            this.btnNumberOnLocation.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnNumberOnLocation_Click);
-            // 
-            // glySymbol
-            // 
-            this.glySymbol.Buttons.Add(this.btnSymbol_zkh);
-            this.glySymbol.Buttons.Add(this.btnSymbol_hkh);
-            this.glySymbol.Buttons.Add(this.btnSymbol_index);
+            this.glyFoot.ItemImageSize = new Size(16, 16);
+            this.btnNumberCenter = this.MakeButton("btnNumberCenter", "居中", "每页居中显示— 1 —", global::公文排版.Properties.Resources.icon_page_number_16, this.btnNumberCenter_Click);
+            this.glyFoot.Buttons.Add(this.btnNumberCenter);
+            this.btnNumberRight = this.MakeButton("btnNumberRight", "居右", "每页居右显示— 1 —", global::公文排版.Properties.Resources.icon_page_number_16, this.BtnNumberRight_Click);
+            this.glyFoot.Buttons.Add(this.btnNumberRight);
+            this.btnNumberOutside = this.MakeButton("btnNumberOutside", "外侧", "每页外侧显示— 1 —", global::公文排版.Properties.Resources.icon_page_number_16, this.btnNumberOutside_Click);
+            this.glyFoot.Buttons.Add(this.btnNumberOutside);
+            this.btnNumberOnLocation = this.MakeButton("btnNumberOnLocation", "光标处", "在光标所在位置插入页码", global::公文排版.Properties.Resources.icon_page_number_16, this.BtnNumberOnLocation_Click);
+            this.glyFoot.Buttons.Add(this.btnNumberOnLocation);
+
+            this.glySymbol = this.MakeGallery("glySymbol", "公文符号", "插入公文常用符号", global::公文排版.Properties.Resources.icon_symbol_16, false);
             this.glySymbol.ColumnCount = 4;
-            this.glySymbol.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.glySymbol.ItemImageSize = new System.Drawing.Size(16, 16);
-            ribbonDropDownItemImpl2.Label = "㎡";
-            ribbonDropDownItemImpl2.ScreenTip = "平方米";
-            ribbonDropDownItemImpl3.Label = "m³";
-            ribbonDropDownItemImpl3.ScreenTip = "立方米";
-            ribbonDropDownItemImpl4.Label = "‰";
-            ribbonDropDownItemImpl4.ScreenTip = "千分号";
-            ribbonDropDownItemImpl5.Label = "℃";
-            ribbonDropDownItemImpl5.ScreenTip = "摄氏度";
-            ribbonDropDownItemImpl6.Label = "·";
-            ribbonDropDownItemImpl6.ScreenTip = "间隔符";
-            ribbonDropDownItemImpl7.Label = "……";
-            ribbonDropDownItemImpl7.ScreenTip = "省略号";
-            ribbonDropDownItemImpl8.Label = "——";
-            ribbonDropDownItemImpl8.ScreenTip = "破折号";
-            ribbonDropDownItemImpl9.Label = "～";
-            ribbonDropDownItemImpl9.ScreenTip = "连接号";
-            ribbonDropDownItemImpl10.Label = "〔〕";
-            ribbonDropDownItemImpl10.ScreenTip = "六角括号";
-            ribbonDropDownItemImpl11.Label = "《》";
-            ribbonDropDownItemImpl11.ScreenTip = "书名号(双)";
-            ribbonDropDownItemImpl12.Label = "〈〉";
-            ribbonDropDownItemImpl12.ScreenTip = "书名号(单)";
-            ribbonDropDownItemImpl13.Label = "×";
-            ribbonDropDownItemImpl13.ScreenTip = "乘号";
-            ribbonDropDownItemImpl14.Label = "÷";
-            ribbonDropDownItemImpl14.ScreenTip = "除号";
-            ribbonDropDownItemImpl15.Label = "①";
-            ribbonDropDownItemImpl15.ScreenTip = "带圈数字1";
-            ribbonDropDownItemImpl16.Label = "②";
-            ribbonDropDownItemImpl16.ScreenTip = "带圈数字2";
-            ribbonDropDownItemImpl17.Label = "③";
-            ribbonDropDownItemImpl17.ScreenTip = "带圈数字3";
-            ribbonDropDownItemImpl18.Label = "④";
-            ribbonDropDownItemImpl18.ScreenTip = "带圈数字4";
-            ribbonDropDownItemImpl19.Label = "⑤";
-            ribbonDropDownItemImpl19.ScreenTip = "带圈数字5";
-            ribbonDropDownItemImpl20.Label = "⑥";
-            ribbonDropDownItemImpl20.ScreenTip = "带圈数字6";
-            ribbonDropDownItemImpl21.Label = "⑦";
-            ribbonDropDownItemImpl21.ScreenTip = "带圈数字7";
-            ribbonDropDownItemImpl22.Label = "⑧";
-            ribbonDropDownItemImpl22.ScreenTip = "带圈数字8";
-            ribbonDropDownItemImpl23.Label = "⑨";
-            ribbonDropDownItemImpl23.ScreenTip = "带圈数字9";
-            ribbonDropDownItemImpl24.Label = "⑩";
-            ribbonDropDownItemImpl24.ScreenTip = "带圈数字10";
-            ribbonDropDownItemImpl25.Label = "□";
-            ribbonDropDownItemImpl25.ScreenTip = "虚缺号";
-            ribbonDropDownItemImpl26.Label = "★";
-            ribbonDropDownItemImpl26.ScreenTip = "五角星";
-            ribbonDropDownItemImpl27.Label = "※";
-            ribbonDropDownItemImpl27.ScreenTip = "重点号";
-            ribbonDropDownItemImpl28.Label = "￥";
-            ribbonDropDownItemImpl28.ScreenTip = "人民币";
-            ribbonDropDownItemImpl29.Label = "√";
-            ribbonDropDownItemImpl29.ScreenTip = "对勾";
-            ribbonDropDownItemImpl30.Label = "⚪";
-            ribbonDropDownItemImpl30.ScreenTip = "圆圈";
-            ribbonDropDownItemImpl31.Label = "☑";
-            ribbonDropDownItemImpl31.ScreenTip = "勾选";
-            ribbonDropDownItemImpl32.Label = "☒";
-            ribbonDropDownItemImpl32.ScreenTip = "叉选";
-            ribbonDropDownItemImpl33.Label = "☐";
-            ribbonDropDownItemImpl33.ScreenTip = "框选";
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl2);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl3);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl4);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl5);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl6);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl7);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl8);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl9);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl10);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl11);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl12);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl13);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl14);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl15);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl16);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl17);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl18);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl19);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl20);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl21);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl22);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl23);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl24);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl25);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl26);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl27);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl28);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl29);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl30);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl31);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl32);
-            this.glySymbol.Items.Add(ribbonDropDownItemImpl33);
+            this.glySymbol.ItemImageSize = new Size(16, 16);
+            this.glySymbol.ShowItemImage = false;
             this.glySymbol.KeyTip = "@";
-            this.glySymbol.Label = "符号\r";
-            this.glySymbol.Name = "glySymbol";
-            this.glySymbol.OfficeImageId = "StarUnratedFull";
-            this.glySymbol.ScreenTip = "插入公文常用符号";
-            this.glySymbol.ShowImage = true;
-            this.glySymbol.SuperTip = "插入文公常用的标点符号和特殊字符.";
-            this.glySymbol.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.galSymbol_Click);
-            // 
-            // btnSymbol_zkh
-            // 
-            this.btnSymbol_zkh.Label = "将 [] 替换为〔〕";
-            this.btnSymbol_zkh.Name = "btnSymbol_zkh";
-            this.btnSymbol_zkh.ScreenTip = "将 [] 替换为〔〕";
-            this.btnSymbol_zkh.SuperTip = "替换公文中年份的中括号转换为六角括号.支持类似[2012]、[019]、[97]、[2]，不支持[4位以上数字]或[中英文字符]";
-            this.btnSymbol_zkh.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSymbol_zkh_Click);
-            // 
-            // btnSymbol_hkh
-            // 
-            this.btnSymbol_hkh.Label = "将【】替换为〔〕";
-            this.btnSymbol_hkh.Name = "btnSymbol_hkh";
-            this.btnSymbol_hkh.ScreenTip = "将【】替换为〔〕";
-            this.btnSymbol_hkh.SuperTip = "替换公文中年份的黑括号转换为六角括号.支持类似[2012]、[019]、[97]、[2]，不支持[4位以上数字]或[中英文字符]";
-            this.btnSymbol_hkh.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSymbol_hkh_Click);
-            // 
-            // btnSymbol_index
-            // 
-            this.btnSymbol_index.Label = "转换数字为带圈序号";
-            this.btnSymbol_index.Name = "btnSymbol_index";
-            this.btnSymbol_index.ScreenTip = "对选中数字转换为带圈序号,仅支持1-20.";
-            this.btnSymbol_index.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnSymbol_index_Click);
-            // 
-            // btnInsertSignPic
-            // 
-            this.btnInsertSignPic.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnInsertSignPic.Items.Add(this.btnInsertSignPicLink);
-            this.btnInsertSignPic.Items.Add(this.btnInsertSignPicSave);
-            this.btnInsertSignPic.KeyTip = "!";
-            this.btnInsertSignPic.Label = "公章\r";
-            this.btnInsertSignPic.Name = "btnInsertSignPic";
-            this.btnInsertSignPic.OfficeImageId = "StampTool";
-            this.btnInsertSignPic.ScreenTip = "加盖公章";
-            this.btnInsertSignPic.SuperTip = "插入或者链接公章图片.";
-            this.btnInsertSignPic.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnInsertSignPic_Click);
-            // 
-            // btnInsertSignPicLink
-            // 
-            this.btnInsertSignPicLink.Label = "连接公章";
-            this.btnInsertSignPicLink.Name = "btnInsertSignPicLink";
-            this.btnInsertSignPicLink.OfficeImageId = "EditLinks";
-            this.btnInsertSignPicLink.ScreenTip = "以连接方式插入公章图片(更安全)";
-            this.btnInsertSignPicLink.ShowImage = true;
+            this.glySymbol.Click += this.galSymbol_Click;
+            this.btnSymbol_zkh = this.MakeButton("btnSymbol_zkh", "将 [] 替换为〔〕", "将 [] 替换为〔〕", global::公文排版.Properties.Resources.icon_symbol_16, this.btnSymbol_zkh_Click);
+            this.glySymbol.Buttons.Add(this.btnSymbol_zkh);
+            this.btnSymbol_hkh = this.MakeButton("btnSymbol_hkh", "将【】替换为〔〕", "将【】替换为〔〕", global::公文排版.Properties.Resources.icon_symbol_16, this.btnSymbol_hkh_Click);
+            this.glySymbol.Buttons.Add(this.btnSymbol_hkh);
+            this.btnSymbol_index = this.MakeButton("btnSymbol_index", "转换数字为带圈序号", "对选中数字转换为带圈序号,仅支持1-20.", global::公文排版.Properties.Resources.icon_symbol_16, this.BtnSymbol_index_Click);
+            this.glySymbol.Buttons.Add(this.btnSymbol_index);
+            AddSymbolItems();
+
+            this.btnAttachmentNote = this.MakeButton("btnAttachmentNote", "附件说明", "插入附件说明（C1 阶段上线）", global::公文排版.Properties.Resources.icon_attachment_16, this.PlannedFeature_Click);
+
+            this.mnuSeal = this.MakeMenu("mnuSeal", "电子签章", "插入与管理电子印章", global::公文排版.Properties.Resources.icon_seal_16);
+            this.btnInsertSignPicLink = this.MakeButton("btnInsertSignPicLink", "连接公章", "以连接方式插入公章图片(更安全)", global::公文排版.Properties.Resources.icon_seal_16, this.btnInsertSignPicLink_Click);
             this.btnInsertSignPicLink.SuperTip = "此方式插入的图片不会保存到文档中,分发给别人时,由于找不到公章图片的位置,将无法看到公章.";
-            this.btnInsertSignPicLink.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnInsertSignPicLink_Click);
-            // 
-            // btnInsertSignPicSave
-            // 
-            this.btnInsertSignPicSave.Label = "插入公章";
-            this.btnInsertSignPicSave.Name = "btnInsertSignPicSave";
-            this.btnInsertSignPicSave.OfficeImageId = "SaveAttachments";
-            this.btnInsertSignPicSave.ScreenTip = "嵌入公章图片";
-            this.btnInsertSignPicSave.ShowImage = true;
+            this.mnuSeal.Items.Add(this.btnInsertSignPicLink);
+            this.btnInsertSignPicSave = this.MakeButton("btnInsertSignPicSave", "插入公章", "嵌入公章图片", global::公文排版.Properties.Resources.icon_seal_16, this.btnInsertSignPicSave_Click);
             this.btnInsertSignPicSave.SuperTip = "此方式插入的公章将被保存到文档中,会增加文档尺寸.";
-            this.btnInsertSignPicSave.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnInsertSignPicSave_Click);
-            // 
-            // group6
-            // 
-            ribbonDialogLauncherImpl4.OfficeImageId = "SaveAttachments";
-            ribbonDialogLauncherImpl4.ScreenTip = "修改摘要信息";
-            this.group6.DialogLauncher = ribbonDialogLauncherImpl4;
-            this.group6.Items.Add(this.glyBak);
-            this.group6.Items.Add(this.btnProtectDoc);
-            this.group6.Items.Add(this.glyPassword);
-            this.group6.Items.Add(this.mnuCharMarks);
-            this.group6.Items.Add(this.buttonGroup1);
-            this.group6.Label = "其他";
-            this.group6.Name = "group6";
-            this.group6.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group6_DialogLauncherClick);
-            // 
-            // glyBak
-            // 
+            this.mnuSeal.Items.Add(this.btnInsertSignPicSave);
+            this.mnuSeal.Items.Add(this.MakeSep());
+            this.btnSealManager = this.MakeButton("btnSealManager", "印章管理（C3）", "印章管理（C3 阶段上线）", global::公文排版.Properties.Resources.icon_seal_16, this.PlannedFeature_Click);
+            this.mnuSeal.Items.Add(this.btnSealManager);
+            this.btnSealQuick = this.MakeButton("btnSealQuick", "常用印章（C3）", "常用印章（C3 阶段上线）", global::公文排版.Properties.Resources.icon_seal_16, this.PlannedFeature_Click);
+            this.mnuSeal.Items.Add(this.btnSealQuick);
+
+            this.group4.Items.Add(this.mnuRedHeader);
+            this.group4.Items.Add(this.mnuRedLine);
+            this.group4.Items.Add(this.mnuBanjiClosing);
+            this.group4.Items.Add(this.glyFoot);
+            this.group4.Items.Add(this.glySymbol);
+            this.group4.Items.Add(this.btnAttachmentNote);
+            this.group4.Items.Add(this.mnuSeal);
+            this.group4.Label = "公文部件";
+            this.group4.Name = "group4";
+
+            // ==================== 组 4：表格与图 ====================
+            this.grpTableImage = this.Factory.CreateRibbonGroup();
+
+            this.mnuTableFormat = this.MakeMenu("mnuTableFormat", "表格美化", "表格快速美化（B3 阶段上线）", global::公文排版.Properties.Resources.icon_table_format_32);
+            this.mnuTableFormat.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnTableGrid = this.MakeButton("btnTableGrid", "标准网格表（B3）", "将所选表格设置为标准公文网格表", global::公文排版.Properties.Resources.icon_table_format_16, this.PlannedFeature_Click);
+            this.mnuTableFormat.Items.Add(this.btnTableGrid);
+            this.btnTableThreeLine = this.MakeButton("btnTableThreeLine", "三线表（B3）", "将所选表格设置为三线表", global::公文排版.Properties.Resources.icon_table_format_16, this.PlannedFeature_Click);
+            this.mnuTableFormat.Items.Add(this.btnTableThreeLine);
+
+            this.btnTableRepeatHeader = this.MakeButton("btnTableRepeatHeader", "跨页表头", "设置表格跨页重复标题行（B3 阶段上线）", global::公文排版.Properties.Resources.icon_table_header_16, this.PlannedFeature_Click);
+            this.btnTableFitMargin = this.MakeButton("btnTableFitMargin", "撑满版心", "表格宽度撑满版心（B3 阶段上线）", global::公文排版.Properties.Resources.icon_table_fit_16, this.PlannedFeature_Click);
+
+            this.mnuImageTools = this.MakeMenu("mnuImageTools", "图片居中", "图片与图形对象工具", global::公文排版.Properties.Resources.icon_image_center_16);
+            this.btnImageCenter = this.MakeButton("btnImageCenter", "图片居中（B3）", "将文档中的图片居中排列", global::公文排版.Properties.Resources.icon_image_center_16, this.PlannedFeature_Click);
+            this.mnuImageTools.Items.Add(this.btnImageCenter);
+            this.mnuImageTools.Items.Add(this.MakeSep());
+
+            this.mnuSelect = this.MakeMenu("mnuSelect", "选择对象", "快速选择文档中的对象", global::公文排版.Properties.Resources.icon_image_center_16);
+            this.btnSelectSharp = this.MakeButton("btnSelectSharp", "选择所有非嵌入图形", "选择所有非嵌入式图形", global::公文排版.Properties.Resources.icon_image_center_16, this.BtnSelectSharp_Click);
+            this.mnuSelect.Items.Add(this.btnSelectSharp);
+            this.btnSelectTables = this.MakeButton("btnSelectTables", "选择所有表格", "选择所有表格", global::公文排版.Properties.Resources.icon_image_center_16, this.BtnSelectTables_Click);
+            this.mnuSelect.Items.Add(this.btnSelectTables);
+            this.btnSelectCurrentPage = this.MakeButton("btnSelectCurrentPage", "选择当前页", "选择当前页所有对象", global::公文排版.Properties.Resources.icon_image_center_16, this.btnSelectCurrentPage_Click);
+            this.mnuSelect.Items.Add(this.btnSelectCurrentPage);
+            this.btnSelectObject = this.MakeButton("btnSelectObject", "选择对象", "选择对象", global::公文排版.Properties.Resources.icon_image_center_16, this.btnSelectObject_Click);
+            this.mnuSelect.Items.Add(this.btnSelectObject);
+            this.mnuImageTools.Items.Add(this.mnuSelect);
+
+            this.mnuConvert = this.MakeMenu("mnuConvert", "图形布局转换", "转换图形对象的环绕方式", global::公文排版.Properties.Resources.icon_image_center_16);
+            this.mnuInLineSharp = this.MakeMenu("mnuInLineSharp", "嵌入型转浮动型", "将嵌入型图形转为浮动型", global::公文排版.Properties.Resources.icon_image_center_16);
+            this.btnSharp2OnText = this.MakeButton("btnSharp2OnText", "转成上下型环绕", "将图形对象转为上下型环绕", global::公文排版.Properties.Resources.icon_image_center_16, this.btnSharp2OnText_Click);
+            this.mnuInLineSharp.Items.Add(this.btnSharp2OnText);
+            this.btnSharp2Wrapping = this.MakeButton("btnSharp2Wrapping", "转成四周型环绕", "将图形对象转为四周型环绕", global::公文排版.Properties.Resources.icon_image_center_16, this.btnSharp2Wrapping_Click);
+            this.mnuInLineSharp.Items.Add(this.btnSharp2Wrapping);
+            this.btnSharp2TopBonttom = this.MakeButton("btnSharp2TopBonttom", "转成衬于文字下方", "将图形对象转为衬于文字下方", global::公文排版.Properties.Resources.icon_image_center_16, this.btnSharp2TopBonttom_Click);
+            this.mnuInLineSharp.Items.Add(this.btnSharp2TopBonttom);
+            this.mnuConvert.Items.Add(this.mnuInLineSharp);
+            this.btnSharp2Top = this.MakeButton("btnSharp2Top", "浮动型转嵌入型", "将浮动型图形转为嵌入型", global::公文排版.Properties.Resources.icon_image_center_16, this.btnSharp2Top_Click);
+            this.mnuConvert.Items.Add(this.btnSharp2Top);
+            this.mnuImageTools.Items.Add(this.mnuConvert);
+
+            this.grpTableImage.Items.Add(this.mnuTableFormat);
+            this.grpTableImage.Items.Add(this.btnTableRepeatHeader);
+            this.grpTableImage.Items.Add(this.btnTableFitMargin);
+            this.grpTableImage.Items.Add(this.mnuImageTools);
+            this.grpTableImage.Label = "表格与图";
+            this.grpTableImage.Name = "grpTableImage";
+
+            // ==================== 组 5：审校定稿 ====================
+            this.grpReview = this.Factory.CreateRibbonGroup();
+
+            this.btnAuditPane = this.MakeLargeButton("btnAuditPane", "格式体检", "一键检查公文格式问题（C4 阶段上线）", global::公文排版.Properties.Resources.icon_audit_32, this.PlannedFeature_Click);
+
+            this.mnuCleanFinal = this.MakeMenu("mnuCleanFinal", "清洁定稿", "定稿前清理与脱敏工具", global::公文排版.Properties.Resources.icon_clean_final_16);
+            this.btnCleanFinalPlan = this.MakeButton("btnCleanFinalPlan", "一键清洁定稿（C4）", "一键完成定稿前清洁（C4 阶段上线）", global::公文排版.Properties.Resources.icon_clean_final_16, this.PlannedFeature_Click);
+            this.mnuCleanFinal.Items.Add(this.btnCleanFinalPlan);
+            this.btnDesensitize = this.MakeButton("btnDesensitize", "脱敏清理（C4）", "清理批注、修订与隐私信息（C4 阶段上线）", global::公文排版.Properties.Resources.icon_clean_final_16, this.PlannedFeature_Click);
+            this.mnuCleanFinal.Items.Add(this.btnDesensitize);
+            this.mnuCleanFinal.Items.Add(this.MakeSep());
+            this.mnuCharMarks = this.MakeMenu("mnuCharMarks", "字符标记", "着重号与隐藏文字", global::公文排版.Properties.Resources.icon_clean_final_16);
+            this.btnUnderDot = this.MakeToggle("btnUnderDot", "着重号", "给选中文字添加或取消着重号", global::公文排版.Properties.Resources.icon_clean_final_16, this.btnUnderDot_Click);
+            this.mnuCharMarks.Items.Add(this.btnUnderDot);
+            this.btnHideFont = this.MakeToggle("btnHideFont", "隐藏文字", "隐藏或显示选中文字", global::公文排版.Properties.Resources.icon_clean_final_16, this.btnHideFont_Click);
+            this.mnuCharMarks.Items.Add(this.btnHideFont);
+            this.mnuCleanFinal.Items.Add(this.mnuCharMarks);
+
+            this.mnuFontChange = this.MakeMenu("mnuFontChange", "字体更改", "字体互转与公文字体自检", global::公文排版.Properties.Resources.icon_font_change_16);
+            this.btnFontFSgb2312 = this.MakeButton("btnFontFSgb2312", "仿宋_GB2312 转 仿宋", "将仿宋_GB2312字体替换为仿宋", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontFSgb2312_Click);
+            this.mnuFontChange.Items.Add(this.btnFontFSgb2312);
+            this.btnFontFS = this.MakeButton("btnFontFS", "仿宋 转 仿宋_GB2312", "将仿宋字体替换为仿宋_GB2312", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontFS_Click);
+            this.mnuFontChange.Items.Add(this.btnFontFS);
+            this.btnFontFZFS2FS = this.MakeButton("btnFontFZFS2FS", "方正仿宋 转 仿宋", "将方正仿宋替换为仿宋", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontFZFS2FS_Click);
+            this.mnuFontChange.Items.Add(this.btnFontFZFS2FS);
+            this.btnFontFS2FZFS = this.MakeButton("btnFontFS2FZFS", "仿宋 转 方正仿宋", "将仿宋替换为方正仿宋", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontFS2FZFS_Click);
+            this.mnuFontChange.Items.Add(this.btnFontFS2FZFS);
+            this.btnFontKTgb2312 = this.MakeButton("btnFontKTgb2312", "楷体_GB2312 转 楷体", "将楷体_GB2312字体替换为楷体", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontKTgb2312_Click);
+            this.mnuFontChange.Items.Add(this.btnFontKTgb2312);
+            this.btnFontKT = this.MakeButton("btnFontKT", "楷体 转 楷体_GB2312", "将楷体替换为楷体_GB2312", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontKT_Click);
+            this.mnuFontChange.Items.Add(this.btnFontKT);
+            this.btnFontFZKT2KT = this.MakeButton("btnFontFZKT2KT", "方正楷体 转 楷体", "将方正楷体替换为楷体", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontFZKT2KT_Click);
+            this.mnuFontChange.Items.Add(this.btnFontFZKT2KT);
+            this.btnFontKT2FZKT = this.MakeButton("btnFontKT2FZKT", "楷体 转 方正楷体", "将楷体替换为方正楷体", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontKT2FZKT_Click);
+            this.mnuFontChange.Items.Add(this.btnFontKT2FZKT);
+            this.btnFontBS2HT = this.MakeButton("btnFontBS2HT", "仿宋 转 黑体", "将仿宋替换为黑体", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontBS2HT_Click);
+            this.mnuFontChange.Items.Add(this.btnFontBS2HT);
+            this.btnFontHT2BS = this.MakeButton("btnFontHT2BS", "黑体 转 仿宋", "将黑体替换为仿宋", global::公文排版.Properties.Resources.icon_font_change_16, this.btnFontHT2BS_Click);
+            this.mnuFontChange.Items.Add(this.btnFontHT2BS);
+            this.mnuFontChange.Items.Add(this.MakeSep());
+            this.btnFontChangeDialog = this.MakeButton("btnFontChangeDialog", "字体互转...", "打开字体互转对话框", global::公文排版.Properties.Resources.icon_font_change_16, this.BtnFontChangeDialog_Click);
+            this.mnuFontChange.Items.Add(this.btnFontChangeDialog);
+            this.mnuFontChange.Items.Add(this.MakeSep());
+            this.btnFontCheck = this.MakeButton("btnFontCheck", "检测本机公文字体", "检查本机已安装的公文常用字体并给出替代建议", global::公文排版.Properties.Resources.icon_font_change_16, this.BtnFontCheck_Click);
+            this.mnuFontChange.Items.Add(this.btnFontCheck);
+
+            this.mnuCleanup = this.MakeMenu("mnuCleanup", "清理工具", "排版清理与标点转换工具", global::公文排版.Properties.Resources.icon_cleanup_16);
+            this.btnFormatFullLine = this.MakeButton("btnFormatFullLine", "断行重排", "恢复不正确的换行", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatFullLine_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatFullLine);
+            this.btnFormatR2N = this.MakeButton("btnFormatR2N", "换行符转回车", "将软回车转换为硬回车", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatR2N_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatR2N);
+            this.btnFormatDelSpace = this.MakeButton("btnFormatDelSpace", "删除空白", "删除段落内的空格和制表符", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatDelSpace_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatDelSpace);
+            this.btnFormatDelSelectSpace = this.MakeButton("btnFormatDelSelectSpace", "删除选区空白", "删除选定范围内的空格和制表符", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatDelSelectSpace_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatDelSelectSpace);
+            this.btnFormatDelEmptyLine = this.MakeButton("btnFormatDelEmptyLine", "删除空行", "删除文档中的空行", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatDelEmptyLine_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatDelEmptyLine);
+            this.btnFormatDelSelectEmptyLine = this.MakeButton("btnFormatDelSelectEmptyLine", "删除选区空行", "删除选定范围内的空行", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatDelSelectEmptyLine_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatDelSelectEmptyLine);
+            this.btnFormatDelGraphic = this.MakeButton("btnFormatDelGraphic", "删除图形", "删除文档中的图形对象", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatDelGraphic_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatDelGraphic);
+            this.btnFormatRemoveURL = this.MakeButton("btnFormatRemoveURL", "删除超链接", "删除文档中的超链接", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatRemoveURL_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatRemoveURL);
+            this.btnFormatAddSpace = this.MakeButton("btnFormatAddSpace", "添加空格", "在中文与英文数字之间添加空格", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatAddSpace_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatAddSpace);
+            this.btnFormatE2C = this.MakeButton("btnFormatE2C", "英文标点转中文", "将英文标点转换为中文标点", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatE2C_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatE2C);
+            this.btnFormatC2E = this.MakeButton("btnFormatC2E", "中文标点转英文", "将中文标点转换为英文标点", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatC2E_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatC2E);
+            this.btnFormatFrame2txt = this.MakeButton("btnFormatFrame2txt", "文本框转文字", "将文本框内容转为正文文字", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatFrame2txt_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatFrame2txt);
+            this.btnFormatParaPage = this.MakeButton("btnFormatParaPage", "段落分页", "为所选段落设置段前分页", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnFormatParaPage_Click);
+            this.mnuCleanup.Items.Add(this.btnFormatParaPage);
+            this.mnuCleanup.Items.Add(this.MakeSep());
+            this.btnHeadNoLine = this.MakeButton("btnHeadNoLine", "删除页眉横线", "删除页眉横线", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnHeadNoLine_Click);
+            this.mnuCleanup.Items.Add(this.btnHeadNoLine);
+            this.btnHeadDelete = this.MakeButton("btnHeadDelete", "删除页眉", "清空文档所有节的页眉内容并去除页眉横线", global::公文排版.Properties.Resources.icon_cleanup_16, this.BtnHeadDelete_Click);
+            this.mnuCleanup.Items.Add(this.btnHeadDelete);
+            this.mnuCleanup.Items.Add(this.MakeSep());
+            this.btnCleanupPageBreak = this.MakeButton("btnCleanupPageBreak", "删除分页符", "删除范围/文档中的分页符", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupPageBreak_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupPageBreak);
+            this.btnCleanupSectionBreak = this.MakeButton("btnCleanupSectionBreak", "删除分节符", "删除范围/文档中的分节符（会合并页面设置）", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupSectionBreak_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupSectionBreak);
+            this.btnCleanupFooter = this.MakeButton("btnCleanupFooter", "删除页脚", "清空文档所有节的页脚内容（含页码域）并去除页脚边框", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupFooter_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupFooter);
+            this.btnCleanupImages = this.MakeButton("btnCleanupImages", "删除全部图片", "删除范围/文档中的全部图片", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupImages_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupImages);
+            this.btnCleanupTables = this.MakeButton("btnCleanupTables", "删除全部表格", "删除范围/文档中的全部表格", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupTables_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupTables);
+            this.btnCleanupCharts = this.MakeButton("btnCleanupCharts", "删除全部图表", "删除范围/文档中的全部图表", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupCharts_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupCharts);
+            this.btnCleanupTextFrames = this.MakeButton("btnCleanupTextFrames", "全文框转文字", "将全文文本框转为正文文字并删除原文本框", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnCleanupTextFrames_Click);
+            this.mnuCleanup.Items.Add(this.btnCleanupTextFrames);
+
+            this.grpReview.Items.Add(this.btnAuditPane);
+            this.grpReview.Items.Add(this.mnuCleanFinal);
+            this.grpReview.Items.Add(this.mnuFontChange);
+            this.grpReview.Items.Add(this.mnuCleanup);
+            this.grpReview.Label = "审校定稿";
+            this.grpReview.Name = "grpReview";
+
+            // ==================== 组 6：发布导出 ====================
+            this.group6 = this.Factory.CreateRibbonGroup();
+
+            this.glyBak = this.MakeGallery("glyBak", "导出副本", "生成其他格式的副本用于分享", global::公文排版.Properties.Resources.icon_export_32, true);
+            this.glyBak.ItemImageSize = new Size(32, 32);
+            this.glyBak.KeyTip = "E";
+            this.glyBak.Click += this.GlyBak_Click;
+            this.glyBak.ItemsLoading += this.GlyBak_ItemsLoading;
+            this.btnSaveAsPDF = this.MakeButton("btnSaveAsPDF", "PDF", "导出为PDF", global::公文排版.Properties.Resources.icon_batch_pdf_16, this.btnSaveAsPDF_Click);
+            this.btnSaveAsDoc = this.MakeButton("btnSaveAsDoc", "DOC", "导出为DOC", global::公文排版.Properties.Resources.icon_export_32, this.btnSaveAsDoc_Click);
+            this.btnSaveAsPic = this.MakeButton("btnSaveAsPic", "PNG", "导出为PNG", global::公文排版.Properties.Resources.icon_export_32, this.btnSaveAsPic_Click);
+            this.btnSaveAsJPG = this.MakeButton("btnSaveAsJPG", "JPG", "导出为JPG", global::公文排版.Properties.Resources.icon_export_32, this.BtnSaveAsJPG_Click);
+            this.btnSaveAsPicAt = this.MakeButton("btnSaveAsPicAt", "当前页存图", "将当前页保存为图片", global::公文排版.Properties.Resources.icon_export_32, this.btnSaveAsPicAt_Click);
+            this.btnSaveAsPicAt.Visible = false;
             this.glyBak.Buttons.Add(this.btnSaveAsPDF);
             this.glyBak.Buttons.Add(this.btnSaveAsDoc);
             this.glyBak.Buttons.Add(this.btnSaveAsPic);
             this.glyBak.Buttons.Add(this.btnSaveAsJPG);
             this.glyBak.Buttons.Add(this.btnSaveAsPicAt);
-            this.glyBak.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.glyBak.ItemImageSize = new System.Drawing.Size(32, 32);
-            ribbonDropDownItemImpl34.Label = "生成 PDF 文档副本";
-            ribbonDropDownItemImpl34.OfficeImageId = "FileEmailAsPdfEmailAttachment";
-            ribbonDropDownItemImpl34.ScreenTip = "在文档所在文件夹下,生成 PDF 格式的同名.pdf文档";
-            ribbonDropDownItemImpl35.Label = "生成 DOC 文档副本";
-            ribbonDropDownItemImpl35.OfficeImageId = "FileSaveAsWord97_2003";
-            ribbonDropDownItemImpl35.ScreenTip = "在文档所在文件夹下,生成Word97/2003格式的同名doc文档";
-            ribbonDropDownItemImpl36.Label = "生成 PNG 图片副本";
-            ribbonDropDownItemImpl36.OfficeImageId = "SaveAsPng";
-            ribbonDropDownItemImpl36.ScreenTip = "在文档所在文件夹下,生成一组 PNG 图片格式的同名_n.png文档";
-            ribbonDropDownItemImpl37.Label = "生成 JPG 图片副本";
-            ribbonDropDownItemImpl37.OfficeImageId = "SaveAsJpg";
-            ribbonDropDownItemImpl37.ScreenTip = "在文档所在文件夹下,生成一组 JPG 图片格式的同名_n.jpg文档";
-            this.glyBak.Items.Add(ribbonDropDownItemImpl34);
-            this.glyBak.Items.Add(ribbonDropDownItemImpl35);
-            this.glyBak.Items.Add(ribbonDropDownItemImpl36);
-            this.glyBak.Items.Add(ribbonDropDownItemImpl37);
-            this.glyBak.Label = "副本\r";
-            this.glyBak.Name = "glyBak";
-            this.glyBak.OfficeImageId = "FileSaveAs";
-            this.glyBak.ScreenTip = "保存副本文件";
-            this.glyBak.ShowImage = true;
-            this.glyBak.SuperTip = "生成其他格式的副本用于分享.";
-            this.glyBak.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.GlyBak_Click);
-            this.glyBak.ItemsLoading += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.GlyBak_ItemsLoading);
-            // 
-            // btnSaveAsPDF
-            // 
-            this.btnSaveAsPDF.Label = "生成 PDF 副本";
-            this.btnSaveAsPDF.Name = "btnSaveAsPDF";
-            this.btnSaveAsPDF.OfficeImageId = "FileEmailAsPdfEmailAttachment";
-            this.btnSaveAsPDF.ScreenTip = "生成 PDF 副本";
-            this.btnSaveAsPDF.ShowImage = true;
-            this.btnSaveAsPDF.SuperTip = "在文档同一个文件夹里生成同名的PDF格式副本";
-            this.btnSaveAsPDF.Visible = false;
-            this.btnSaveAsPDF.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSaveAsPDF_Click);
-            // 
-            // btnSaveAsDoc
-            // 
-            this.btnSaveAsDoc.Label = "生成 DOC 副本";
-            this.btnSaveAsDoc.Name = "btnSaveAsDoc";
-            this.btnSaveAsDoc.OfficeImageId = "FileSaveAsWord97_2003";
-            this.btnSaveAsDoc.ScreenTip = "生成 DOC 副本";
-            this.btnSaveAsDoc.ShowImage = true;
-            this.btnSaveAsDoc.SuperTip = "在文档同一个文件夹里生成同名的Word97-Word2003格式副本";
-            this.btnSaveAsDoc.Visible = false;
-            this.btnSaveAsDoc.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSaveAsDoc_Click);
-            // 
-            // btnSaveAsPic
-            // 
-            this.btnSaveAsPic.Label = "生成 PNG 图片副本";
-            this.btnSaveAsPic.Name = "btnSaveAsPic";
-            this.btnSaveAsPic.OfficeImageId = "SaveAsPng";
-            this.btnSaveAsPic.ScreenTip = "将文档按页面保存为PNG图片";
-            this.btnSaveAsPic.ShowImage = true;
-            this.btnSaveAsPic.SuperTip = "将文档以PNG图片形式保存到同一目录下.通常用于无法保存排版格式,又无PDF或word的环境,";
-            this.btnSaveAsPic.Visible = false;
-            this.btnSaveAsPic.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSaveAsPic_Click);
-            // 
-            // btnSaveAsJPG
-            // 
-            this.btnSaveAsJPG.Label = "生成 JPG 图片副本";
-            this.btnSaveAsJPG.Name = "btnSaveAsJPG";
-            this.btnSaveAsJPG.OfficeImageId = "SaveAsJpg";
-            this.btnSaveAsJPG.ScreenTip = "将文档按页面保存为JPG图片";
-            this.btnSaveAsJPG.ShowImage = true;
-            this.btnSaveAsJPG.SuperTip = "将文档以JPG图片形式保存到同一目录下.通常用于无法保存排版格式,又无PDF或word的环境,Jpg更适合文章内含有大量插图的页面.";
-            this.btnSaveAsJPG.Visible = false;
-            this.btnSaveAsJPG.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnSaveAsJPG_Click);
-            // 
-            // btnSaveAsPicAt
-            // 
-            this.btnSaveAsPicAt.Label = "当前页面存为 PNG/JPG/TIFF 图片...";
-            this.btnSaveAsPicAt.Name = "btnSaveAsPicAt";
-            this.btnSaveAsPicAt.OfficeImageId = "PicturePropertiesAlternativeText";
-            this.btnSaveAsPicAt.ScreenTip = "将当前页面单独保存为图片格式";
-            this.btnSaveAsPicAt.ShowImage = true;
-            this.btnSaveAsPicAt.SuperTip = "图片格式为Png/jpg/Tiff, 与保存副本不同,单独保存图片时需要指定路径和格式.";
-            this.btnSaveAsPicAt.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSaveAsPicAt_Click);
-            // 
-            // btnProtectDoc
-            // 
-            this.btnProtectDoc.Label = "限制编辑";
-            this.btnProtectDoc.Name = "btnProtectDoc";
-            this.btnProtectDoc.OfficeImageId = "ProtectDocument";
-            this.btnProtectDoc.ScreenTip = "打开限制编辑窗格";
-            this.btnProtectDoc.ShowImage = true;
-            this.btnProtectDoc.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnProtectDoc_Click);
-            // 
-            // glyPassword
-            // 
+            AddExportItems();
+
+            this.btnBatchPdf = this.MakeButton("btnBatchPdf", "批量转PDF", "批量将文档转换为 PDF（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_pdf_16, this.PlannedFeature_Click);
+            this.btnBatchMerge = this.MakeButton("btnBatchMerge", "批量合并", "批量合并多个文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_merge_16, this.PlannedFeature_Click);
+            this.mnuBatchSplit = this.MakeMenu("mnuBatchSplit", "批量拆分", "批量拆分文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_split_16);
+            this.btnSplitBySection = this.MakeButton("btnSplitBySection", "按节拆分", "按分节符将文档拆分为多个文档", global::公文排版.Properties.Resources.icon_batch_split_16, this.btnSplit_Click);
+            this.mnuBatchSplit.Items.Add(this.btnSplitBySection);
+            this.btnSplitByPage = this.MakeButton("btnSplitByPage", "按页拆分（C5）", "按页拆分文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_split_16, this.PlannedFeature_Click);
+            this.mnuBatchSplit.Items.Add(this.btnSplitByPage);
+            this.btnSplitSelection = this.MakeButton("btnSplitSelection", "选区另存（C5）", "将选区另存为新文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_split_16, this.PlannedFeature_Click);
+            this.mnuBatchSplit.Items.Add(this.btnSplitSelection);
+
+            this.mnuQuickPrint = this.MakeMenu("mnuQuickPrint", "快捷打印", "快捷打印：直接打印/打印当页/奇数页/偶数页", global::公文排版.Properties.Resources.icon_quick_print_16);
+            this.btnPrintDirect = this.MakeButton("btnPrintDirect", "直接打印", "直接打印当前文档", global::公文排版.Properties.Resources.icon_quick_print_16, this.btnPrintDirect_Click);
+            this.mnuQuickPrint.Items.Add(this.btnPrintDirect);
+            this.btnPrintCurrentPage = this.MakeButton("btnPrintCurrentPage", "打印当页", "仅打印当前页", global::公文排版.Properties.Resources.icon_quick_print_16, this.btnPrintCurrentPage_Click);
+            this.mnuQuickPrint.Items.Add(this.btnPrintCurrentPage);
+            this.btnPrintOdd = this.MakeButton("btnPrintOdd", "打印奇数页", "仅打印奇数页", global::公文排版.Properties.Resources.icon_quick_print_16, this.btnPrintOdd_Click);
+            this.mnuQuickPrint.Items.Add(this.btnPrintOdd);
+            this.btnPrintEven = this.MakeButton("btnPrintEven", "打印偶数页", "仅打印偶数页", global::公文排版.Properties.Resources.icon_quick_print_16, this.btnPrintEven_Click);
+            this.mnuQuickPrint.Items.Add(this.btnPrintEven);
+
+            this.btnProtectDoc = this.MakeToggle("btnProtectDoc", "限制编辑", "限制文档编辑", global::公文排版.Properties.Resources.icon_protect_16, this.btnProtectDoc_Click);
+
+            this.glyPassword = this.MakeGallery("glyPassword", "文档加密", "设置与清除文档密码", global::公文排版.Properties.Resources.icon_encrypt_16, false);
+            this.glyPassword.Description = "设置与清除文档密码";
+            this.glyPassword.ShowItemImage = false;
+            this.glyPassword.ItemImageSize = new Size(16, 16);
+            this.btnSetPW = this.MakeButton("btnSetPW", "设置密码", "设置文档打开密码", global::公文排版.Properties.Resources.icon_encrypt_16, this.btnSetPW_Click);
             this.glyPassword.Buttons.Add(this.btnSetPW);
+            this.btnClearOpenPW = this.MakeButton("btnClearOpenPW", "清除打开密码", "清除文档打开密码", global::公文排版.Properties.Resources.icon_encrypt_16, this.btnClaerPW_Click);
             this.glyPassword.Buttons.Add(this.btnClearOpenPW);
+            this.btnClearProtectPW = this.MakeButton("btnClearProtectPW", "清除修改密码", "清除文档修改密码", global::公文排版.Properties.Resources.icon_encrypt_16, this.btnClearProtectPW_Click);
             this.glyPassword.Buttons.Add(this.btnClearProtectPW);
-            this.glyPassword.Label = "文档加密";
-            this.glyPassword.Name = "glyPassword";
-            this.glyPassword.OfficeImageId = "PasswordProtectSection";
-            this.glyPassword.ScreenTip = "文档设置/取消密码";
-            this.glyPassword.ShowImage = true;
-            this.glyPassword.SuperTip = "设置或取消文档打开时的密码口令";
-            // 
-            // btnSetPW
-            // 
-            this.btnSetPW.Label = "设置密码";
-            this.btnSetPW.Name = "btnSetPW";
-            this.btnSetPW.OfficeImageId = "WebControlPassword";
-            this.btnSetPW.ScreenTip = "设置或取消文档打开/修改密码.";
-            this.btnSetPW.ShowImage = true;
-            this.btnSetPW.SuperTip = "打开密码:打开文档时要求输入,密码不正确将无法打开文档. 修改密码:不知道密码,可以只读方式打开文档.";
-            this.btnSetPW.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSetPW_Click);
-            // 
-            // btnClearOpenPW
-            // 
-            this.btnClearOpenPW.Label = "清除打开密码";
-            this.btnClearOpenPW.Name = "btnClearOpenPW";
-            this.btnClearOpenPW.OfficeImageId = "SetDatabasePassword";
-            this.btnClearOpenPW.ScreenTip = "清除打开密码";
-            this.btnClearOpenPW.ShowImage = true;
-            this.btnClearOpenPW.SuperTip = "清除打开文档时要求输入的密码.未输入该密码,文档将无法打开.";
-            this.btnClearOpenPW.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnClaerPW_Click);
-            // 
-            // btnClearProtectPW
-            // 
-            this.btnClearProtectPW.Label = "清除修改密码";
-            this.btnClearProtectPW.Name = "btnClearProtectPW";
-            this.btnClearProtectPW.OfficeImageId = "HighlightClear";
-            this.btnClearProtectPW.ScreenTip = "清除修改密码";
-            this.btnClearProtectPW.ShowImage = true;
-            this.btnClearProtectPW.SuperTip = "清除文档修改密码.未输入该密码时,文档将以只读方式打开.";
-            this.btnClearProtectPW.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnClearProtectPW_Click);
-            // 
-            // buttonGroup1
-            // 
-            this.buttonGroup1.Items.Add(this.btnSpeak);
-            this.buttonGroup1.Name = "buttonGroup1";
-            // 
-            // btnSpeak
-            // 
-            this.btnSpeak.ButtonType = Microsoft.Office.Tools.Ribbon.RibbonButtonType.ToggleButton;
-            this.btnSpeak.Items.Add(this.btnSpeakOption);
-            this.btnSpeak.Label = "朗读";
-            this.btnSpeak.Name = "btnSpeak";
-            this.btnSpeak.OfficeImageId = "SpeakCells";
-            this.btnSpeak.ScreenTip = "单击朗读所选文字(未选择时自动选择光标至段尾),再次单击停止.";
-            this.btnSpeak.SuperTip = "语音设置请到系统\"控制面板\\语音识别\\文本到语音转换\" 中设置.";
-            this.btnSpeak.Tag = "";
-            this.btnSpeak.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSpeak_Click);
-            // 
-            // btnSpeakOption
-            // 
-            this.btnSpeakOption.Label = "高级";
-            this.btnSpeakOption.Name = "btnSpeakOption";
-            this.btnSpeakOption.OfficeImageId = "GroupAudioVideoRecordingOptions";
-            this.btnSpeakOption.ScreenTip = "朗读选项";
-            this.btnSpeakOption.ShowImage = true;
-            this.btnSpeakOption.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnSpeakOption_Click);
-            // 
-            // group5
-            // 
-            ribbonDialogLauncherImpl5.ScreenTip = "列出快捷键";
-            this.group5.DialogLauncher = ribbonDialogLauncherImpl5;
-            this.group5.Items.Add(this.btnAbout);
-            this.group5.Items.Add(this.btnXkonglong);
-            this.group5.Items.Add(this.btnHelp);
-            this.group5.Items.Add(this.btnEmail);
-            this.group5.Label = "关于";
-            this.group5.Name = "group5";
-            this.group5.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.group5_DialogLauncherClick);
-            // 
-            // btnAbout
-            // 
-            this.btnAbout.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnAbout.OfficeImageId = "Info";
-            this.btnAbout.Label = "关于插件";
-            this.btnAbout.Name = "btnAbout";
-            this.btnAbout.ScreenTip = "小恐龙公文助手";
-            this.btnAbout.ShowImage = true;
-            this.btnAbout.SuperTip = "小恐龙工作室出品 免费,不含恶意代码";
-            this.btnAbout.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnAbout_Click);
-            // 
-            // btnXkonglong
-            // 
-            this.btnXkonglong.Label = "访问网站";
-            this.btnXkonglong.Name = "btnXkonglong";
-            this.btnXkonglong.OfficeImageId = "GroupInsertLinks";
-            this.btnXkonglong.ScreenTip = "访问作者网站";
-            this.btnXkonglong.ShowImage = true;
-            this.btnXkonglong.SuperTip = "https://gw.xkonglong.com";
-            this.btnXkonglong.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnXkonglong_Click);
-            // 
-            // btnHelp
-            // 
-            this.btnHelp.Label = "在线帮助";
-            this.btnHelp.Name = "btnHelp";
-            this.btnHelp.OfficeImageId = "Help";
-            this.btnHelp.ScreenTip = "打开在线帮助";
-            this.btnHelp.ShowImage = true;
-            this.btnHelp.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHelp_Click);
-            // 
-            // btnEmail
-            // 
-            this.btnEmail.Label = "建议反馈";
-            this.btnEmail.Name = "btnEmail";
-            this.btnEmail.OfficeImageId = "OfficeButtonFeedback";
-            this.btnEmail.ScreenTip = "发送邮件到 xkonglong@qq.com";
-            this.btnEmail.ShowImage = true;
-            this.btnEmail.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnEmail_Click);
-            // 
-            // groupTest
-            // 
-            ribbonDialogLauncherImpl6.ScreenTip = "打开当前文档所在路径";
-            ribbonDialogLauncherImpl6.SuperTip = "如果文件未保存,则无效.";
-            this.groupTest.DialogLauncher = ribbonDialogLauncherImpl6;
-            this.groupTest.Items.Add(this.mnuSelect);
-            this.groupTest.Items.Add(this.mnuConvert);
-            this.groupTest.Items.Add(this.btnVBA);
-            this.groupTest.Items.Add(this.btnAI);
-            this.groupTest.Items.Add(this.button2);
-            this.groupTest.Items.Add(this.button3);
-            this.groupTest.Label = "实验室";
-            this.groupTest.Name = "groupTest";
-            this.groupTest.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.groupTest_DialogLauncherClick);
-            // 
-            // mnuSelect
-            // 
-            this.mnuSelect.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.mnuSelect.Description = "快速选择";
-            this.mnuSelect.Items.Add(this.btnSelectSharp);
-            this.mnuSelect.Items.Add(this.btnSelectTables);
-            this.mnuSelect.Items.Add(this.btnSelectCurrentPage);
-            this.mnuSelect.Items.Add(this.btnSelectObject);
-            this.mnuSelect.Label = "选择\r";
-            this.mnuSelect.Name = "mnuSelect";
-            this.mnuSelect.OfficeImageId = "ObjectsSelect";
-            this.mnuSelect.ScreenTip = "选择";
-            this.mnuSelect.ShowImage = true;
-            // 
-            // btnSelectSharp
-            // 
-            this.btnSelectSharp.Label = "选择所有非嵌入图形";
-            this.btnSelectSharp.Name = "btnSelectSharp";
-            this.btnSelectSharp.OfficeImageId = "SelectionPane";
-            this.btnSelectSharp.ScreenTip = "选择所有非嵌入布局的图形";
-            this.btnSelectSharp.ShowImage = true;
-            this.btnSelectSharp.SuperTip = "包括非嵌入型的自选图形、 任意多边形、 OLE 对象、 ActiveX 控件或图片。";
-            this.btnSelectSharp.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnSelectSharp_Click);
-            // 
-            // btnSelectTables
-            // 
-            this.btnSelectTables.Label = "选择所有表格";
-            this.btnSelectTables.Name = "btnSelectTables";
-            this.btnSelectTables.OfficeImageId = "QuerySelectQueryType";
-            this.btnSelectTables.ScreenTip = "选择-所有表格";
-            this.btnSelectTables.ShowImage = true;
-            this.btnSelectTables.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.BtnSelectTables_Click);
-            // 
-            // btnSelectCurrentPage
-            // 
-            this.btnSelectCurrentPage.Label = "选择当前页";
-            this.btnSelectCurrentPage.Name = "btnSelectCurrentPage";
-            this.btnSelectCurrentPage.OfficeImageId = "SelectAll";
-            this.btnSelectCurrentPage.ScreenTip = "选择当前页面全文";
-            this.btnSelectCurrentPage.ShowImage = true;
-            this.btnSelectCurrentPage.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSelectCurrentPage_Click);
-            // 
-            // btnSelectObject
-            // 
-            this.btnSelectObject.Label = "选择对象";
-            this.btnSelectObject.Name = "btnSelectObject";
-            this.btnSelectObject.OfficeImageId = "SelectedTaskGoTo";
-            this.btnSelectObject.ScreenTip = "开启后按住鼠标左键并拖动, 可以框选范围内的多个对象";
-            this.btnSelectObject.ShowImage = true;
-            this.btnSelectObject.SuperTip = "ESC或右键取消选择模式";
-            this.btnSelectObject.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSelectObject_Click);
-            // 
-            // mnuConvert
-            // 
-            this.mnuConvert.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.mnuConvert.Description = "转换";
-            this.mnuConvert.Items.Add(this.mnuInLineSharp);
-            this.mnuConvert.Items.Add(this.btnSharp2Top);
-            this.mnuConvert.Label = "转换\r";
-            this.mnuConvert.Name = "mnuConvert";
-            this.mnuConvert.OfficeImageId = "GroupSendReceive";
-            this.mnuConvert.ScreenTip = "图形布局转换";
-            this.mnuConvert.ShowImage = true;
-            // 
-            // mnuInLineSharp
-            // 
-            this.mnuInLineSharp.Items.Add(this.btnSharp2OnText);
-            this.mnuInLineSharp.Items.Add(this.btnSharp2Wrapping);
-            this.mnuInLineSharp.Items.Add(this.btnSharp2TopBonttom);
-            this.mnuInLineSharp.Label = "转换所有嵌入图形";
-            this.mnuInLineSharp.Name = "mnuInLineSharp";
-            this.mnuInLineSharp.OfficeImageId = "TextWrappingInLineWithText";
-            this.mnuInLineSharp.ScreenTip = "转换所有嵌入图形";
-            this.mnuInLineSharp.ShowImage = true;
-            // 
-            // btnSharp2OnText
-            // 
-            this.btnSharp2OnText.Label = "浮于文字上方";
-            this.btnSharp2OnText.Name = "btnSharp2OnText";
-            this.btnSharp2OnText.OfficeImageId = "TextWrappingMenuClassic";
-            this.btnSharp2OnText.ScreenTip = "转换嵌入图形为浮于文字上方";
-            this.btnSharp2OnText.ShowImage = true;
-            this.btnSharp2OnText.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSharp2OnText_Click);
-            // 
-            // btnSharp2Wrapping
-            // 
-            this.btnSharp2Wrapping.Label = "四周型";
-            this.btnSharp2Wrapping.Name = "btnSharp2Wrapping";
-            this.btnSharp2Wrapping.OfficeImageId = "TextWrappingGallery";
-            this.btnSharp2Wrapping.ScreenTip = "转换嵌入图形为四周型";
-            this.btnSharp2Wrapping.ShowImage = true;
-            this.btnSharp2Wrapping.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSharp2Wrapping_Click);
-            // 
-            // btnSharp2TopBonttom
-            // 
-            this.btnSharp2TopBonttom.Label = "上下型";
-            this.btnSharp2TopBonttom.Name = "btnSharp2TopBonttom";
-            this.btnSharp2TopBonttom.OfficeImageId = "TextWrappingTopAndBottom";
-            this.btnSharp2TopBonttom.ScreenTip = "转换嵌入图形为上下型";
-            this.btnSharp2TopBonttom.ShowImage = true;
-            this.btnSharp2TopBonttom.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSharp2TopBonttom_Click);
-            // 
-            // btnSharp2Top
-            // 
-            this.btnSharp2Top.Label = "文字下图形浮于上方";
-            this.btnSharp2Top.Name = "btnSharp2Top";
-            this.btnSharp2Top.OfficeImageId = "TextWrappingMenuClassic";
-            this.btnSharp2Top.ScreenTip = "将所有衬于文字下方的图形转换为浮于文字上方";
-            this.btnSharp2Top.ShowImage = true;
-            this.btnSharp2Top.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSharp2Top_Click);
-            // 
-            // btnVBA
-            // 
-            this.btnVBA.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnVBA.Description = "VBA脚本";
-            this.btnVBA.Items.Add(this.btnClearVBA);
-            this.btnVBA.Items.Add(this.separator4);
-            this.btnVBA.Items.Add(this.mnuVBA);
-            this.btnVBA.Items.Add(this.mnuScript);
-            this.btnVBA.Label = "脚本\r";
-            this.btnVBA.Name = "btnVBA";
-            this.btnVBA.OfficeImageId = "ControlWizards";
-            this.btnVBA.ScreenTip = "打开一个外部VBA文件,并执行它.";
-            this.btnVBA.SuperTip = "运行VBA文件有风险, 访问插件官网查看详细说明";
-            this.btnVBA.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnVBA_Click);
-            // 
-            // btnClearVBA
-            // 
-            this.btnClearVBA.Description = "代码清理";
-            this.btnClearVBA.Label = "代码清理";
-            this.btnClearVBA.Name = "btnClearVBA";
-            this.btnClearVBA.OfficeImageId = "QueryDelete";
-            this.btnClearVBA.ScreenTip = "清理当前文档所有VBA代码";
-            this.btnClearVBA.ShowImage = true;
-            this.btnClearVBA.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnClearVBA_Click);
-            // 
-            // separator4
-            // 
-            this.separator4.Name = "separator4";
-            // 
-            // mnuVBA
-            // 
+
+            this.group6.Items.Add(this.glyBak);
+            this.group6.Items.Add(this.btnBatchPdf);
+            this.group6.Items.Add(this.btnBatchMerge);
+            this.group6.Items.Add(this.mnuBatchSplit);
+            this.group6.Items.Add(this.mnuQuickPrint);
+            this.group6.Items.Add(this.btnProtectDoc);
+            this.group6.Items.Add(this.glyPassword);
+            this.group6.Label = "发布导出";
+            this.group6.Name = "group6";
+            dlGroup6.ScreenTip = "修改文档摘要信息";
+            this.group6.DialogLauncher = dlGroup6;
+            this.group6.DialogLauncherClick += this.group6_DialogLauncherClick;
+
+            // ==================== 组 7：其他 ====================
+            this.group5 = this.Factory.CreateRibbonGroup();
+
+            this.btnGlobalConfig = this.MakeLargeButton("btnGlobalConfig", "全局配置", "打开全局配置与高级功能", global::公文排版.Properties.Resources.icon_settings_32, this.btnAbout_Click);
+
+            this.mnuPreset = this.MakeMenu("mnuPreset", "方案切换", "切换排版方案与导入导出配置", global::公文排版.Properties.Resources.icon_preset_16);
+            this.btnPresetAgency = this.MakeButton("btnPresetAgency", "机关实务版", "切换至机关公文排版实务版方案", global::公文排版.Properties.Resources.icon_preset_16, this.BtnPresetAgency_Click);
+            this.mnuPreset.Items.Add(this.btnPresetAgency);
+            this.btnPresetStrict = this.MakeButton("btnPresetStrict", "GB/T 9704 严格版", "切换至 GB/T 9704 严格版方案", global::公文排版.Properties.Resources.icon_preset_16, this.BtnPresetStrict_Click);
+            this.mnuPreset.Items.Add(this.btnPresetStrict);
+            this.mnuPreset.Items.Add(this.MakeSep());
+            this.btnToggleNumberMode = this.MakeButton("btnToggleNumberMode", "序号模式切换", "切换标题序号模式", global::公文排版.Properties.Resources.icon_renumber_16, this.BtnToggleNumberMode_Click);
+            this.mnuPreset.Items.Add(this.btnToggleNumberMode);
+            this.mnuPreset.Items.Add(this.MakeSep());
+            this.btnExportConfig = this.MakeButton("btnExportConfig", "导出配置", "将当前配置导出为 JSON 文件", global::公文排版.Properties.Resources.icon_export_32, this.btnExportConfig_Click);
+            this.mnuPreset.Items.Add(this.btnExportConfig);
+            this.btnImportConfig = this.MakeButton("btnImportConfig", "导入配置", "从 JSON 文件导入并合并配置", global::公文排版.Properties.Resources.icon_open_folder_16, this.btnImportConfig_Click);
+            this.mnuPreset.Items.Add(this.btnImportConfig);
+            this.btnOpenConfigDir = this.MakeButton("btnOpenConfigDir", "打开配置目录", "在资源管理器中打开配置文件所在目录", global::公文排版.Properties.Resources.icon_open_folder_16, this.btnOpenConfigDir_Click);
+            this.mnuPreset.Items.Add(this.btnOpenConfigDir);
+
+            this.btnTemplateRepo = this.MakeButton("btnTemplateRepo", "模板仓库", "模板仓库与在线模板（C3 阶段上线）", global::公文排版.Properties.Resources.icon_template_repo_16, this.PlannedFeature_Click);
+
+            this.mnuScriptAbout = this.MakeMenu("mnuScriptAbout", "脚本关于", "脚本、朗读与关于", global::公文排版.Properties.Resources.icon_script_about_16);
+            this.btnVBA = this.MakeButton("btnVBA", "运行VBA脚本", "运行VBA脚本", global::公文排版.Properties.Resources.icon_script_about_16, this.btnVBA_Click);
+            this.mnuScriptAbout.Items.Add(this.btnVBA);
+            this.btnClearVBA = this.MakeButton("btnClearVBA", "代码清理", "快速清理文档中的VBA代码", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnClearVBA_Click);
+            this.mnuScriptAbout.Items.Add(this.btnClearVBA);
+            this.mnuScriptAbout.Items.Add(this.MakeSep());
+            this.mnuVBA = this.MakeMenu("mnuVBA", "预设脚本", "预设VBA脚本", global::公文排版.Properties.Resources.icon_script_about_16);
             this.mnuVBA.Dynamic = true;
-            this.mnuVBA.Label = "预设脚本";
-            this.mnuVBA.Name = "mnuVBA";
-            this.mnuVBA.OfficeImageId = "ControlWizards";
-            this.mnuVBA.ScreenTip = "插件自带的预设脚本";
-            this.mnuVBA.ShowImage = true;
-            // 
-            // mnuScript
-            // 
-            this.mnuScript.Description = "历史脚本";
+            this.mnuScriptAbout.Items.Add(this.mnuVBA);
+            this.mnuScript = this.MakeMenu("mnuScript", "历史脚本", "最近使用的VBA脚本", global::公文排版.Properties.Resources.icon_script_about_16);
             this.mnuScript.Dynamic = true;
-            this.mnuScript.Label = "历史脚本";
-            this.mnuScript.Name = "mnuScript";
-            this.mnuScript.OfficeImageId = "AutoFormat";
-            this.mnuScript.ScreenTip = "历史脚本";
-            this.mnuScript.ShowImage = true;
-            // 
-            // btnAI
-            // 
-            this.btnAI.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnAI.Items.Add(this.btnAI_Check);
-            this.btnAI.Label = "AI";
-            this.btnAI.Name = "btnAI";
-            this.btnAI.OfficeImageId = "CharacterShading";
-            this.btnAI.ScreenTip = "AI";
-            this.btnAI.ShowImage = true;
-            this.btnAI.SuperTip = "AI";
-            this.btnAI.Visible = false;
-            // 
-            // btnAI_Check
-            // 
-            this.btnAI_Check.Label = "AI 校对";
-            this.btnAI_Check.Name = "btnAI_Check";
-            this.btnAI_Check.ShowImage = true;
-            // 
-            // button2
-            // 
-            this.button2.Label = "列出编号库";
-            this.button2.Name = "button2";
-            this.button2.ScreenTip = "列出编号库";
-            this.button2.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.Button2_Click);
-            // 
-            // button3
-            // 
-            this.button3.Label = "列出所有对话框";
-            this.button3.Name = "button3";
-            this.button3.ScreenTip = "列出所有对话框";
-            this.button3.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.Button3_Click);
-            // 
-            // button1
-            // 
-            this.button1.Label = "button1";
-            this.button1.Name = "button1";
-            this.button1.ShowImage = true;
-            // 
-            // Ribbon1
-            // 
+            this.mnuScriptAbout.Items.Add(this.mnuScript);
+            this.mnuScriptAbout.Items.Add(this.MakeSep());
+            this.btnSpeak = this.MakeToggle("btnSpeak", "朗读", "选中文字或全文进行朗读", global::公文排版.Properties.Resources.icon_speak_16, this.btnSpeak_Click);
+            this.mnuScriptAbout.Items.Add(this.btnSpeak);
+            this.btnSpeakOption = this.MakeButton("btnSpeakOption", "朗读设置", "设置朗读语速、音量和音色", global::公文排版.Properties.Resources.icon_speak_16, this.BtnSpeakOption_Click);
+            this.mnuScriptAbout.Items.Add(this.btnSpeakOption);
+            this.mnuScriptAbout.Items.Add(this.MakeSep());
+            this.btnOpenDocFolder = this.MakeButton("btnOpenDocFolder", "打开文档目录", "在资源管理器中打开当前文档所在目录", global::公文排版.Properties.Resources.icon_open_folder_16, this.btnOpenDocFolder_Click);
+            this.mnuScriptAbout.Items.Add(this.btnOpenDocFolder);
+            this.mnuScriptAbout.Items.Add(this.MakeSep());
+            this.btnAbout = this.MakeButton("btnAbout", "关于插件", "关于小恐龙公文排版助手", global::公文排版.Properties.Resources.icon_script_about_16, this.btnAbout_Click);
+            this.mnuScriptAbout.Items.Add(this.btnAbout);
+            this.btnHelp = this.MakeButton("btnHelp", "在线帮助", "访问在线帮助", global::公文排版.Properties.Resources.icon_script_about_16, this.btnHelp_Click);
+            this.mnuScriptAbout.Items.Add(this.btnHelp);
+            this.btnXkonglong = this.MakeButton("btnXkonglong", "访问网站", "访问小恐龙官网", global::公文排版.Properties.Resources.icon_script_about_16, this.btnXkonglong_Click);
+            this.mnuScriptAbout.Items.Add(this.btnXkonglong);
+            this.btnEmail = this.MakeButton("btnEmail", "建议反馈", "发送邮件反馈建议", global::公文排版.Properties.Resources.icon_script_about_16, this.btnEmail_Click);
+            this.mnuScriptAbout.Items.Add(this.btnEmail);
+
+            this.group5.Items.Add(this.btnGlobalConfig);
+            this.group5.Items.Add(this.mnuPreset);
+            this.group5.Items.Add(this.btnTemplateRepo);
+            this.group5.Items.Add(this.mnuScriptAbout);
+            this.group5.Label = "其他";
+            this.group5.Name = "group5";
+            dlGroup5.ScreenTip = "列出所有快捷键";
+            this.group5.DialogLauncher = dlGroup5;
+            this.group5.DialogLauncherClick += this.group5_DialogLauncherClick;
+
+            // ==================== 选项卡与全局事件 ====================
+            this.tabXKl.Groups.Add(this.group1);
+            this.tabXKl.Groups.Add(this.group3);
+            this.tabXKl.Groups.Add(this.group4);
+            this.tabXKl.Groups.Add(this.grpTableImage);
+            this.tabXKl.Groups.Add(this.grpReview);
+            this.tabXKl.Groups.Add(this.group6);
+            this.tabXKl.Groups.Add(this.group5);
+            this.tabXKl.KeyTip = "XKL";
+            this.tabXKl.Label = "公文";
+            this.tabXKl.Name = "tabXKl";
+
             this.Name = "Ribbon1";
             this.RibbonType = "Microsoft.Word.Document";
             this.Tabs.Add(this.tabXKl);
             this.Close += new System.EventHandler(this.Ribbon1_Close);
             this.Load += new Microsoft.Office.Tools.Ribbon.RibbonUIEventHandler(this.Ribbon1_Load);
-            this.tabXKl.ResumeLayout(false);
-            this.tabXKl.PerformLayout();
-            this.group1.ResumeLayout(false);
-            this.group1.PerformLayout();
-            this.group2.ResumeLayout(false);
-            this.group2.PerformLayout();
-            this.group3.ResumeLayout(false);
-            this.group3.PerformLayout();
-            this.buttonGroup2.ResumeLayout(false);
-            this.buttonGroup2.PerformLayout();
-            this.group4.ResumeLayout(false);
-            this.group4.PerformLayout();
-            this.group6.ResumeLayout(false);
-            this.group6.PerformLayout();
-            this.buttonGroup1.ResumeLayout(false);
-            this.buttonGroup1.PerformLayout();
-            this.group5.ResumeLayout(false);
-            this.group5.PerformLayout();
-            this.groupTest.ResumeLayout(false);
-            this.groupTest.PerformLayout();
-            this.ResumeLayout(false);
-
         }
-
 
         #endregion
 
-        internal Microsoft.Office.Tools.Ribbon.RibbonTab tabXKl;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnTitleHei;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnNormal;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnInsert2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHead;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnName;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnFoot;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group4;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnDate;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group5;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnAbout;
-        internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton btnPaper;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnNum2Txt;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnInsertPaper;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnLeft;
-        internal Microsoft.Office.Tools.Ribbon.RibbonComboBox cobFonts;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGallery glyFoot;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnNumberCenter;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnNumberOutside;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHeadNoLine;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFootSingle;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFootDouble;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGallery glySymbol;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGallery glyFormat;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatFullLine;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatDelSpace;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatDelEmptyLine;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatR2N;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatDelGraphic;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatRemoveURL;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnEmail;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnLine1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group6;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGallery glyBak;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSaveAsPDF;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSaveAsDoc;
-        internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton btnProtectDoc;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGallery glyPassword;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSetPW;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnClearOpenPW;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButtonGroup buttonGroup1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton btnUnderDot;
-        internal Microsoft.Office.Tools.Ribbon.RibbonToggleButton btnHideFont;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButtonGroup buttonGroup2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnInlineHeading;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuPreset;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnPresetAgency;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnPresetStrict;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator sepPreset1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnToggleNumberMode;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnFontCheck;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuCharMarks;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSeparator separator3;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatDelSelectSpace;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatAddSpace;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton btnInsertSignPic;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnInsertSignPicLink;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnInsertSignPicSave;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatE2C;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnClearProtectPW;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFormatC2E;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton btnSpeak;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuTitle1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuTitle2;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuTitle3;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuTitle4;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSaveAsPic;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSaveAsPicAt;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSymbol_zkh;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSymbol_hkh;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGallery glyFont;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFSgb2312;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFS;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFZFS2FS;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFS2FZFS;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontKTgb2312;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontKT;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontFZKT2KT;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontKT2FZKT;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontBS2HT;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontHT2BS;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHelp;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnXkonglong;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSaveAsJPG;
-        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton btnStyle;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnStyleR;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnSymbol_index;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuSelect;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnFontChangeDialog;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnSelectSharp;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnSelectTables;
-        private Microsoft.Office.Tools.Ribbon.RibbonButton btnNumberRight;
-        internal Microsoft.Office.Tools.Ribbon.RibbonMenu mnuInsertGWObject;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHeadSingle;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHeadMulti;
-        internal Microsoft.Office.Tools.Ribbon.RibbonGroup groupTest;
-        internal RibbonSeparator separator5;
-        internal RibbonButton button1;
-        private RibbonButton btnLineH1;
-        private RibbonButton btnLineH2;
-        internal RibbonSeparator separator6;
-        internal RibbonGroup group2;
-        internal RibbonButton button2;
-        internal RibbonButton button3;
-        private RibbonButton btnNumberOnLocation;
-        internal RibbonButton btnSpeakOption;
-        internal RibbonButton btnHeadDelete;
-        private RibbonButton btnFormatDelSelectEmptyLine;
+        private RibbonButton MakeButton(string name, string label, string screenTip, Bitmap image, RibbonControlEventHandler click)
+        {
+            RibbonButton button = this.Factory.CreateRibbonButton();
+            button.Name = name;
+            button.Label = label;
+            button.ScreenTip = screenTip;
+            button.Image = image;
+            button.ShowImage = true;
+            if (click != null)
+            {
+                button.Click += click;
+            }
+            return button;
+        }
+
+        private RibbonButton MakeLargeButton(string name, string label, string screenTip, Bitmap image, RibbonControlEventHandler click)
+        {
+            RibbonButton button = MakeButton(name, label, screenTip, image, click);
+            button.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            return button;
+        }
+
+        private RibbonToggleButton MakeToggle(string name, string label, string screenTip, Bitmap image, RibbonControlEventHandler click)
+        {
+            RibbonToggleButton button = this.Factory.CreateRibbonToggleButton();
+            button.Name = name;
+            button.Label = label;
+            button.ScreenTip = screenTip;
+            button.Image = image;
+            button.ShowImage = true;
+            if (click != null)
+            {
+                button.Click += click;
+            }
+            return button;
+        }
+
+        private RibbonMenu MakeMenu(string name, string label, string screenTip, Bitmap image)
+        {
+            RibbonMenu menu = this.Factory.CreateRibbonMenu();
+            menu.Name = name;
+            menu.Label = label;
+            menu.ScreenTip = screenTip;
+            menu.Image = image;
+            menu.ShowImage = true;
+            return menu;
+        }
+
+        private RibbonGallery MakeGallery(string name, string label, string screenTip, Bitmap image, bool large)
+        {
+            RibbonGallery gallery = this.Factory.CreateRibbonGallery();
+            gallery.Name = name;
+            gallery.Label = label;
+            gallery.ScreenTip = screenTip;
+            gallery.Image = image;
+            gallery.ShowImage = true;
+            if (large)
+            {
+                gallery.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            }
+            return gallery;
+        }
+
+        private RibbonSeparator MakeSep()
+        {
+            return this.Factory.CreateRibbonSeparator();
+        }
+
+        private void AddSymbolItems()
+        {
+            string[] labels = new string[]
+            {
+                "㎡", "m³", "‰", "℃", "·", "……", "——", "～",
+                "〔〕", "《》", "〈〉", "×", "÷",
+                "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩",
+                "□", "★", "※", "￥", "√", "⚪", "☑", "☒", "☐"
+            };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                RibbonDropDownItem item = this.Factory.CreateRibbonDropDownItem();
+                item.Label = labels[i];
+                item.ScreenTip = "插入符号 " + labels[i];
+                this.glySymbol.Items.Add(item);
+            }
+        }
+
+        private void AddExportItems()
+        {
+            string[] labels = new string[] { "导出为PDF", "导出为DOC", "导出为PNG", "导出为JPG" };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                RibbonDropDownItem item = this.Factory.CreateRibbonDropDownItem();
+                item.Label = labels[i];
+                item.ScreenTip = labels[i];
+                item.Image = global::公文排版.Properties.Resources.icon_export_32;
+                this.glyBak.Items.Add(item);
+            }
+        }
+
+        internal RibbonTab tabXKl;
+
+        internal RibbonGroup group1;
+        internal RibbonGroup group3;
+        internal RibbonGroup group4;
+        internal RibbonGroup grpTableImage;
+        internal RibbonGroup grpReview;
+        internal RibbonGroup group6;
+        internal RibbonGroup group5;
+
+        internal RibbonMenu mnuAutoFormat;
+        internal RibbonButton btnAutoFormatPlan;
+        internal RibbonMenu mnuPageMargin;
+        internal RibbonToggleButton btnPaper;
+        internal RibbonButton btnInsertPaper;
+        internal RibbonButton btnMarginOfficial;
+        internal RibbonButton btnMarginLetter;
+        internal RibbonButton btnMarginDefault;
+        internal RibbonButton btnPageOrientation;
+        internal RibbonButton btnInsertPortraitPage;
         internal RibbonButton btnBindLine;
-        private RibbonButton btnFormatFrame2txt;
+        internal RibbonButton btnRemoveBindLine;
+        internal RibbonMenu mnuIndent;
+        internal RibbonButton btnInsert2;
+        internal RibbonButton btnLeft;
+        internal RibbonButton btnIndentLeft1;
+        internal RibbonButton btnIndentLeft2;
+        internal RibbonButton btnIndentRight1;
+        internal RibbonButton btnIndentRight2;
+        internal RibbonButton btnIndentRight4;
+        internal RibbonButton btnParagraphDialog;
+        internal RibbonMenu mnuLineSpacing;
+        internal RibbonButton btnSpacingFixed28;
+        internal RibbonButton btnSpacingFixed2895;
+        internal RibbonButton btnSpacingFixed12;
+        internal RibbonButton btnSpacingSingle;
+        internal RibbonButton btnSpacing12;
+        internal RibbonButton btnSpacing15;
+        internal RibbonButton btnSpacing2;
+        internal RibbonButton btnSpacing25;
+
+        internal RibbonButton btnNormal;
+        internal RibbonButton btnTitleHei;
+        internal RibbonButton btnSubTitle;
+        internal RibbonButton btnInlineHeading;
+        internal RibbonMenu mnuTitle1;
+        internal RibbonMenu mnuTitle2;
+        internal RibbonMenu mnuTitle3;
+        internal RibbonMenu mnuTitle4;
+        internal RibbonButton btnRenumber;
+        internal RibbonMenu mnuStyle;
+        internal RibbonButton btnStyle;
+        internal RibbonButton btnStyleR;
+        internal RibbonButton btnHead;
+        internal RibbonButton btnName;
+        internal RibbonButton btnFoot;
+        internal RibbonButton btnNum2Txt;
+        internal RibbonButton btnClearFormat;
+
+        internal RibbonMenu mnuRedHeader;
+        internal RibbonButton btnHeadSingle;
+        internal RibbonButton btnHeadMulti;
+        internal RibbonButton btnRedHeaderWizard;
+        internal RibbonMenu mnuRedLine;
+        internal RibbonButton btnLine1;
+        internal RibbonButton btnLineH1;
+        internal RibbonButton btnLineH2;
+        internal RibbonButton btnRedLineStar;
+        internal RibbonButton btnRedLineParty;
+        internal RibbonButton btnRedLineEqual;
+        internal RibbonButton btnRedLineTopBottom;
+        internal RibbonButton btnRedLineBottomTop;
+        internal RibbonButton btnRedLineClear;
+        internal RibbonMenu mnuBanjiClosing;
+        internal RibbonButton btnFootSingle;
+        internal RibbonButton btnFootDouble;
+        internal RibbonButton btnDate;
+        internal RibbonButton btnBanjiWizard;
+        internal RibbonButton btnClosingAlign;
+        internal RibbonButton btnDateChinese;
+        internal RibbonGallery glyFoot;
+        internal RibbonButton btnNumberCenter;
+        internal RibbonButton btnNumberRight;
+        internal RibbonButton btnNumberOutside;
+        internal RibbonButton btnNumberOnLocation;
+        internal RibbonGallery glySymbol;
+        internal RibbonButton btnSymbol_zkh;
+        internal RibbonButton btnSymbol_hkh;
+        internal RibbonButton btnSymbol_index;
+        internal RibbonButton btnAttachmentNote;
+        internal RibbonMenu mnuSeal;
+        internal RibbonButton btnInsertSignPicLink;
+        internal RibbonButton btnInsertSignPicSave;
+        internal RibbonButton btnSealManager;
+        internal RibbonButton btnSealQuick;
+
+        internal RibbonMenu mnuTableFormat;
+        internal RibbonButton btnTableGrid;
+        internal RibbonButton btnTableThreeLine;
+        internal RibbonButton btnTableRepeatHeader;
+        internal RibbonButton btnTableFitMargin;
+        internal RibbonMenu mnuImageTools;
+        internal RibbonButton btnImageCenter;
+        internal RibbonMenu mnuSelect;
+        internal RibbonButton btnSelectSharp;
+        internal RibbonButton btnSelectTables;
         internal RibbonButton btnSelectCurrentPage;
-        internal RibbonMenu btnAI;
+        internal RibbonButton btnSelectObject;
         internal RibbonMenu mnuConvert;
         internal RibbonMenu mnuInLineSharp;
+        internal RibbonButton btnSharp2OnText;
         internal RibbonButton btnSharp2Wrapping;
         internal RibbonButton btnSharp2TopBonttom;
-        internal RibbonButton btnSharp2OnText;
         internal RibbonButton btnSharp2Top;
-        internal RibbonButton btnSelectObject;
-        private RibbonButton btnFormatParaPage;
-        internal RibbonButton btnClearVBA;
-        internal RibbonSplitButton btnVBA;
-        internal RibbonMenu mnuScript;
-        internal RibbonButton btnAI_Check;
-        internal RibbonSeparator separator4;
-        internal RibbonMenu mnuVBA;
-    }
 
-    partial class ThisRibbonCollection
-    {
-        internal Ribbon1 Ribbon1
-        {
-            get { return this.GetRibbon<Ribbon1>(); }
-        }
+        internal RibbonButton btnAuditPane;
+        internal RibbonMenu mnuCleanFinal;
+        internal RibbonButton btnCleanFinalPlan;
+        internal RibbonButton btnDesensitize;
+        internal RibbonMenu mnuCharMarks;
+        internal RibbonToggleButton btnUnderDot;
+        internal RibbonToggleButton btnHideFont;
+        internal RibbonMenu mnuFontChange;
+        internal RibbonButton btnFontFSgb2312;
+        internal RibbonButton btnFontFS;
+        internal RibbonButton btnFontFZFS2FS;
+        internal RibbonButton btnFontFS2FZFS;
+        internal RibbonButton btnFontKTgb2312;
+        internal RibbonButton btnFontKT;
+        internal RibbonButton btnFontFZKT2KT;
+        internal RibbonButton btnFontKT2FZKT;
+        internal RibbonButton btnFontBS2HT;
+        internal RibbonButton btnFontHT2BS;
+        internal RibbonButton btnFontChangeDialog;
+        internal RibbonButton btnFontCheck;
+        internal RibbonMenu mnuCleanup;
+        internal RibbonButton btnFormatFullLine;
+        internal RibbonButton btnFormatR2N;
+        internal RibbonButton btnFormatDelSpace;
+        internal RibbonButton btnFormatDelSelectSpace;
+        internal RibbonButton btnFormatDelEmptyLine;
+        internal RibbonButton btnFormatDelSelectEmptyLine;
+        internal RibbonButton btnFormatDelGraphic;
+        internal RibbonButton btnFormatRemoveURL;
+        internal RibbonButton btnFormatAddSpace;
+        internal RibbonButton btnFormatE2C;
+        internal RibbonButton btnFormatC2E;
+        internal RibbonButton btnFormatFrame2txt;
+        internal RibbonButton btnFormatParaPage;
+        internal RibbonButton btnHeadNoLine;
+        internal RibbonButton btnHeadDelete;
+        internal RibbonButton btnCleanupPageBreak;
+        internal RibbonButton btnCleanupSectionBreak;
+        internal RibbonButton btnCleanupFooter;
+        internal RibbonButton btnCleanupImages;
+        internal RibbonButton btnCleanupTables;
+        internal RibbonButton btnCleanupCharts;
+        internal RibbonButton btnCleanupTextFrames;
+
+        internal RibbonGallery glyBak;
+        internal RibbonButton btnSaveAsPDF;
+        internal RibbonButton btnSaveAsDoc;
+        internal RibbonButton btnSaveAsPic;
+        internal RibbonButton btnSaveAsJPG;
+        internal RibbonButton btnSaveAsPicAt;
+        internal RibbonButton btnBatchPdf;
+        internal RibbonButton btnBatchMerge;
+        internal RibbonMenu mnuBatchSplit;
+        internal RibbonButton btnSplitBySection;
+        internal RibbonButton btnSplitByPage;
+        internal RibbonButton btnSplitSelection;
+        internal RibbonMenu mnuQuickPrint;
+        internal RibbonButton btnPrintDirect;
+        internal RibbonButton btnPrintCurrentPage;
+        internal RibbonButton btnPrintOdd;
+        internal RibbonButton btnPrintEven;
+        internal RibbonToggleButton btnProtectDoc;
+        internal RibbonGallery glyPassword;
+        internal RibbonButton btnSetPW;
+        internal RibbonButton btnClearOpenPW;
+        internal RibbonButton btnClearProtectPW;
+
+        internal RibbonButton btnGlobalConfig;
+        internal RibbonMenu mnuPreset;
+        internal RibbonButton btnPresetAgency;
+        internal RibbonButton btnPresetStrict;
+        internal RibbonButton btnToggleNumberMode;
+        internal RibbonButton btnExportConfig;
+        internal RibbonButton btnImportConfig;
+        internal RibbonButton btnOpenConfigDir;
+        internal RibbonButton btnTemplateRepo;
+        internal RibbonMenu mnuScriptAbout;
+        internal RibbonButton btnVBA;
+        internal RibbonButton btnClearVBA;
+        internal RibbonMenu mnuVBA;
+        internal RibbonMenu mnuScript;
+        internal RibbonToggleButton btnSpeak;
+        internal RibbonButton btnSpeakOption;
+        internal RibbonButton btnOpenDocFolder;
+        internal RibbonButton btnAbout;
+        internal RibbonButton btnHelp;
+        internal RibbonButton btnXkonglong;
+        internal RibbonButton btnEmail;
     }
 }

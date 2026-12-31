@@ -2,6 +2,7 @@ using System;
 using System.Windows.Forms;
 using MSWord = Microsoft.Office.Interop.Word;
 using Microsoft.Office.Tools.Ribbon;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -48,10 +49,10 @@ namespace 公文排版
         {
             try
             {
-                var undo = WordApp.UndoRecord;
-                undo.StartCustomRecord("首行缩进2字符");
-                WordApp.Selection.ParagraphFormat.CharacterUnitFirstLineIndent = 2;
-                undo.EndCustomRecord();
+                WordTransaction.Run(WordApp, "首行缩进2字符", delegate
+                {
+                    WordApp.Selection.ParagraphFormat.CharacterUnitFirstLineIndent = 2;
+                });
             }
             catch (Exception ex)
             {
@@ -65,13 +66,13 @@ namespace 公文排版
         {
             try
             {
-                var undo = WordApp.UndoRecord;
-                undo.StartCustomRecord("段落顶格");
-                WordApp.Selection.ParagraphFormat.CharacterUnitFirstLineIndent = 0;
-                WordApp.Selection.ParagraphFormat.FirstLineIndent = 0;
-                WordApp.Selection.ParagraphFormat.LeftIndent = 0;
-                WordApp.Selection.ParagraphFormat.CharacterUnitLeftIndent = 0;
-                undo.EndCustomRecord();
+                WordTransaction.Run(WordApp, "段落顶格", delegate
+                {
+                    WordApp.Selection.ParagraphFormat.CharacterUnitFirstLineIndent = 0;
+                    WordApp.Selection.ParagraphFormat.FirstLineIndent = 0;
+                    WordApp.Selection.ParagraphFormat.LeftIndent = 0;
+                    WordApp.Selection.ParagraphFormat.CharacterUnitLeftIndent = 0;
+                });
             }
             catch (Exception ex)
             {
@@ -130,6 +131,126 @@ namespace 公文排版
                 MessageBox.Show(ex.Message, "编号转文字时出错",
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
+        }
+
+        private void ShowQuickToolError(string actionName, Exception ex)
+        {
+            MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, actionName + "时出错",
+                MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+        }
+
+        private void btnMarginOfficial_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyOfficialMargins(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("应用公文边距", ex); }
+        }
+
+        private void btnMarginLetter_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyLetterMargins(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("应用信函边距", ex); }
+        }
+
+        private void btnMarginDefault_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyDefaultMargins(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("应用默认边距", ex); }
+        }
+
+        private void btnPageOrientation_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.TogglePageOrientation(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("切换页面方向", ex); }
+        }
+
+        private void btnInsertPortraitPage_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.InsertPortraitPage(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("插入竖页", ex); }
+        }
+
+        private void btnRemoveBindLine_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.RemoveBindingLine(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("删除装订线", ex); }
+        }
+
+        private void btnIndentLeft1_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyIndent(WordApp, 1f, 0f); }
+            catch (Exception ex) { ShowQuickToolError("设置左空1字", ex); }
+        }
+
+        private void btnIndentLeft2_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyIndent(WordApp, 2f, 0f); }
+            catch (Exception ex) { ShowQuickToolError("设置左空2字", ex); }
+        }
+
+        private void btnIndentRight1_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyIndent(WordApp, 0f, 1f); }
+            catch (Exception ex) { ShowQuickToolError("设置右空1字", ex); }
+        }
+
+        private void btnIndentRight2_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyIndent(WordApp, 0f, 2f); }
+            catch (Exception ex) { ShowQuickToolError("设置右空2字", ex); }
+        }
+
+        private void btnIndentRight4_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyIndent(WordApp, 0f, 4f); }
+            catch (Exception ex) { ShowQuickToolError("设置右空4字", ex); }
+        }
+
+        private void btnSpacingFixed28_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyFixedLineSpacing(WordApp, 28f); }
+            catch (Exception ex) { ShowQuickToolError("设置固定28磅行距", ex); }
+        }
+
+        private void btnSpacingFixed2895_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyFixedLineSpacing(WordApp, 28.95f); }
+            catch (Exception ex) { ShowQuickToolError("设置固定28.95磅行距", ex); }
+        }
+
+        private void btnSpacingFixed12_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyFixedLineSpacing(WordApp, 12f); }
+            catch (Exception ex) { ShowQuickToolError("设置固定12磅行距", ex); }
+        }
+
+        private void btnSpacingSingle_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyMultipleLineSpacing(WordApp, 1f); }
+            catch (Exception ex) { ShowQuickToolError("设置单倍行距", ex); }
+        }
+
+        private void btnSpacing12_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyMultipleLineSpacing(WordApp, 1.2f); }
+            catch (Exception ex) { ShowQuickToolError("设置1.2倍行距", ex); }
+        }
+
+        private void btnSpacing15_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyMultipleLineSpacing(WordApp, 1.5f); }
+            catch (Exception ex) { ShowQuickToolError("设置1.5倍行距", ex); }
+        }
+
+        private void btnSpacing2_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyMultipleLineSpacing(WordApp, 2f); }
+            catch (Exception ex) { ShowQuickToolError("设置2倍行距", ex); }
+        }
+
+        private void btnSpacing25_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ApplyMultipleLineSpacing(WordApp, 2.5f); }
+            catch (Exception ex) { ShowQuickToolError("设置2.5倍行距", ex); }
         }
     }
 }

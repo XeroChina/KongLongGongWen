@@ -72,8 +72,12 @@ namespace 公文排版
                 ControlEnable(false);
                 if (Globals.Ribbons.Ribbon1 != null)
                 {
-                    Globals.Ribbons.Ribbon1.btnSpeak.Enabled = true;
+                    Globals.Ribbons.Ribbon1.btnGlobalConfig.Enabled = true;
+                    Globals.Ribbons.Ribbon1.mnuPreset.Enabled = true;
+                    Globals.Ribbons.Ribbon1.btnTemplateRepo.Enabled = true;
+                    Globals.Ribbons.Ribbon1.mnuScriptAbout.Enabled = true;
                     Globals.Ribbons.Ribbon1.glyBak.Enabled = true;
+                    Globals.Ribbons.Ribbon1.btnSpeak.Enabled = true;
                 }
             }
             catch (Exception ex) { Debug.WriteLine(ex.Message); }
@@ -113,50 +117,58 @@ namespace 公文排版
             Ribbon1 rb = Globals.Ribbons.Ribbon1;
             if (rb == null) return;
 
-            rb.btnFoot.Enabled = enable;
-            rb.btnDate.Enabled = enable;
-            rb.btnHead.Enabled = enable;
-            rb.btnHeadNoLine.Enabled = enable;
-            rb.btnInsert2.Enabled = enable;
-            rb.btnInsertPaper.Enabled = enable;
-            rb.btnLeft.Enabled = enable;
-            rb.btnName.Enabled = enable;
+            // 常驻可用：配置、方案、模板仓库、脚本关于、导出副本、朗读
+            rb.btnGlobalConfig.Enabled = true;
+            rb.mnuPreset.Enabled = true;
+            rb.btnTemplateRepo.Enabled = true;
+            rb.mnuScriptAbout.Enabled = true;
+            rb.glyBak.Enabled = true;
+            rb.btnSpeak.Enabled = true;
 
-            rb.glyBak.Enabled = enable;
-            rb.glyFormat.Enabled = enable;
-            rb.glyFoot.Enabled = enable;
-            rb.glyFont.Enabled = enable;
-            rb.glyPassword.Enabled = enable;
-            rb.glySymbol.Enabled = enable;
+            // 文档编辑类：随文档保护状态启禁用
+            rb.mnuAutoFormat.Enabled = enable;
+            rb.mnuPageMargin.Enabled = enable;
+            rb.mnuIndent.Enabled = enable;
+            rb.mnuLineSpacing.Enabled = enable;
 
             rb.btnNormal.Enabled = enable;
-            rb.btnNum2Txt.Enabled = enable;
-            rb.btnPaper.Enabled = enable;
-            rb.btnSpeak.Enabled = enable;
-            rb.btnStyle.Enabled = enable;
-
+            rb.btnTitleHei.Enabled = enable;
+            rb.btnSubTitle.Enabled = enable;
+            rb.btnInlineHeading.Enabled = enable;
             rb.mnuTitle1.Enabled = enable;
             rb.mnuTitle2.Enabled = enable;
             rb.mnuTitle3.Enabled = enable;
             rb.mnuTitle4.Enabled = enable;
+            rb.btnRenumber.Enabled = enable;
+            rb.mnuStyle.Enabled = enable;
 
-            rb.btnTitleHei.Enabled = enable;
-            rb.btnInlineHeading.Enabled = enable;
-            rb.mnuPreset.Enabled = true;
+            rb.mnuRedHeader.Enabled = enable;
+            rb.mnuRedLine.Enabled = enable;
+            rb.mnuBanjiClosing.Enabled = enable;
+            rb.glyFoot.Enabled = enable;
+            rb.glySymbol.Enabled = enable;
+            rb.btnAttachmentNote.Enabled = enable;
+            rb.mnuSeal.Enabled = enable;
+
+            rb.mnuTableFormat.Enabled = enable;
+            rb.btnTableRepeatHeader.Enabled = enable;
+            rb.btnTableFitMargin.Enabled = enable;
+            rb.mnuImageTools.Enabled = enable;
+
+            rb.btnAuditPane.Enabled = enable;
+            rb.mnuCleanFinal.Enabled = enable;
+            rb.mnuFontChange.Enabled = enable;
+            rb.mnuCleanup.Enabled = enable;
             rb.mnuCharMarks.Enabled = enable;
             rb.btnUnderDot.Enabled = enable;
-            rb.buttonGroup1.Enabled = enable;
-            rb.cobFonts.Enabled = enable;
             rb.btnHideFont.Enabled = enable;
-            rb.btnInsertSignPic.Enabled = enable;
-            rb.btnInsertSignPicLink.Enabled = enable;
-            rb.btnInsertSignPicSave.Enabled = enable;
 
-            rb.mnuInsertGWObject.Enabled = enable;
-
-            rb.mnuSelect.Enabled = enable;
-            rb.mnuConvert.Enabled = enable;
-            rb.btnAI.Enabled = enable;
+            rb.btnBatchPdf.Enabled = enable;
+            rb.btnBatchMerge.Enabled = enable;
+            rb.mnuBatchSplit.Enabled = enable;
+            rb.mnuQuickPrint.Enabled = enable;
+            rb.btnProtectDoc.Enabled = enable;
+            rb.glyPassword.Enabled = enable;
         }
 
         private void ThisAddIn_NewDocument(MSWord.Document Doc)

@@ -301,4 +301,136 @@
   <data name="OpenOfficialDocumentbubbleImage" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\OpenOfficialDocumentbubbleImage.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="icon_attachment_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_attachment_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_audit_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_audit_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_auto_format_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_auto_format_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_banji_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_banji_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_batch_merge_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_batch_merge_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_batch_pdf_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_batch_pdf_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_batch_split_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_batch_split_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_body_text_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_body_text_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_clean_final_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_clean_final_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_cleanup_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_cleanup_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_encrypt_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_encrypt_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_export_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_export_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_font_change_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_font_change_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_image_center_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_image_center_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_indent_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_indent_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_inline_heading_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_inline_heading_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_line_spacing_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_line_spacing_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_margin_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_margin_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_open_folder_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_open_folder_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_page_number_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_page_number_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_preset_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_preset_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_protect_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_protect_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_quick_print_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_quick_print_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_red_header_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_red_header_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_red_line_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_red_line_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_renumber_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_renumber_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_script_about_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_script_about_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_seal_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_seal_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_settings_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_settings_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_speak_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_speak_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_style_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_style_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_subtitle_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_subtitle_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_symbol_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_symbol_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_table_fit_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_table_fit_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_table_format_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_table_format_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_table_header_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_table_header_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_template_repo_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_template_repo_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_title_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_title_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_title1_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_title1_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_title2_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_title2_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_title3_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_title3_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_title4_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_title4_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_red_header_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_red_header_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon_table_format_16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon_table_format_16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

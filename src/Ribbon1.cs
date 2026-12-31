@@ -41,14 +41,6 @@ namespace 公文排版
         // ============ 功能区载入/关闭 ============
         private void Ribbon1_Load(object sender, RibbonUIEventArgs e)
         {
-#if DEBUG
-            button2.Visible = true;
-            button3.Visible = true;
-            Debug.WriteLine("运行在调试模式");
-#else
-            button2.Visible = false;
-            button3.Visible = false;
-#endif
             try
             {
                 btnAbout.Description = "关于小恐龙公文排版助手";
@@ -58,11 +50,6 @@ namespace 公文排版
                 {
                     MessageBox.Show("公文排版助手不再支持 MS Office 2007 \r\n\t 请安装旧版插件(v1.0.8.3 版本),或者升级您的 Office 版本! ",
                         "小恐龙公文排版助手", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-
-                if (IsWps)
-                {
-                    ApplyWpsImages();
                 }
             }
             catch (Exception ex)
@@ -81,29 +68,6 @@ namespace 公文排版
                 Debug.WriteLine("语音模块初始化失败: " + ex.Message);
                 btnSpeak.Enabled = false;
                 btnSpeak.ScreenTip = "操作系统语音模块加载失败，该功能无法使用！";
-            }
-
-            // 中文字体下拉
-            try
-            {
-                cobFonts.Items.Clear();
-                using (var ifc = new System.Drawing.Text.InstalledFontCollection())
-                {
-                    foreach (FontFamily ff in ifc.Families)
-                    {
-                        if (ff.Name.Contains("宋") || ff.Name.Contains("黑") || ff.Name.Contains("楷"))
-                        {
-                            var rItem = Factory.CreateRibbonDropDownItem();
-                            rItem.Label = ff.Name;
-                            cobFonts.Items.Add(rItem);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source,
-                    "读取字体列表时出错", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
 
             // 初始化标题序号菜单和 Word 事件
@@ -151,9 +115,6 @@ namespace 公文排版
                     mnuTitle3.Items.Add(mnuTitle3_item);
                     mnuTitle4.Items.Add(mnuTitle4_item);
                 }
-
-                btnInsertSignPic.SuperTip = btnInsertSignPicLink.SuperTip;
-                btnInsertSignPic.Tag = "Link";
 
                 if (WordApp.Documents.Count < 1) Globals.ThisAddIn.ControlEnable(false);
             }
@@ -237,7 +198,9 @@ namespace 公文排版
 
             if (mnuPreset != null)
             {
-                mnuPreset.SuperTip = "当前方案：" + preset.DisplayName + "\r\n序号模式：" + modeLabel;
+                string runMode = PresetService.Current.IsPortableMode ? "便携模式" : "标准模式";
+                mnuPreset.SuperTip = "当前方案：" + preset.DisplayName + "\r\n序号模式：" + modeLabel +
+                    "\r\n运行模式：" + runMode + "\r\n配置文件：" + PresetService.Current.StorePath;
             }
             if (btnPresetAgency != null)
             {
@@ -257,21 +220,24 @@ namespace 公文排版
             }
 
             mnuScript.Items.Clear();
-            if (Properties.Settings.Default.VBA历史 == null)
+            AppPreferences appPrefs = PresetService.Current.GetAppPreferences();
+            if (appPrefs.VbaHistory == null || appPrefs.VbaHistory.Count == 0)
             {
                 mnuScript.Visible = false;
                 return;
             }
-            foreach (string item in Properties.Settings.Default.VBA历史)
+            foreach (string item in appPrefs.VbaHistory)
             {
+                if (string.IsNullOrEmpty(item)) continue;
                 string[] it = item.Split('|');
                 if (it.Length < 2) continue;
                 var btnVBAlist = this.Factory.CreateRibbonButton();
                 btnVBAlist.Label = it[0];
-                btnVBAlist.ScreenTip = it[1];
+                btnVBAlist.ScreenTip = PresetService.Current.ResolveUserPath(it[1]);
                 btnVBAlist.Click += BtnVBAlist_Click;
                 mnuScript.Items.Add(btnVBAlist);
             }
+            mnuScript.Visible = true;
         }
 
         private Font FormatFontSize(Font font)
@@ -326,7 +292,7 @@ namespace 公文排版
 
         private void btnHelp_Click(object sender, RibbonControlEventArgs e)
         {
-            try { Process.Start(Properties.Settings.Default.在线帮助); }
+            try { Process.Start(PresetService.Current.GetAppPreferences().HelpUrls.OnlineHelp); }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message + "\r\n请打开浏览器输入网址访问:\r\n http://xkonglong.com/wordadd_help/");
@@ -340,10 +306,91 @@ namespace 公文排版
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private void group2_DialogLauncherClick(object sender, RibbonControlEventArgs e)
+        private void btnParagraphDialog_Click(object sender, RibbonControlEventArgs e)
         {
             try { WordApp.Dialogs[MSWord.WdWordDialog.wdDialogFormatParagraph].Show(); }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        // ============ 配置导入导出与占位提示 ============
+        private void btnExportConfig_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (SaveFileDialog dialog = new SaveFileDialog())
+                {
+                    dialog.Title = "导出配置";
+                    dialog.Filter = "配置文件 (*.json)|*.json|所有文件 (*.*)|*.*";
+                    dialog.FileName = "公文排版配置.json";
+                    if (dialog.ShowDialog() != DialogResult.OK) return;
+                    PresetService.Current.ExportToFile(dialog.FileName);
+                    MessageBox.Show("配置已导出：\r\n" + dialog.FileName, "小恐龙公文排版助手",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "导出配置时出错",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void btnImportConfig_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (OpenFileDialog dialog = new OpenFileDialog())
+                {
+                    dialog.Title = "导入配置";
+                    dialog.Filter = "配置文件 (*.json)|*.json|所有文件 (*.*)|*.*";
+                    dialog.CheckFileExists = true;
+                    if (dialog.ShowDialog() != DialogResult.OK) return;
+                    PresetService.Current.ImportFromFile(dialog.FileName);
+                    ReadSetting();
+                    MessageBox.Show("配置已导入并合并。", "小恐龙公文排版助手",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "导入配置时出错",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void btnOpenConfigDir_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                string dir = Path.GetDirectoryName(PresetService.Current.StorePath);
+                if (string.IsNullOrEmpty(dir)) dir = PresetService.Current.DataRootDirectory;
+                if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                {
+                    Directory.CreateDirectory(dir);
+                }
+                if (!string.IsNullOrEmpty(dir))
+                {
+                    Process.Start("explorer.exe", "\"" + dir + "\"");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "打开配置目录时出错",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void ShowPlannedFeatureNotice(string featureName)
+        {
+            MessageBox.Show("「" + featureName + "」功能将在后续阶段上线，敬请期待。", "小恐龙公文排版助手",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void PlannedFeature_Click(object sender, RibbonControlEventArgs e)
+        {
+            RibbonButton button = sender as RibbonButton;
+            string featureName = (button != null && !string.IsNullOrEmpty(button.Label)) ? button.Label : "该功能";
+            ShowPlannedFeatureNotice(featureName);
         }
 
         private void group3_DialogLauncherClick(object sender, RibbonControlEventArgs e)
@@ -352,116 +399,5 @@ namespace 公文排版
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        // ============ WPS 图标适配（从原 Ribbon1_Load 中抽出） ============
-        private void ApplyWpsImages()
-        {
-            mnuTitle1.OfficeImageId = "_1";
-            btnPaper.OfficeImageId = "FileServerTransferDatabase";
-            btnInsert2.OfficeImageId = "IndentIncrease";
-            glyFormat.OfficeImageId = "AccessFormWizard";
-            btnFormatFullLine.OfficeImageId = "DiagramReverseClassic";
-            btnFormatR2N.OfficeImageId = "EastAsianEditingMarks";
-            btnFormatFrame2txt.OfficeImageId = "EditQuery";
-            btnFormatParaPage.OfficeImageId = "CrossReferenceInsert";
-            btnNormal.OfficeImageId = "OtherActionsMenu";
-            btnFontChangeDialog.OfficeImageId = "QuickStyleSets";
-            btnNum2Txt.OfficeImageId = "FileWorkflowTasks";
-            btnHead.OfficeImageId = "FieldInsert";
-            btnFoot.OfficeImageId = "AttachFile";
-            btnFootDouble.OfficeImageId = btnFootSingle.OfficeImageId;
-            btnDate.OfficeImageId = "ViewAllProposals";
-            btnInsertPaper.OfficeImageId = "PageOrientationGallery";
-            glyFoot.OfficeImageId = "PageNambersInFooterInsertGallery";
-            glySymbol.OfficeImageId = "EncodingMenu";
-            btnNumberOnLocation.OfficeImageId = "FormControlEditBox";
-            btnInsertSignPicSave.OfficeImageId = "SignatureShow";
-            btnSaveAsPicAt.OfficeImageId = "PictureStylesGallery";
-            glyPassword.OfficeImageId = "AdpPrimaryKey";
-            btnClearOpenPW.OfficeImageId = "CoverPageRemove";
-            btnClearProtectPW.OfficeImageId = "InkDeleteAllInk";
-            btnSpeak.OfficeImageId = "AnimationAudio";
-            btnSpeakOption.OfficeImageId = "ConditionalFormattingHighlightEqualTo";
-            btnXkonglong.OfficeImageId = "OutlookGlobe";
-            btnEmail.OfficeImageId = "WorkflowPending";
-            mnuSelect.OfficeImageId = "SelectionPane";
-            btnSelectObject.OfficeImageId = "SnapToObjects";
-            mnuConvert.OfficeImageId = "ArrangeByRecurrence";
-            btnAI.OfficeImageId = "GroupTextBreak";
-
-            btnTitleHei.Image = Properties.Resources.TableCellAlignTop;
-            btnInsertSignPic.Image = Properties.Resources.StampTool;
-
-            btnPaper.OfficeImageId = "PrintPreviewMargins";
-            btnInsert2.OfficeImageId = "ParagraphIndent2Spaces";
-            btnLeft.OfficeImageId = "DecreaseIndent";
-            glyFormat.OfficeImageId = "SmartRearrange";
-            btnFormatAddSpace.OfficeImageId = "TextOnFormField";
-            btnNormal.OfficeImageId = "CellAlignment_6";
-            btnTitleHei.Image = null;
-            btnTitleHei.OfficeImageId = "CellAlignment_1";
-            btnNum2Txt.OfficeImageId = "Numbering";
-            glyFont.OfficeImageId = "ReplaceFont";
-            btnFontChangeDialog.OfficeImageId = "ReplaceFont";
-            btnHead.OfficeImageId = "BookProtection";
-            btnName.OfficeImageId = "CellAlignment_2";
-            btnFoot.OfficeImageId = "CellAlignment_7";
-            btnStyle.OfficeImageId = "StyleFormat";
-            btnStyleR.OfficeImageId = "StyleShapeTool";
-            mnuInsertGWObject.Image = Properties.Resources.OpenOfficialDocumentbubbleImage;
-            btnFootSingle.OfficeImageId = "AlignBottom";
-            btnFootDouble.OfficeImageId = "AlignBottom";
-            btnDate.OfficeImageId = "InsertDateTime";
-            btnInsertPaper.OfficeImageId = "InsertHorizonBlankPage";
-            glyFoot.OfficeImageId = "PageNumber";
-            glySymbol.OfficeImageId = "InsertSymbol";
-            btnNumberOnLocation.OfficeImageId = "PageNumber";
-            btnInsertSignPicSave.OfficeImageId = "ImportDataSave";
-            btnProtectDoc.OfficeImageId = "idocprotect";
-            glyPassword.OfficeImageId = "ProtectEyes";
-            btnClearOpenPW.OfficeImageId = "PasswordEncryption";
-            btnClearProtectPW.OfficeImageId = "Lock";
-            btnSpeak.OfficeImageId = "InsertSound";
-            btnSpeakOption.OfficeImageId = "Setting_p";
-            glyBak.Items[0].OfficeImageId = "ExportToPDF";
-            glyBak.Items[1].OfficeImageId = "wpp2doc";
-            glyBak.Items[2].OfficeImageId = "exporttopicture32";
-            glyBak.Items[3].OfficeImageId = "exporttopicture32";
-            btnSaveAsPicAt.OfficeImageId = "ChangePicture";
-            btnXkonglong.OfficeImageId = "InsertHyperlink";
-            btnEmail.OfficeImageId = "Mail";
-            mnuSelect.OfficeImageId = "SelectObjects";
-            btnSelectSharp.OfficeImageId = "SelectAll";
-            btnSelectTables.OfficeImageId = "SelectTable";
-            btnSelectObject.OfficeImageId = "SelectObjects";
-            mnuConvert.OfficeImageId = "WrappingTopandBottom";
-            mnuInLineSharp.OfficeImageId = "WrapText";
-            btnSharp2OnText.OfficeImageId = "WrappingInFrontofText";
-            btnSharp2Top.OfficeImageId = "WrappingInFrontofText";
-            btnSharp2Wrapping.OfficeImageId = "WrappingSquare";
-            btnSharp2TopBonttom.OfficeImageId = "WrappingTopandBottom";
-            btnAI.OfficeImageId = "splitwindow";
-            btnVBA.OfficeImageId = "SlideShow";
-            btnClearVBA.OfficeImageId = "Delete";
-            mnuVBA.OfficeImageId = "iplay";
-
-            btnFormatAddSpace.OfficeImageId = "";
-            btnFormatC2E.OfficeImageId = "";
-            btnFormatDelEmptyLine.OfficeImageId = "";
-            btnFormatDelGraphic.OfficeImageId = "";
-            btnFormatDelSelectEmptyLine.OfficeImageId = "";
-            btnFormatDelSelectSpace.OfficeImageId = "";
-            btnFormatDelSpace.OfficeImageId = "";
-            btnFormatE2C.OfficeImageId = "";
-            btnFormatFrame2txt.OfficeImageId = "";
-            btnFormatFullLine.OfficeImageId = "";
-            btnFormatParaPage.OfficeImageId = "";
-            btnFormatR2N.OfficeImageId = "";
-            btnFormatRemoveURL.OfficeImageId = "";
-
-            btnSetPW.Visible = false;
-            btnFormatDelSpace.Visible = false;
-            btnSelectCurrentPage.Visible = false;
-            btnFormatParaPage.Visible = false;
-        }
     }
 }

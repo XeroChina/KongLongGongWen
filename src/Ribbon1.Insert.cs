@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using Microsoft.Office.Tools.Ribbon;
 using MSWord = Microsoft.Office.Interop.Word;
 using MSOffice = Microsoft.Office.Core;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -207,8 +208,6 @@ namespace 公文排版
             {
                 var undo = WordApp.UndoRecord;
                 undo.StartCustomRecord("以链接方式插入印章");
-                btnInsertSignPic.Tag = "Link";
-                btnInsertSignPic.SuperTip = btnInsertSignPicLink.SuperTip;
                 using (var ofd = new OpenFileDialog())
                 {
                     ofd.Title = "请选择以链接方式插入的印章";
@@ -231,8 +230,6 @@ namespace 公文排版
             {
                 var undo = WordApp.UndoRecord;
                 undo.StartCustomRecord("以嵌入方式插入印章");
-                btnInsertSignPic.Tag = "";
-                btnInsertSignPic.SuperTip = btnInsertSignPicSave.SuperTip;
                 using (var ofd = new OpenFileDialog())
                 {
                     ofd.Title = "请选择以保存方式插入的印章";
@@ -247,12 +244,6 @@ namespace 公文排版
                 MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "插入印章时出错",
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
-        }
-
-        private void btnInsertSignPic_Click(object sender, RibbonControlEventArgs e)
-        {
-            if ((string)btnInsertSignPic.Tag == "Link") btnInsertSignPicLink_Click(sender, e);
-            else btnInsertSignPicSave_Click(sender, e);
         }
 
         private void InsertSignPic(string FileName, bool LinkToFile = true)
@@ -297,10 +288,18 @@ namespace 公文排版
 
         private void BtnBindLine_Click(object sender, RibbonControlEventArgs e)
         {
-            var undo = WordApp.UndoRecord;
-            undo.StartCustomRecord("插入装订线");
-            InsertHead("装订线");
-            undo.EndCustomRecord();
+            try
+            {
+                WordTransaction.Run(WordApp, "插入装订线", delegate
+                {
+                    InsertHead("装订线");
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "插入装订线时出错",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
         }
     }
 }

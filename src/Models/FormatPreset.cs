@@ -148,6 +148,9 @@ namespace 公文排版.Models
         public FontSpec DocTitle { get; set; }
 
         [DataMember]
+        public FontSpec SubTitle { get; set; }
+
+        [DataMember]
         public FontSpec Heading1 { get; set; }
 
         [DataMember]
@@ -197,6 +200,7 @@ namespace 公文排版.Models
                 LatinFontName = LatinFontName,
                 NumberFontName = NumberFontName,
                 DocTitle = DocTitle != null ? DocTitle.Clone() : new FontSpec("方正小标宋简体", 22f),
+                SubTitle = SubTitle != null ? SubTitle.Clone() : new FontSpec("楷体", 16f, false, false),
                 Heading1 = Heading1 != null ? Heading1.Clone() : new FontSpec("黑体", 16f),
                 Heading2 = Heading2 != null ? Heading2.Clone() : new FontSpec("楷体", 16f, true),
                 Heading3 = Heading3 != null ? Heading3.Clone() : new FontSpec("仿宋", 16f, true),
@@ -224,6 +228,7 @@ namespace 公文排版.Models
             if (string.IsNullOrWhiteSpace(LatinFontName)) LatinFontName = "Times New Roman";
             if (string.IsNullOrWhiteSpace(NumberFontName)) NumberFontName = "Times New Roman";
             if (DocTitle == null) DocTitle = new FontSpec("方正小标宋简体", 22f);
+            if (SubTitle == null) SubTitle = new FontSpec("楷体", 16f, false, false);
             if (Heading1 == null) Heading1 = new FontSpec("黑体", 16f);
             if (Heading2 == null) Heading2 = new FontSpec("楷体", 16f, true);
             if (Heading3 == null) Heading3 = new FontSpec("仿宋", 16f, true);
@@ -258,6 +263,7 @@ namespace 公文排版.Models
                 LatinFontName = "Times New Roman",
                 NumberFontName = "Times New Roman",
                 DocTitle = new FontSpec("方正小标宋简体", 22f, false, false),
+                SubTitle = new FontSpec("楷体", 16f, false, false),
                 Heading1 = new FontSpec("黑体", 16f, false, false),
                 Heading2 = new FontSpec("楷体", 16f, true, false),
                 Heading3 = new FontSpec("仿宋", 16f, true, false),
@@ -287,8 +293,175 @@ namespace 公文排版.Models
     }
 
     [DataContract]
+    public class HelpUrlSet
+    {
+        public const string DefaultBaseUrl = "https://gw.xkonglong.com";
+
+        [DataMember]
+        public string OnlineHelp { get; set; }
+
+        [DataMember]
+        public string PaperSetupHelp { get; set; }
+
+        [DataMember]
+        public string AdvancedHelp { get; set; }
+
+        public HelpUrlSet()
+        {
+            OnlineHelp = DefaultBaseUrl;
+            PaperSetupHelp = DefaultBaseUrl;
+            AdvancedHelp = DefaultBaseUrl;
+        }
+
+        public void EnsureDefaults()
+        {
+            if (string.IsNullOrWhiteSpace(OnlineHelp)) OnlineHelp = DefaultBaseUrl;
+            if (string.IsNullOrWhiteSpace(PaperSetupHelp)) PaperSetupHelp = DefaultBaseUrl;
+            if (string.IsNullOrWhiteSpace(AdvancedHelp)) AdvancedHelp = DefaultBaseUrl;
+        }
+    }
+
+    [DataContract]
+    public class AppPreferences
+    {
+        [DataMember]
+        public float ExportDpi { get; set; }
+
+        [DataMember]
+        public string VbaFolder { get; set; }
+
+        [DataMember]
+        public List<string> VbaHistory { get; set; }
+
+        [DataMember]
+        public string TemplateRepoPath { get; set; }
+
+        [DataMember]
+        public bool DefaultPrintDuplexHint { get; set; }
+
+        [DataMember]
+        public HelpUrlSet HelpUrls { get; set; }
+
+        public AppPreferences()
+        {
+            ExportDpi = 200f;
+            VbaFolder = string.Empty;
+            VbaHistory = new List<string>();
+            TemplateRepoPath = string.Empty;
+            DefaultPrintDuplexHint = true;
+            HelpUrls = new HelpUrlSet();
+        }
+
+        public void EnsureDefaults()
+        {
+            if (ExportDpi <= 0) ExportDpi = 200f;
+            if (VbaFolder == null) VbaFolder = string.Empty;
+            if (VbaHistory == null) VbaHistory = new List<string>();
+            if (TemplateRepoPath == null) TemplateRepoPath = string.Empty;
+            if (HelpUrls == null) HelpUrls = new HelpUrlSet();
+            HelpUrls.EnsureDefaults();
+        }
+    }
+
+    [DataContract]
+    public class UnitProfile
+    {
+        [DataMember]
+        public string Id { get; set; }
+
+        [DataMember]
+        public string OrgName { get; set; }
+
+        [DataMember]
+        public string OrgNameLine2 { get; set; }
+
+        [DataMember]
+        public string DocCodePrefix { get; set; }
+
+        [DataMember]
+        public string DefaultSigner { get; set; }
+
+        [DataMember]
+        public string CcTargets { get; set; }
+
+        [DataMember]
+        public string PrintOrg { get; set; }
+
+        [DataMember]
+        public string RedLineStyle { get; set; }
+
+        [DataMember]
+        public string DefaultHeaderFont { get; set; }
+
+        [DataMember]
+        public float DefaultHeaderSizePt { get; set; }
+
+        public UnitProfile()
+        {
+            Id = "default-unit";
+            OrgName = "XX单位";
+            OrgNameLine2 = string.Empty;
+            DocCodePrefix = "XX发";
+            DefaultSigner = string.Empty;
+            CcTargets = string.Empty;
+            PrintOrg = "XX单位办公室";
+            RedLineStyle = "standard";
+            DefaultHeaderFont = "方正小标宋简体";
+            DefaultHeaderSizePt = 36f;
+        }
+
+        public static UnitProfile CreateDefault()
+        {
+            return new UnitProfile();
+        }
+    }
+
+    [DataContract]
+    public class SealProfile
+    {
+        [DataMember]
+        public string Id { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public string ImagePath { get; set; }
+
+        [DataMember]
+        public float WidthMm { get; set; }
+
+        [DataMember]
+        public bool IsProtected { get; set; }
+
+        [DataMember]
+        public string PasswordSalt { get; set; }
+
+        [DataMember]
+        public string PasswordHash { get; set; }
+
+        public SealProfile()
+        {
+            Id = "default-seal";
+            Name = "示例公章";
+            ImagePath = string.Empty;
+            WidthMm = 42f;
+            IsProtected = false;
+            PasswordSalt = string.Empty;
+            PasswordHash = string.Empty;
+        }
+
+        public static SealProfile CreateDefault()
+        {
+            return new SealProfile();
+        }
+    }
+
+    [DataContract]
     public class UserPresetStore
     {
+        public const int CurrentSchemaVersion = 2;
+
         [DataMember]
         public int SchemaVersion { get; set; }
 
@@ -298,11 +471,23 @@ namespace 公文排版.Models
         [DataMember]
         public List<FormatPreset> Presets { get; set; }
 
+        [DataMember]
+        public AppPreferences AppPreferences { get; set; }
+
+        [DataMember]
+        public List<UnitProfile> UnitProfiles { get; set; }
+
+        [DataMember]
+        public List<SealProfile> SealProfiles { get; set; }
+
         public UserPresetStore()
         {
-            SchemaVersion = 1;
+            SchemaVersion = CurrentSchemaVersion;
             ActivePresetId = FormatPreset.AgencyPracticeId;
             Presets = new List<FormatPreset>();
+            AppPreferences = new AppPreferences();
+            UnitProfiles = new List<UnitProfile>();
+            SealProfiles = new List<SealProfile>();
         }
     }
 }

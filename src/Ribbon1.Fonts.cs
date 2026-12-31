@@ -407,28 +407,6 @@ namespace 公文排版
             }
         }
 
-        private void cobFonts_TextChanged(object sender, RibbonControlEventArgs e)
-        {
-            try
-            {
-                FormatPreset preset = ActivePreset;
-                FontSpec spec = new FontSpec(cobFonts.Text, 22f, false, false);
-                WordTransaction.Run(WordApp, "公文:二号" + cobFonts.Text, delegate
-                {
-                    ApplyFontSpec(WordApp.Selection.Range, spec, preset);
-                    WordApp.Selection.ParagraphFormat.CharacterUnitFirstLineIndent = 0;
-                    WordApp.Selection.ParagraphFormat.FirstLineIndent = 0;
-                    WordApp.Selection.ParagraphFormat.LeftIndent = 0;
-                    WordApp.Selection.ParagraphFormat.Alignment = MSWord.WdParagraphAlignment.wdAlignParagraphCenter;
-                });
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "设置二号标题字体时出错",
-                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-            }
-        }
-
         private void btnHead_Click(object sender, RibbonControlEventArgs e)
         {
             WordTransaction.Run(WordApp, "公文:版头字体", delegate
@@ -622,6 +600,19 @@ namespace 公文排版
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "字体自检失败",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void btnSubTitle_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                QuickToolsService.ApplySubTitle(WordApp, ActivePreset, ApplyFontSpec);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "设置公文副标题时出错",
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }

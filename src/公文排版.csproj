@@ -11,6 +11,7 @@
     <RootNamespace>公文排版</RootNamespace>
     <AssemblyName>公文排版</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
     <DefineConstants>VSTO40</DefineConstants>
     <TargetFrameworkProfile />
     <IsWebBootstrapper>False</IsWebBootstrapper>
@@ -155,6 +156,7 @@
     <Compile Include="Services\WordTransaction.cs" />
     <Compile Include="Services\TitleNumberingHelper.cs" />
     <Compile Include="Services\FontAuditService.cs" />
+    <Compile Include="Services\QuickToolsService.cs" />
     <Compile Include="frmFontChangeDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -478,6 +480,52 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\OpenOfficialDocumentbubbleImage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_attachment_16.png" />
+    <None Include="Resources\icon_audit_32.png" />
+    <None Include="Resources\icon_red_header_16.png" />
+    <None Include="Resources\icon_table_format_16.png" />
+    <None Include="Resources\icon_auto_format_32.png" />
+    <None Include="Resources\icon_banji_16.png" />
+    <None Include="Resources\icon_batch_merge_16.png" />
+    <None Include="Resources\icon_batch_pdf_16.png" />
+    <None Include="Resources\icon_batch_split_16.png" />
+    <None Include="Resources\icon_body_text_32.png" />
+    <None Include="Resources\icon_clean_final_16.png" />
+    <None Include="Resources\icon_cleanup_16.png" />
+    <None Include="Resources\icon_encrypt_16.png" />
+    <None Include="Resources\icon_export_32.png" />
+    <None Include="Resources\icon_font_change_16.png" />
+    <None Include="Resources\icon_image_center_16.png" />
+    <None Include="Resources\icon_indent_16.png" />
+    <None Include="Resources\icon_inline_heading_16.png" />
+    <None Include="Resources\icon_line_spacing_16.png" />
+    <None Include="Resources\icon_margin_16.png" />
+    <None Include="Resources\icon_open_folder_16.png" />
+    <None Include="Resources\icon_page_number_16.png" />
+    <None Include="Resources\icon_preset_16.png" />
+    <None Include="Resources\icon_protect_16.png" />
+    <None Include="Resources\icon_quick_print_16.png" />
+    <None Include="Resources\icon_red_header_32.png" />
+    <None Include="Resources\icon_red_line_16.png" />
+    <None Include="Resources\icon_renumber_16.png" />
+    <None Include="Resources\icon_script_about_16.png" />
+    <None Include="Resources\icon_seal_16.png" />
+    <None Include="Resources\icon_settings_32.png" />
+    <None Include="Resources\icon_speak_16.png" />
+    <None Include="Resources\icon_style_16.png" />
+    <None Include="Resources\icon_subtitle_16.png" />
+    <None Include="Resources\icon_symbol_16.png" />
+    <None Include="Resources\icon_table_fit_16.png" />
+    <None Include="Resources\icon_table_format_32.png" />
+    <None Include="Resources\icon_table_header_16.png" />
+    <None Include="Resources\icon_template_repo_16.png" />
+    <None Include="Resources\icon_title_16.png" />
+    <None Include="Resources\icon_title1_16.png" />
+    <None Include="Resources\icon_title2_16.png" />
+    <None Include="Resources\icon_title3_16.png" />
+    <None Include="Resources\icon_title4_16.png" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

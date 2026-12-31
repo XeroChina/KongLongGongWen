@@ -59,16 +59,28 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item -Path "src\bin\Release\*" -Destination "dist\" -Recurse -Force
+          Copy-Item -Path "scripts\一键注册插件.ps1" -Destination "dist\" -Force
+          Copy-Item -Path "scripts\卸载插件.ps1" -Destination "dist\" -Force
+          [IO.File]::WriteAllText((Join-Path $PWD "dist\portable.flag"), "", [System.Text.Encoding]::ASCII)
           $guide = @(
             "小恐龙公文排版助手（KongLongGongWen）Word 插件安装说明",
             "============================================================",
             "",
-            "1. 解压本压缩包到任意固定目录（例如 D:\Tools\KongLongGongWen）。",
-            "2. 如首次使用自签名测试证书，请先以管理员身份安装证书 $env:CERT_FILE_NAME：",
+            "【推荐方式：绿色免管理员注册（整目录可移动）】",
+            "1. 解压本压缩包到任意目录（例如 D:\Tools\KongLongGongWen），请勿拆散目录内文件。",
+            "2. 关闭 Microsoft Word。",
+            "3. 运行目录中的「一键注册插件.ps1」（无需管理员权限）：",
+            "   powershell -ExecutionPolicy Bypass -File .\一键注册插件.ps1",
+            "4. 重新打开 Microsoft Word，在顶部菜单栏查看「公文」选项卡。",
+            "5. 本包默认带有 portable.flag，预设与用户数据保存在插件同目录；整目录移动到新位置后重新运行「一键注册插件.ps1」即可继续使用。",
+            "6. 卸载时运行目录中的「卸载插件.ps1」，用户配置文件会保留。",
+            "",
+            "【备用方式：证书 + .vsto 安装（仅企业策略禁止运行脚本时使用）】",
+            "1. 如首次使用自签名测试证书，请先以管理员身份安装证书 $env:CERT_FILE_NAME：",
             "   - 双击 .cer -> 安装证书 -> 本地计算机 -> 将所有的证书都放入下列存储：",
             "     分别导入到「受信任的根证书颁发机构」和「受信任的发布者」。",
-            "3. 关闭 Microsoft Word，双击目录中的「公文排版.vsto」完成安装。",
-            "4. 重新打开 Microsoft Word，在顶部菜单栏查看「公文」选项卡。"
+            "2. 关闭 Microsoft Word，双击目录中的「公文排版.vsto」完成安装。",
+            "3. 重新打开 Microsoft Word，在顶部菜单栏查看「公文」选项卡。"
           ) -join "`r`n"
           [IO.File]::WriteAllText((Join-Path $PWD "dist\安装说明.txt"), $guide, [System.Text.Encoding]::UTF8)
 

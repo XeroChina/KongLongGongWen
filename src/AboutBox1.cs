@@ -15,6 +15,7 @@ namespace 公文排版
         private readonly ToolTip _tip = new ToolTip();
         private string _downloadUrl;
         private bool _updateChecked;
+        private Panel _pnlDualConfigNotice;
 
         public AboutBox1()
         {
@@ -71,6 +72,8 @@ namespace 公文排版
                 typeof(TableLayoutPanel)
                     .GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic)
                     ?.SetValue(tableLayoutPanel1, true, null);
+
+                SetupDualConfigNotice();
             }
             catch (Exception ex)
             {
@@ -341,7 +344,7 @@ namespace 公文排版
         {
             try
             {
-                Process.Start(Properties.Settings.Default.帮助_高级功能);
+                Process.Start(PresetService.Current.GetAppPreferences().HelpUrls.AdvancedHelp);
             }
             catch (Exception ex)
             {
@@ -378,6 +381,78 @@ namespace 公文排版
             {
                 MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source,
                     "打开默认配置文件时出错", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void SetupDualConfigNotice()
+        {
+            if (!PresetService.Current.HasDualConfigConflict) return;
+
+            Panel pnlNotice = new Panel();
+            pnlNotice.Name = "pnlDualConfigNotice";
+            pnlNotice.Dock = DockStyle.Top;
+            pnlNotice.Height = 32;
+            pnlNotice.BackColor = Color.FromArgb(255, 244, 229);
+            pnlNotice.Padding = new Padding(8, 0, 8, 0);
+
+            Label lblConflict = new Label();
+            lblConflict.Name = "lblDualConfigConflict";
+            lblConflict.Dock = DockStyle.Fill;
+            lblConflict.AutoSize = false;
+            lblConflict.ForeColor = Color.Firebrick;
+            lblConflict.Text = "当前因安装目录只读已回落至标准模式，检测到插件目录另有一份只读配置";
+            lblConflict.TextAlign = ContentAlignment.MiddleLeft;
+            pnlNotice.Controls.Add(lblConflict);
+
+            LinkLabel lnkImport = new LinkLabel();
+            lnkImport.Name = "lnkImportPortableConfig";
+            lnkImport.Dock = DockStyle.Right;
+            lnkImport.AutoSize = false;
+            lnkImport.Width = 128;
+            lnkImport.TextAlign = ContentAlignment.MiddleRight;
+            lnkImport.Text = "导入合并该配置";
+            lnkImport.LinkClicked += LnkImportPortableConfig_LinkClicked;
+            pnlNotice.Controls.Add(lnkImport);
+
+            _pnlDualConfigNotice = pnlNotice;
+            this.Controls.Add(pnlNotice);
+            pnlNotice.SendToBack();
+
+            this.MinimumSize = new Size(this.MinimumSize.Width, this.MinimumSize.Height + pnlNotice.Height);
+            this.Height += pnlNotice.Height;
+        }
+
+        private void LnkImportPortableConfig_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            try
+            {
+                string sourcePath = PresetService.Current.ReadOnlyPortableConfigPath;
+                if (string.IsNullOrEmpty(sourcePath) || !File.Exists(sourcePath))
+                {
+                    MessageBox.Show("未找到插件目录中的只读配置文件。", this.Text,
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult dr = MessageBox.Show(
+                    "将把插件目录中的只读配置导入合并到标准模式配置：\r\n" + sourcePath + "\r\n\r\n是否继续？",
+                    this.Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (dr != DialogResult.Yes) return;
+
+                PresetService.Current.ImportFromFile(sourcePath);
+                PresetService.Current.ClearDualConfigConflict();
+                if (_pnlDualConfigNotice != null)
+                {
+                    _pnlDualConfigNotice.Visible = false;
+                }
+                GetFont();
+                MessageBox.Show("已导入并合并配置。", this.Text,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source,
+                    "导入配置时出错", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
 

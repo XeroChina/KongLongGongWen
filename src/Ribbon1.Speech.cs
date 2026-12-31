@@ -12,7 +12,6 @@ namespace 公文排版
         {
             try
             {
-                this.btnSpeak.OfficeImageId = "SpeakCells";
                 this.btnSpeak.Tag = "";
                 this.btnSpeak.Label = "朗读";
                 WordApp.StatusBar = "朗读完成!";
@@ -48,7 +47,6 @@ namespace 公文排版
                     this.btnSpeak.Tag = "playing";
                     this.btnSpeak.Label = "停止";
                     this.btnSpeak.Checked = true;
-                    this.btnSpeak.OfficeImageId = "SpeakStop";
                     this.btnSpeak.SuperTip = "正在朗读中,单击停止.";
 
                     if (WordApp.Selection.Text.Length > 1)
@@ -67,7 +65,6 @@ namespace 公文排版
                 this.btnSpeak.Tag = "";
                 this.btnSpeak.Label = "朗读";
                 this.btnSpeak.Checked = false;
-                this.btnSpeak.OfficeImageId = "SpeakCells";
                 this.btnSpeak.SuperTip = "单击朗读,再次单击停止.";
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }

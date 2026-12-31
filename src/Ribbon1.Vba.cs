@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -9,6 +8,8 @@ using Microsoft.Office.Tools.Ribbon;
 using Microsoft.Vbe.Interop;
 using MSWord = Microsoft.Office.Interop.Word;
 using MSOffice = Microsoft.Office.Core;
+using 公文排版.Models;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -128,10 +129,12 @@ namespace 公文排版
             try
             {
                 string fileNameNoExt = Path.GetFileNameWithoutExtension(vbaFile);
-                string item = fileNameNoExt + "|" + vbaFile;
-                if (Properties.Settings.Default.VBA历史 == null)
-                    Properties.Settings.Default.VBA历史 = new StringCollection();
-                if (Properties.Settings.Default.VBA历史.Contains(item)) return;
+                string storedPath = PresetService.Current.ToPortableRelativePath(vbaFile);
+                string item = fileNameNoExt + "|" + storedPath;
+                AppPreferences appPrefs = PresetService.Current.GetAppPreferences();
+                if (appPrefs.VbaHistory == null)
+                    appPrefs.VbaHistory = new System.Collections.Generic.List<string>();
+                if (appPrefs.VbaHistory.Contains(item)) return;
 
                 var btnVBAlist = this.Factory.CreateRibbonButton();
                 btnVBAlist.Label = fileNameNoExt;
@@ -140,8 +143,8 @@ namespace 公文排版
                 btnVBAlist.Click += BtnVBAlist_Click;
                 mnuScript.Visible = true;
                 mnuScript.Items.Add(btnVBAlist);
-                Properties.Settings.Default.VBA历史.Add(item);
-                Properties.Settings.Default.Save();
+                appPrefs.VbaHistory.Add(item);
+                PresetService.Current.Save();
             }
             catch (Exception ex)
             {
@@ -267,7 +270,9 @@ namespace 公文排版
             {
                 try
                 {
-                    vbaFolder = Properties.Settings.Default.VBA路径;
+                    vbaFolder = PresetService.Current.GetAppPreferences().VbaFolder;
+                    if (!string.IsNullOrEmpty(vbaFolder))
+                        vbaFolder = PresetService.Current.ResolveUserPath(vbaFolder);
                     if (string.IsNullOrEmpty(vbaFolder))
                         vbaFolder = Path.Combine(GetDllPath() ?? string.Empty, "VBA脚本");
                 }

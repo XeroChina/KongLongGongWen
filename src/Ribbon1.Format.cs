@@ -281,5 +281,96 @@ namespace 公文排版
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
+
+        private void btnClearFormat_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { QuickToolsService.ClearFormatting(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("清除格式", ex); }
+        }
+
+        private void btnCleanupPageBreak_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool selectionOnly;
+                if (!TryGetOperationScope("删除分页符", out selectionOnly)) return;
+                QuickToolsService.DeletePageBreaks(WordApp, selectionOnly);
+            }
+            catch (Exception ex) { ShowQuickToolError("删除分页符", ex); }
+        }
+
+        private void btnCleanupSectionBreak_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool hasSelection = WordApp.Selection.Characters.Count > 1;
+                string msg = hasSelection
+                    ? "删除选区内的分节符会合并页面设置，确定继续？"
+                    : "您未选定范围，将删除全文分节符并合并页面设置，确定继续？";
+                DialogResult dr = MessageBox.Show(msg, "删除分节符",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+
+                QuickToolsService.DeleteSectionBreaks(WordApp, hasSelection);
+            }
+            catch (Exception ex) { ShowQuickToolError("删除分节符", ex); }
+        }
+
+        private void btnCleanupFooter_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                DialogResult dr = MessageBox.Show("确定清空文档所有节的页脚内容（含页码域）并去除页脚边框吗？", "删除页脚",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+                QuickToolsService.DeleteAllFooters(WordApp);
+            }
+            catch (Exception ex) { ShowQuickToolError("删除页脚", ex); }
+        }
+
+        private void btnCleanupImages_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool selectionOnly;
+                if (!TryGetOperationScope("删除全部图片", out selectionOnly)) return;
+                QuickToolsService.DeleteAllImages(WordApp, selectionOnly);
+            }
+            catch (Exception ex) { ShowQuickToolError("删除全部图片", ex); }
+        }
+
+        private void btnCleanupTables_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool selectionOnly;
+                if (!TryGetOperationScope("删除全部表格", out selectionOnly)) return;
+                QuickToolsService.DeleteAllTables(WordApp, selectionOnly);
+            }
+            catch (Exception ex) { ShowQuickToolError("删除全部表格", ex); }
+        }
+
+        private void btnCleanupCharts_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool selectionOnly;
+                if (!TryGetOperationScope("删除全部图表", out selectionOnly)) return;
+                QuickToolsService.DeleteAllCharts(WordApp, selectionOnly);
+            }
+            catch (Exception ex) { ShowQuickToolError("删除全部图表", ex); }
+        }
+
+        private void btnCleanupTextFrames_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                DialogResult dr = MessageBox.Show("将把文档中所有文本框内容转为普通正文并删除原文本框，是否继续？", "全文框转文字",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+                QuickToolsService.ConvertAllTextBoxesToText(WordApp);
+            }
+            catch (Exception ex) { ShowQuickToolError("全文框转文字", ex); }
+        }
     }
 }

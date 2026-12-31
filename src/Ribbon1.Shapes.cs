@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using MSWord = Microsoft.Office.Interop.Word;
 using Microsoft.Office.Tools.Ribbon;
+using 公文排版.Services;
 
 namespace 公文排版
 {
@@ -225,14 +226,28 @@ namespace 公文排版
         }
 
         private void btnSelectCurrentPage_Click(object sender, RibbonControlEventArgs e) => selectCurrentPage();
-        private void BtnHeadDelete_Click(object sender, RibbonControlEventArgs e) => delPageHeader();
+        private void BtnHeadDelete_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                DialogResult dr = MessageBox.Show("确定清空文档所有节的页眉内容并去除页眉横线吗？", "删除页眉",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+                QuickToolsService.DeleteAllHeaders(WordApp);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "删除页眉时出错",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
         private void btnSplit_Click(object sender, RibbonControlEventArgs e) => splitDocBySection();
         private void btnSharp2Top_Click(object sender, RibbonControlEventArgs e) => ConverUnderShape();
         private void btnSharp2OnText_Click(object sender, RibbonControlEventArgs e) => ConverSharp();
         private void btnSharp2Wrapping_Click(object sender, RibbonControlEventArgs e) => ConverSharp(2);
         private void btnSharp2TopBonttom_Click(object sender, RibbonControlEventArgs e) => ConverSharp(3);
 
-        private void groupTest_DialogLauncherClick(object sender, RibbonControlEventArgs e)
+        private void btnOpenDocFolder_Click(object sender, RibbonControlEventArgs e)
         {
             try
             {
