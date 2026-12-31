@@ -294,5 +294,41 @@ namespace 公文排版
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
+
+        // ============ 表格美化与图片居中（Task B3） ============
+        private void btnTableGrid_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { TableImageService.FormatTables(WordApp, ActivePreset, OfficialTableStyle.GridTable); }
+            catch (Exception ex) { ShowQuickToolError("标准网格表美化", ex); }
+        }
+
+        private void btnTableThreeLine_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { TableImageService.FormatTables(WordApp, ActivePreset, OfficialTableStyle.ThreeLineTable); }
+            catch (Exception ex) { ShowQuickToolError("三线表美化", ex); }
+        }
+
+        private void btnTableRepeatHeader_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { TableImageService.SetRepeatHeaderRow(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("设置跨页表头", ex); }
+        }
+
+        private void btnTableFitMargin_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { TableImageService.FitTablesToMargin(WordApp); }
+            catch (Exception ex) { ShowQuickToolError("表格撑满版心", ex); }
+        }
+
+        private void btnImageCenter_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool selectionOnly;
+                if (!TryGetOperationScope("图片居中", out selectionOnly)) return;
+                TableImageService.CenterAndScaleImages(WordApp, selectionOnly);
+            }
+            catch (Exception ex) { ShowQuickToolError("图片居中", ex); }
+        }
     }
 }

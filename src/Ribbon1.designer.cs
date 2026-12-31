@@ -47,10 +47,12 @@ namespace 公文排版
             // ==================== 组 1：版面 ====================
             this.group1 = this.Factory.CreateRibbonGroup();
 
-            this.mnuAutoFormat = this.MakeMenu("mnuAutoFormat", "一键排版", "一键排版（B1 阶段接入全自动流水线）", global::公文排版.Properties.Resources.icon_auto_format_32);
+            this.mnuAutoFormat = this.MakeMenu("mnuAutoFormat", "一键排版", "一键智能排版：识别公文要素并套用预设样式", global::公文排版.Properties.Resources.icon_auto_format_32);
             this.mnuAutoFormat.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnAutoFormatPlan = this.MakeButton("btnAutoFormatPlan", "一键排版全文（B1）", "自动完成公文全文排版", global::公文排版.Properties.Resources.icon_auto_format_32, this.PlannedFeature_Click);
+            this.btnAutoFormatPlan = this.MakeButton("btnAutoFormatPlan", "一键智能排版...", "自动完成公文全文排版（先预览识别结果，再一键套用）", global::公文排版.Properties.Resources.icon_auto_format_32, this.btnAutoFormatPlan_Click);
             this.mnuAutoFormat.Items.Add(this.btnAutoFormatPlan);
+            this.btnTitleSmartWrap = this.MakeButton("btnTitleSmartWrap", "主标题智能分行", "将当前主标题按梯形/菱形智能分行（软回车）", global::公文排版.Properties.Resources.icon_title_16, this.btnTitleSmartWrap_Click);
+            this.mnuAutoFormat.Items.Add(this.btnTitleSmartWrap);
 
             this.mnuPageMargin = this.MakeMenu("mnuPageMargin", "边距设置", "页面边距、纸张方向与装订线设置", global::公文排版.Properties.Resources.icon_margin_16);
             this.btnPaper = this.MakeToggle("btnPaper", "页面设置窗体", "打开页面设置窗体", global::公文排版.Properties.Resources.icon_margin_16, this.btnPaper_Click);
@@ -148,7 +150,7 @@ namespace 公文排版
             this.mnuTitle4.Dynamic = true;
             this.mnuTitle4.KeyTip = "4";
 
-            this.btnRenumber = this.MakeButton("btnRenumber", "序号顺号", "自动顺排标题序号（B2 阶段上线）", global::公文排版.Properties.Resources.icon_renumber_16, this.PlannedFeature_Click);
+            this.btnRenumber = this.MakeButton("btnRenumber", "序号顺号", "自动顺排 1~4 级标题序号并纠正跳号重号", global::公文排版.Properties.Resources.icon_renumber_16, this.btnRenumber_Click);
 
             this.mnuStyle = this.MakeMenu("mnuStyle", "公文样式", "公文专用样式与常用字符格式", global::公文排版.Properties.Resources.icon_style_16);
             this.btnStyle = this.MakeButton("btnStyle", "公文样式面板", "生成公文专用样式并在样式面板中预览", global::公文排版.Properties.Resources.icon_style_16, this.btnStyle_Click);
@@ -168,6 +170,9 @@ namespace 公文排版
             this.mnuStyle.Items.Add(this.MakeSep());
             this.btnClearFormat = this.MakeButton("btnClearFormat", "清除格式", "清除所选内容的字符与段落直接格式", global::公文排版.Properties.Resources.icon_cleanup_16, this.btnClearFormat_Click);
             this.mnuStyle.Items.Add(this.btnClearFormat);
+            this.mnuStyle.Items.Add(this.MakeSep());
+            this.btnTitleSmartWrapStyle = this.MakeButton("btnTitleSmartWrapStyle", "主标题智能分行", "将当前主标题按梯形/菱形智能分行（软回车）", global::公文排版.Properties.Resources.icon_title_16, this.btnTitleSmartWrap_Click);
+            this.mnuStyle.Items.Add(this.btnTitleSmartWrapStyle);
 
             this.group3.Items.Add(this.btnNormal);
             this.group3.Items.Add(this.btnTitleHei);
@@ -290,18 +295,18 @@ namespace 公文排版
             // ==================== 组 4：表格与图 ====================
             this.grpTableImage = this.Factory.CreateRibbonGroup();
 
-            this.mnuTableFormat = this.MakeMenu("mnuTableFormat", "表格美化", "表格快速美化（B3 阶段上线）", global::公文排版.Properties.Resources.icon_table_format_32);
+            this.mnuTableFormat = this.MakeMenu("mnuTableFormat", "表格美化", "表格快速美化：标准网格表与三线表", global::公文排版.Properties.Resources.icon_table_format_32);
             this.mnuTableFormat.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnTableGrid = this.MakeButton("btnTableGrid", "标准网格表（B3）", "将所选表格设置为标准公文网格表", global::公文排版.Properties.Resources.icon_table_format_16, this.PlannedFeature_Click);
+            this.btnTableGrid = this.MakeButton("btnTableGrid", "标准网格表", "将表格设置为标准公文网格表（外框 1pt、内线 0.5pt）", global::公文排版.Properties.Resources.icon_table_format_16, this.btnTableGrid_Click);
             this.mnuTableFormat.Items.Add(this.btnTableGrid);
-            this.btnTableThreeLine = this.MakeButton("btnTableThreeLine", "三线表（B3）", "将所选表格设置为三线表", global::公文排版.Properties.Resources.icon_table_format_16, this.PlannedFeature_Click);
+            this.btnTableThreeLine = this.MakeButton("btnTableThreeLine", "三线表", "将表格设置为三线表（顶底线 1.5pt、表头下线 0.75pt、无竖线）", global::公文排版.Properties.Resources.icon_table_format_16, this.btnTableThreeLine_Click);
             this.mnuTableFormat.Items.Add(this.btnTableThreeLine);
 
-            this.btnTableRepeatHeader = this.MakeButton("btnTableRepeatHeader", "跨页表头", "设置表格跨页重复标题行（B3 阶段上线）", global::公文排版.Properties.Resources.icon_table_header_16, this.PlannedFeature_Click);
-            this.btnTableFitMargin = this.MakeButton("btnTableFitMargin", "撑满版心", "表格宽度撑满版心（B3 阶段上线）", global::公文排版.Properties.Resources.icon_table_fit_16, this.PlannedFeature_Click);
+            this.btnTableRepeatHeader = this.MakeButton("btnTableRepeatHeader", "跨页表头", "设置表格跨页重复标题行并禁止单行跨页断行", global::公文排版.Properties.Resources.icon_table_header_16, this.btnTableRepeatHeader_Click);
+            this.btnTableFitMargin = this.MakeButton("btnTableFitMargin", "撑满版心", "按当前节版心宽度自适应调整表格宽度", global::公文排版.Properties.Resources.icon_table_fit_16, this.btnTableFitMargin_Click);
 
             this.mnuImageTools = this.MakeMenu("mnuImageTools", "图片居中", "图片与图形对象工具", global::公文排版.Properties.Resources.icon_image_center_16);
-            this.btnImageCenter = this.MakeButton("btnImageCenter", "图片居中（B3）", "将文档中的图片居中排列", global::公文排版.Properties.Resources.icon_image_center_16, this.PlannedFeature_Click);
+            this.btnImageCenter = this.MakeButton("btnImageCenter", "图片居中", "清除图片缩进并居中，超宽图片按版心等比缩放", global::公文排版.Properties.Resources.icon_image_center_16, this.btnImageCenter_Click);
             this.mnuImageTools.Items.Add(this.btnImageCenter);
             this.mnuImageTools.Items.Add(this.MakeSep());
 
@@ -699,6 +704,7 @@ namespace 公文排版
 
         internal RibbonMenu mnuAutoFormat;
         internal RibbonButton btnAutoFormatPlan;
+        internal RibbonButton btnTitleSmartWrap;
         internal RibbonMenu mnuPageMargin;
         internal RibbonToggleButton btnPaper;
         internal RibbonButton btnInsertPaper;
@@ -738,6 +744,7 @@ namespace 公文排版
         internal RibbonMenu mnuTitle4;
         internal RibbonButton btnRenumber;
         internal RibbonMenu mnuStyle;
+        internal RibbonButton btnTitleSmartWrapStyle;
         internal RibbonButton btnStyle;
         internal RibbonButton btnStyleR;
         internal RibbonButton btnHead;

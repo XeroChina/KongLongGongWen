@@ -372,5 +372,14 @@ namespace 公文排版
             }
             catch (Exception ex) { ShowQuickToolError("全文框转文字", ex); }
         }
+
+        private void btnAutoFormatPlan_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                AutoFormatService.PreviewAndFormat(WordApp, ActivePreset, ApplyFontSpec);
+            }
+            catch (Exception ex) { ShowQuickToolError("一键智能排版", ex); }
+        }
     }
 }

@@ -616,5 +616,22 @@ namespace 公文排版
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
+
+        private void btnRenumber_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                bool selectionOnly;
+                if (!TryGetOperationScope("纯文本序号智能顺号", out selectionOnly)) return;
+                NumberingService.RenumberDocumentOrSelection(WordApp, selectionOnly);
+            }
+            catch (Exception ex) { ShowQuickToolError("纯文本序号智能顺号", ex); }
+        }
+
+        private void btnTitleSmartWrap_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { TitleWrapService.ApplySmartTitleWrap(WordApp, ActivePreset); }
+            catch (Exception ex) { ShowQuickToolError("主标题智能分行", ex); }
+        }
     }
 }

@@ -157,6 +157,11 @@
     <Compile Include="Services\TitleNumberingHelper.cs" />
     <Compile Include="Services\FontAuditService.cs" />
     <Compile Include="Services\QuickToolsService.cs" />
+    <Compile Include="Services\TableImageService.cs" />
+    <Compile Include="Services\DocumentParser.cs" />
+    <Compile Include="Services\AutoFormatService.cs" />
+    <Compile Include="Services\NumberingService.cs" />
+    <Compile Include="Services\TitleWrapService.cs" />
     <Compile Include="frmFontChangeDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -174,6 +179,12 @@
     </Compile>
     <Compile Include="frmSpeakOption.Designer.cs">
       <DependentUpon>frmSpeakOption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAutoFormatPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAutoFormatPreview.Designer.cs">
+      <DependentUpon>frmAutoFormatPreview.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
