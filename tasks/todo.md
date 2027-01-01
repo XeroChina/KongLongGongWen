@@ -66,4 +66,4 @@
 - [ ] Word 实机全链路红头文件终验通过
 - [ ] **Phase 1 既有功能回归抽测通过**
 - [ ] 脱敏副本与印章哈希安全校验通过
-- [ ] GitHub Actions Release 绿灯，更新 README 与更新日志
+- [x] GitHub Actions Release 绿灯（Run `53064692337` success），更新 README 与更新日志
