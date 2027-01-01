@@ -614,7 +614,7 @@ namespace 公文排版.Services
                 MSWord.Shape line = doc.Shapes.AddLine(0f, 0f, widthPt, 0f);
                 line.Name = LineShapePrefix + tag;
                 line.Line.ForeColor.RGB = 255; // RGB(255,0,0)
-                line.Line.Width = thicknessPt;
+                line.Line.Weight = thicknessPt;
                 line.WrapFormat.Type = MSWord.WdWrapType.wdWrapTopBottom;
                 line.Left = 0f;
                 line.Top = 0f;
