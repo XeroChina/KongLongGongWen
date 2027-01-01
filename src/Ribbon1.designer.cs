@@ -200,7 +200,7 @@ namespace 公文排版
             this.btnHeadMulti = this.MakeButton("btnHeadMulti", "联合发文机关", "插入-联合发文机关", global::公文排版.Properties.Resources.icon_red_header_16, this.btnHeadMulti_Click);
             this.mnuRedHeader.Items.Add(this.btnHeadMulti);
             this.mnuRedHeader.Items.Add(this.MakeSep());
-            this.btnRedHeaderWizard = this.MakeButton("btnRedHeaderWizard", "可视化红头向导（C1）", "可视化红头向导（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_header_16, this.PlannedFeature_Click);
+            this.btnRedHeaderWizard = this.MakeButton("btnRedHeaderWizard", "可视化红头向导...", "可视化红头向导：版头、密级、签发人、发文字号与函线一键插入", global::公文排版.Properties.Resources.icon_red_header_16, this.btnRedHeaderWizard_Click);
             this.mnuRedHeader.Items.Add(this.btnRedHeaderWizard);
 
             this.mnuRedLine = this.MakeMenu("mnuRedLine", "公文函线", "插入红色间隔线与函线", global::公文排版.Properties.Resources.icon_red_line_16);
@@ -211,17 +211,17 @@ namespace 公文排版
             this.btnLineH2 = this.MakeButton("btnLineH2", "函线(下沿)", "插入红色函线(下沿)", global::公文排版.Properties.Resources.icon_red_line_16, this.BtnLineH2_Click);
             this.mnuRedLine.Items.Add(this.btnLineH2);
             this.mnuRedLine.Items.Add(this.MakeSep());
-            this.btnRedLineStar = this.MakeButton("btnRedLineStar", "五角星函线（C1）", "五角星函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.btnRedLineStar = this.MakeButton("btnRedLineStar", "五角星函线", "插入居中五角星红色函线", global::公文排版.Properties.Resources.icon_red_line_16, this.btnRedLineStar_Click);
             this.mnuRedLine.Items.Add(this.btnRedLineStar);
-            this.btnRedLineParty = this.MakeButton("btnRedLineParty", "党发函线（C1）", "党发函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.btnRedLineParty = this.MakeButton("btnRedLineParty", "党发函线", "插入党发函线（粗细双线）", global::公文排版.Properties.Resources.icon_red_line_16, this.btnRedLineParty_Click);
             this.mnuRedLine.Items.Add(this.btnRedLineParty);
-            this.btnRedLineEqual = this.MakeButton("btnRedLineEqual", "等宽函线（C1）", "等宽函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.btnRedLineEqual = this.MakeButton("btnRedLineEqual", "等宽函线", "插入 156mm 等宽红色函线", global::公文排版.Properties.Resources.icon_red_line_16, this.btnRedLineEqual_Click);
             this.mnuRedLine.Items.Add(this.btnRedLineEqual);
-            this.btnRedLineTopBottom = this.MakeButton("btnRedLineTopBottom", "上文武线（C1）", "上文武线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.btnRedLineTopBottom = this.MakeButton("btnRedLineTopBottom", "上文武线", "插入上文武线（上粗下细）", global::公文排版.Properties.Resources.icon_red_line_16, this.btnRedLineTopBottom_Click);
             this.mnuRedLine.Items.Add(this.btnRedLineTopBottom);
-            this.btnRedLineBottomTop = this.MakeButton("btnRedLineBottomTop", "下文武线（C1）", "下文武线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.btnRedLineBottomTop = this.MakeButton("btnRedLineBottomTop", "下文武线", "插入下文武线（上细下粗）", global::公文排版.Properties.Resources.icon_red_line_16, this.btnRedLineBottomTop_Click);
             this.mnuRedLine.Items.Add(this.btnRedLineBottomTop);
-            this.btnRedLineClear = this.MakeButton("btnRedLineClear", "清除函线（C1）", "清除函线（C1 阶段上线）", global::公文排版.Properties.Resources.icon_red_line_16, this.PlannedFeature_Click);
+            this.btnRedLineClear = this.MakeButton("btnRedLineClear", "清除函线", "清除文档内红色函线与版头边框", global::公文排版.Properties.Resources.icon_red_line_16, this.btnRedLineClear_Click);
             this.mnuRedLine.Items.Add(this.btnRedLineClear);
 
             this.mnuBanjiClosing = this.MakeMenu("mnuBanjiClosing", "版记落款", "插入版记、落款与日期", global::公文排版.Properties.Resources.icon_banji_16);
@@ -232,11 +232,11 @@ namespace 公文排版
             this.btnDate = this.MakeButton("btnDate", "插入日期", "插入公文格式日期 例如:2017年1月12日", global::公文排版.Properties.Resources.icon_banji_16, this.btnDate_Click);
             this.mnuBanjiClosing.Items.Add(this.btnDate);
             this.mnuBanjiClosing.Items.Add(this.MakeSep());
-            this.btnBanjiWizard = this.MakeButton("btnBanjiWizard", "可视化版记（C2）", "可视化版记（C2 阶段上线）", global::公文排版.Properties.Resources.icon_banji_16, this.PlannedFeature_Click);
+            this.btnBanjiWizard = this.MakeButton("btnBanjiWizard", "可视化版记...", "可视化版记：编辑抄送/印发/日期并自动沉底", global::公文排版.Properties.Resources.icon_banji_16, this.btnBanjiWizard_Click);
             this.mnuBanjiClosing.Items.Add(this.btnBanjiWizard);
-            this.btnClosingAlign = this.MakeButton("btnClosingAlign", "落款对齐（C2）", "落款对齐（C2 阶段上线）", global::公文排版.Properties.Resources.icon_banji_16, this.PlannedFeature_Click);
+            this.btnClosingAlign = this.MakeButton("btnClosingAlign", "落款对齐", "按 GB/T 9704—2012 对齐落款机关与成文日期", global::公文排版.Properties.Resources.icon_banji_16, this.btnClosingAlign_Click);
             this.mnuBanjiClosing.Items.Add(this.btnClosingAlign);
-            this.btnDateChinese = this.MakeButton("btnDateChinese", "中文大写日期（C2）", "中文大写日期（C2 阶段上线）", global::公文排版.Properties.Resources.icon_banji_16, this.PlannedFeature_Click);
+            this.btnDateChinese = this.MakeButton("btnDateChinese", "中文大写日期", "插入中文大写成文日期", global::公文排版.Properties.Resources.icon_banji_16, this.btnDateChinese_Click);
             this.mnuBanjiClosing.Items.Add(this.btnDateChinese);
 
             this.glyFoot = this.MakeGallery("glyFoot", "插入页码", "插入公文格式页码", global::公文排版.Properties.Resources.icon_page_number_16, false);
@@ -252,6 +252,10 @@ namespace 公文排版
             this.glyFoot.Buttons.Add(this.btnNumberOutside);
             this.btnNumberOnLocation = this.MakeButton("btnNumberOnLocation", "光标处", "在光标所在位置插入页码", global::公文排版.Properties.Resources.icon_page_number_16, this.BtnNumberOnLocation_Click);
             this.glyFoot.Buttons.Add(this.btnNumberOnLocation);
+            this.btnNumberSkipCover = this.MakeButton("btnNumberSkipCover", "跳过封面编页", "插入外侧页码并跳过封面首页", global::公文排版.Properties.Resources.icon_page_number_16, this.btnNumberSkipCover_Click);
+            this.glyFoot.Buttons.Add(this.btnNumberSkipCover);
+            this.btnNumberLandscape = this.MakeButton("btnNumberLandscape", "横页页码适配", "为横向节独立设置页脚页码位置", global::公文排版.Properties.Resources.icon_page_number_16, this.btnNumberLandscape_Click);
+            this.glyFoot.Buttons.Add(this.btnNumberLandscape);
 
             this.glySymbol = this.MakeGallery("glySymbol", "公文符号", "插入公文常用符号", global::公文排版.Properties.Resources.icon_symbol_16, false);
             this.glySymbol.ColumnCount = 4;
@@ -267,7 +271,7 @@ namespace 公文排版
             this.glySymbol.Buttons.Add(this.btnSymbol_index);
             AddSymbolItems();
 
-            this.btnAttachmentNote = this.MakeButton("btnAttachmentNote", "附件说明", "插入附件说明（C1 阶段上线）", global::公文排版.Properties.Resources.icon_attachment_16, this.PlannedFeature_Click);
+            this.btnAttachmentNote = this.MakeButton("btnAttachmentNote", "附件说明", "按 GB/T 9704—2012 插入国标附件说明", global::公文排版.Properties.Resources.icon_attachment_16, this.btnAttachmentNote_Click);
 
             this.mnuSeal = this.MakeMenu("mnuSeal", "电子签章", "插入与管理电子印章", global::公文排版.Properties.Resources.icon_seal_16);
             this.btnInsertSignPicLink = this.MakeButton("btnInsertSignPicLink", "连接公章", "以连接方式插入公章图片(更安全)", global::公文排版.Properties.Resources.icon_seal_16, this.btnInsertSignPicLink_Click);
@@ -277,9 +281,9 @@ namespace 公文排版
             this.btnInsertSignPicSave.SuperTip = "此方式插入的公章将被保存到文档中,会增加文档尺寸.";
             this.mnuSeal.Items.Add(this.btnInsertSignPicSave);
             this.mnuSeal.Items.Add(this.MakeSep());
-            this.btnSealManager = this.MakeButton("btnSealManager", "印章管理（C3）", "印章管理（C3 阶段上线）", global::公文排版.Properties.Resources.icon_seal_16, this.PlannedFeature_Click);
+            this.btnSealManager = this.MakeButton("btnSealManager", "印章管理", "管理常用电子印章与防误盖口令保护", global::公文排版.Properties.Resources.icon_seal_16, this.btnSealManager_Click);
             this.mnuSeal.Items.Add(this.btnSealManager);
-            this.btnSealQuick = this.MakeButton("btnSealQuick", "常用印章（C3）", "常用印章（C3 阶段上线）", global::公文排版.Properties.Resources.icon_seal_16, this.PlannedFeature_Click);
+            this.btnSealQuick = this.MakeButton("btnSealQuick", "常用印章", "快速插入选中的常用电子印章（受保护印章需输入口令）", global::公文排版.Properties.Resources.icon_seal_16, this.btnSealQuick_Click);
             this.mnuSeal.Items.Add(this.btnSealQuick);
 
             this.group4.Items.Add(this.mnuRedHeader);
@@ -344,12 +348,12 @@ namespace 公文排版
             // ==================== 组 5：审校定稿 ====================
             this.grpReview = this.Factory.CreateRibbonGroup();
 
-            this.btnAuditPane = this.MakeLargeButton("btnAuditPane", "格式体检", "一键检查公文格式问题（C4 阶段上线）", global::公文排版.Properties.Resources.icon_audit_32, this.PlannedFeature_Click);
+            this.btnAuditPane = this.MakeLargeButton("btnAuditPane", "格式体检", "一键检查公文国标合规问题（侧边栏精确定位与一键修复）", global::公文排版.Properties.Resources.icon_audit_32, this.btnAuditPane_Click);
 
             this.mnuCleanFinal = this.MakeMenu("mnuCleanFinal", "清洁定稿", "定稿前清理与脱敏工具", global::公文排版.Properties.Resources.icon_clean_final_16);
-            this.btnCleanFinalPlan = this.MakeButton("btnCleanFinalPlan", "一键清洁定稿（C4）", "一键完成定稿前清洁（C4 阶段上线）", global::公文排版.Properties.Resources.icon_clean_final_16, this.PlannedFeature_Click);
+            this.btnCleanFinalPlan = this.MakeButton("btnCleanFinalPlan", "一键清洁定稿", "一键完成定稿前清洁（默认全选清理项）", global::公文排版.Properties.Resources.icon_clean_final_16, this.btnCleanFinalPlan_Click);
             this.mnuCleanFinal.Items.Add(this.btnCleanFinalPlan);
-            this.btnDesensitize = this.MakeButton("btnDesensitize", "脱敏清理（C4）", "清理批注、修订与隐私信息（C4 阶段上线）", global::公文排版.Properties.Resources.icon_clean_final_16, this.PlannedFeature_Click);
+            this.btnDesensitize = this.MakeButton("btnDesensitize", "脱敏清理...", "按需勾选清理批注、修订与隐私信息", global::公文排版.Properties.Resources.icon_clean_final_16, this.btnDesensitize_Click);
             this.mnuCleanFinal.Items.Add(this.btnDesensitize);
             this.mnuCleanFinal.Items.Add(this.MakeSep());
             this.mnuCharMarks = this.MakeMenu("mnuCharMarks", "字符标记", "着重号与隐藏文字", global::公文排版.Properties.Resources.icon_clean_final_16);
@@ -463,15 +467,17 @@ namespace 公文排版
             this.glyBak.Buttons.Add(this.btnSaveAsPicAt);
             AddExportItems();
 
-            this.btnBatchPdf = this.MakeButton("btnBatchPdf", "批量转PDF", "批量将文档转换为 PDF（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_pdf_16, this.PlannedFeature_Click);
-            this.btnBatchMerge = this.MakeButton("btnBatchMerge", "批量合并", "批量合并多个文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_merge_16, this.PlannedFeature_Click);
-            this.mnuBatchSplit = this.MakeMenu("mnuBatchSplit", "批量拆分", "批量拆分文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_split_16);
+            this.btnBatchPdf = this.MakeButton("btnBatchPdf", "批量转PDF", "批量将文件夹内的 Word 文档转换为 PDF（独立隐藏实例，不影响当前文档）", global::公文排版.Properties.Resources.icon_batch_pdf_16, this.btnBatchPdf_Click);
+            this.btnBatchMerge = this.MakeButton("btnBatchMerge", "批量合并", "按列表顺序把多份文档合并为一个 .docx（分节拼接，保留各篇版式）", global::公文排版.Properties.Resources.icon_batch_merge_16, this.btnBatchMerge_Click);
+            this.mnuBatchSplit = this.MakeMenu("mnuBatchSplit", "批量拆分", "按节拆分、按页拆分与选区另存", global::公文排版.Properties.Resources.icon_batch_split_16);
             this.btnSplitBySection = this.MakeButton("btnSplitBySection", "按节拆分", "按分节符将文档拆分为多个文档", global::公文排版.Properties.Resources.icon_batch_split_16, this.btnSplit_Click);
             this.mnuBatchSplit.Items.Add(this.btnSplitBySection);
-            this.btnSplitByPage = this.MakeButton("btnSplitByPage", "按页拆分（C5）", "按页拆分文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_split_16, this.PlannedFeature_Click);
+            this.btnSplitByPage = this.MakeButton("btnSplitByPage", "按页拆分...", "将文档按每页拆分为独立 .docx", global::公文排版.Properties.Resources.icon_batch_split_16, this.btnSplitByPage_Click);
             this.mnuBatchSplit.Items.Add(this.btnSplitByPage);
-            this.btnSplitSelection = this.MakeButton("btnSplitSelection", "选区另存（C5）", "将选区另存为新文档（C5 阶段上线）", global::公文排版.Properties.Resources.icon_batch_split_16, this.PlannedFeature_Click);
+            this.btnSplitSelection = this.MakeButton("btnSplitSelection", "选区另存...", "将当前选区另存为独立 .docx 文档", global::公文排版.Properties.Resources.icon_batch_split_16, this.btnSplitSelection_Click);
             this.mnuBatchSplit.Items.Add(this.btnSplitSelection);
+            this.btnBatchToolbox = this.MakeButton("btnBatchToolbox", "智能归档/批量工具箱...", "智能重命名归档与批量转 PDF/排版/合并/拆分的统一工具箱", global::公文排版.Properties.Resources.icon_export_32, this.btnBatchToolbox_Click);
+            this.mnuBatchSplit.Items.Add(this.btnBatchToolbox);
 
             this.mnuQuickPrint = this.MakeMenu("mnuQuickPrint", "快捷打印", "快捷打印：直接打印/打印当页/奇数页/偶数页", global::公文排版.Properties.Resources.icon_quick_print_16);
             this.btnPrintDirect = this.MakeButton("btnPrintDirect", "直接打印", "直接打印当前文档", global::公文排版.Properties.Resources.icon_quick_print_16, this.btnPrintDirect_Click);
@@ -530,7 +536,7 @@ namespace 公文排版
             this.btnOpenConfigDir = this.MakeButton("btnOpenConfigDir", "打开配置目录", "在资源管理器中打开配置文件所在目录", global::公文排版.Properties.Resources.icon_open_folder_16, this.btnOpenConfigDir_Click);
             this.mnuPreset.Items.Add(this.btnOpenConfigDir);
 
-            this.btnTemplateRepo = this.MakeButton("btnTemplateRepo", "模板仓库", "模板仓库与在线模板（C3 阶段上线）", global::公文排版.Properties.Resources.icon_template_repo_16, this.PlannedFeature_Click);
+            this.btnTemplateRepo = this.MakeButton("btnTemplateRepo", "模板仓库", "便携公文模板仓库：绑定目录、基于模板新建公文、存为模板", global::公文排版.Properties.Resources.icon_template_repo_16, this.btnTemplateRepo_Click);
 
             this.mnuScriptAbout = this.MakeMenu("mnuScriptAbout", "脚本关于", "脚本、朗读与关于", global::公文排版.Properties.Resources.icon_script_about_16);
             this.btnVBA = this.MakeButton("btnVBA", "运行VBA脚本", "运行VBA脚本", global::公文排版.Properties.Resources.icon_script_about_16, this.btnVBA_Click);
@@ -779,6 +785,8 @@ namespace 公文排版
         internal RibbonButton btnNumberRight;
         internal RibbonButton btnNumberOutside;
         internal RibbonButton btnNumberOnLocation;
+        internal RibbonButton btnNumberSkipCover;
+        internal RibbonButton btnNumberLandscape;
         internal RibbonGallery glySymbol;
         internal RibbonButton btnSymbol_zkh;
         internal RibbonButton btnSymbol_hkh;
@@ -865,6 +873,7 @@ namespace 公文排版
         internal RibbonButton btnSplitBySection;
         internal RibbonButton btnSplitByPage;
         internal RibbonButton btnSplitSelection;
+        internal RibbonButton btnBatchToolbox;
         internal RibbonMenu mnuQuickPrint;
         internal RibbonButton btnPrintDirect;
         internal RibbonButton btnPrintCurrentPage;

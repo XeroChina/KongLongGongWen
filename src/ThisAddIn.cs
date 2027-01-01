@@ -5,6 +5,7 @@ using Microsoft.Office.Tools.Word;
 using Microsoft.Office.Tools;
 using System.Windows.Forms;
 using System.Diagnostics;
+using 公文排版.TaskPanes;
 
 namespace 公文排版
 {
@@ -38,6 +39,7 @@ namespace 公文排版
         {
             try
             {
+                DisposeAuditTaskPane();
                 this.Application.WindowSelectionChange -= Application_WindowSelectionChange;
                 this.Application.DocumentOpen -= Application_DocumentOpen;
                 this.Application.WindowActivate -= Application_WindowActivate;
@@ -48,6 +50,58 @@ namespace 公文排版
             catch (Exception ex)
             {
                 Debug.WriteLine("Shutdown: " + ex.Message);
+            }
+        }
+
+        // ============ Task C4：格式体检任务窗格 ============
+
+        private CustomTaskPane _auditPane;
+        private AuditTaskPane _auditPaneControl;
+
+        /// <summary>显示或隐藏格式体检侧边栏；首次显示时自动执行一次体检。</summary>
+        internal void ToggleAuditTaskPane()
+        {
+            try
+            {
+                if (_auditPane == null)
+                {
+                    _auditPaneControl = new AuditTaskPane(this.Application);
+                    _auditPane = this.CustomTaskPanes.Add(_auditPaneControl, "公文国标合规体检");
+                    _auditPane.Width = 340;
+                }
+
+                _auditPane.Visible = !_auditPane.Visible;
+                if (_auditPane.Visible)
+                {
+                    _auditPaneControl.RunAudit();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("ToggleAuditTaskPane: " + ex.Message);
+                MessageBox.Show(ex.Message, "格式体检侧边栏",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void DisposeAuditTaskPane()
+        {
+            try
+            {
+                if (_auditPane != null)
+                {
+                    this.CustomTaskPanes.Remove(_auditPane);
+                    _auditPane = null;
+                }
+                if (_auditPaneControl != null)
+                {
+                    _auditPaneControl.Dispose();
+                    _auditPaneControl = null;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("DisposeAuditTaskPane: " + ex.Message);
             }
         }
 
@@ -166,6 +220,9 @@ namespace 公文排版
             rb.btnBatchPdf.Enabled = enable;
             rb.btnBatchMerge.Enabled = enable;
             rb.mnuBatchSplit.Enabled = enable;
+            rb.btnSplitByPage.Enabled = enable;
+            rb.btnSplitSelection.Enabled = enable;
+            rb.btnBatchToolbox.Enabled = enable;
             rb.mnuQuickPrint.Enabled = enable;
             rb.btnProtectDoc.Enabled = enable;
             rb.glyPassword.Enabled = enable;

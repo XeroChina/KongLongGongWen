@@ -298,5 +298,53 @@ namespace 公文排版
         {
             QuickToolsService.PrintEvenPages(WordApp);
         }
+
+        // ==================== Task C5：文件夹级批量工具箱与智能归档导出 ====================
+
+        /// <summary>打开批量工具箱并定位到指定模式。</summary>
+        private void OpenBatchToolbox(BatchTaskMode mode)
+        {
+            using (frmBatchProcess dlg = new frmBatchProcess(mode, ActivePreset, ApplyFontSpec))
+            {
+                dlg.ShowDialog();
+            }
+        }
+
+        private void btnBatchPdf_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { OpenBatchToolbox(BatchTaskMode.BatchToPdf); }
+            catch (Exception ex) { ShowQuickToolError("批量转 PDF", ex); }
+        }
+
+        private void btnBatchMerge_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { OpenBatchToolbox(BatchTaskMode.BatchMerge); }
+            catch (Exception ex) { ShowQuickToolError("批量合并", ex); }
+        }
+
+        private void btnSplitByPage_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { OpenBatchToolbox(BatchTaskMode.BatchSplitByPage); }
+            catch (Exception ex) { ShowQuickToolError("按页拆分", ex); }
+        }
+
+        private void btnBatchToolbox_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { OpenBatchToolbox(BatchTaskMode.BatchSmartRenameArchive); }
+            catch (Exception ex) { ShowQuickToolError("智能归档/批量工具箱", ex); }
+        }
+
+        private void btnSplitSelection_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                string saved = BatchProcessService.SaveSelectionAsNewDocument(WordApp);
+                if (!string.IsNullOrEmpty(saved))
+                {
+                    WordApp.StatusBar = "选区已另存为：" + saved;
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("选区另存", ex); }
+        }
     }
 }

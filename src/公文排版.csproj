@@ -162,6 +162,13 @@
     <Compile Include="Services\AutoFormatService.cs" />
     <Compile Include="Services\NumberingService.cs" />
     <Compile Include="Services\TitleWrapService.cs" />
+    <Compile Include="Services\RedHeaderService.cs" />
+    <Compile Include="Services\ClosingAndFooterService.cs" />
+    <Compile Include="Services\TemplateRepoService.cs" />
+    <Compile Include="Services\SealManagerService.cs" />
+    <Compile Include="Services\ComplianceAuditService.cs" />
+    <Compile Include="Services\SanitizeService.cs" />
+    <Compile Include="Services\BatchProcessService.cs" />
     <Compile Include="frmFontChangeDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -185,6 +192,45 @@
     </Compile>
     <Compile Include="frmAutoFormatPreview.Designer.cs">
       <DependentUpon>frmAutoFormatPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRedHeaderWizard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRedHeaderWizard.Designer.cs">
+      <DependentUpon>frmRedHeaderWizard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmBanjiWizard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBanjiWizard.Designer.cs">
+      <DependentUpon>frmBanjiWizard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTemplateRepo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTemplateRepo.Designer.cs">
+      <DependentUpon>frmTemplateRepo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSealManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSealManager.Designer.cs">
+      <DependentUpon>frmSealManager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSanitizeOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBatchProcess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBatchProcess.Designer.cs">
+      <DependentUpon>frmBatchProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TaskPanes\AuditTaskPane.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TaskPanes\AuditTaskPane.Designer.cs">
+      <DependentUpon>AuditTaskPane.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>

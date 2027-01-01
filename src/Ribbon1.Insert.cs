@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
 using Microsoft.Office.Tools.Ribbon;
 using MSWord = Microsoft.Office.Interop.Word;
 using MSOffice = Microsoft.Office.Core;
+using 公文排版.Models;
 using 公文排版.Services;
 
 namespace 公文排版
@@ -300,6 +302,168 @@ namespace 公文排版
                 MessageBox.Show(ex.Message + "\r\n\r\n" + ex.Source, "插入装订线时出错",
                     MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
+        }
+
+        // ==================== Task C1：红头向导 / 7 种公文函线 / 附件说明 ====================
+
+        private void btnRedHeaderWizard_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmRedHeaderWizard dlg = new frmRedHeaderWizard(WordApp, ActivePreset))
+                {
+                    if (dlg.ShowDialog() == DialogResult.OK && dlg.ResultConfig != null)
+                    {
+                        RedHeaderService.InsertRedHeader(WordApp, dlg.ResultConfig, ActivePreset);
+                    }
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("可视化红头向导", ex); }
+        }
+
+        private void btnRedLineStar_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { RedHeaderService.InsertRedLine(WordApp, RedLineType.Star); }
+            catch (Exception ex) { ShowQuickToolError("五角星函线", ex); }
+        }
+
+        private void btnRedLineParty_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { RedHeaderService.InsertRedLine(WordApp, RedLineType.Party); }
+            catch (Exception ex) { ShowQuickToolError("党发函线", ex); }
+        }
+
+        private void btnRedLineEqual_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { RedHeaderService.InsertRedLine(WordApp, RedLineType.EqualWidth); }
+            catch (Exception ex) { ShowQuickToolError("等宽函线", ex); }
+        }
+
+        private void btnRedLineTopBottom_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { RedHeaderService.InsertRedLine(WordApp, RedLineType.TopThickBottomThin); }
+            catch (Exception ex) { ShowQuickToolError("上文武线", ex); }
+        }
+
+        private void btnRedLineBottomTop_Click(object sender, RibbonControlEventArgs e)
+        {
+            try { RedHeaderService.InsertRedLine(WordApp, RedLineType.TopThinBottomThick); }
+            catch (Exception ex) { ShowQuickToolError("下文武线", ex); }
+        }
+
+        private void btnRedLineClear_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                DialogResult dr = MessageBox.Show("确定清除文档内所有红色函线与版头红色边框吗？", "清除函线",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (dr != DialogResult.Yes) return;
+                RedHeaderService.ClearRedLines(WordApp);
+            }
+            catch (Exception ex) { ShowQuickToolError("清除函线", ex); }
+        }
+
+        private void btnAttachmentNote_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmRedHeaderWizard dlg = new frmRedHeaderWizard(WordApp, ActivePreset))
+                {
+                    // 直接显示向导，用户可在底部「国标附件说明」区填写并插入
+                    dlg.ShowDialog();
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("附件说明", ex); }
+        }
+
+        // ==================== Task C2：落款成文日期 / 可视化版记 ====================
+
+        private void btnBanjiWizard_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmBanjiWizard dlg = new frmBanjiWizard())
+                {
+                    if (dlg.ShowDialog() == DialogResult.OK && dlg.ResultConfig != null)
+                    {
+                        ClosingAndFooterService.InsertBanji(WordApp, dlg.ResultConfig, ActivePreset);
+                    }
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("可视化版记", ex); }
+        }
+
+        private void btnClosingAlign_Click(object sender, RibbonControlEventArgs e)
+        {
+            bool selectionOnly;
+            if (!TryGetOperationScope("落款对齐", out selectionOnly)) return;
+            try
+            {
+                ClosingAndFooterService.AlignClosingAndDate(WordApp, ActivePreset);
+            }
+            catch (Exception ex) { ShowQuickToolError("落款对齐", ex); }
+        }
+
+        private void btnDateChinese_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                ClosingAndFooterService.InsertChineseDate(WordApp, DateTime.Today, ActivePreset);
+            }
+            catch (Exception ex) { ShowQuickToolError("插入中文大写日期", ex); }
+        }
+
+        // ==================== Task C3：便携模板仓库 / 电子签章管理 ====================
+
+        private void btnTemplateRepo_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmTemplateRepo dlg = new frmTemplateRepo(WordApp))
+                {
+                    dlg.ShowDialog();
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("模板仓库", ex); }
+        }
+
+        private void btnSealManager_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmSealManager dlg = new frmSealManager(WordApp))
+                {
+                    dlg.ShowDialog();
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("印章管理", ex); }
+        }
+
+        private void btnSealQuick_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                List<SealProfile> list = PresetService.Current.GetStore().SealProfiles;
+                if (list == null || list.Count == 0)
+                {
+                    MessageBox.Show("尚未配置常用印章，请先打开印章管理添加。", "常用印章",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                SealProfile profile = list[0];
+                string password = null;
+                if (profile.IsProtected)
+                {
+                    using (frmSealPassword dlg = new frmSealPassword("输入印章口令", "「" + profile.Name + "」已启用口令保护："))
+                    {
+                        if (dlg.ShowDialog() != DialogResult.OK) return;
+                        password = dlg.Password;
+                    }
+                }
+                SealManagerService.InsertSeal(WordApp, profile, password);
+            }
+            catch (Exception ex) { ShowQuickToolError("常用印章", ex); }
         }
     }
 }

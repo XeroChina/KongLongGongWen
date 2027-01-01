@@ -56,6 +56,53 @@ namespace 公文排版
             return dr != DialogResult.Cancel;
         }
 
+        // ==================== Task C4：合规体检与清洁定稿 ====================
+
+        private void btnAuditPane_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                Globals.ThisAddIn.ToggleAuditTaskPane();
+            }
+            catch (Exception ex) { ShowQuickToolError("格式体检", ex); }
+        }
+
+        private void btnCleanFinalPlan_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmSanitizeOptions dlg = new frmSanitizeOptions(true))
+                {
+                    if (dlg.ShowDialog() != DialogResult.OK) return;
+                    SanitizeReport report = SanitizeService.ExecuteSanitize(WordApp, dlg.Options);
+                    if (report != null && report.Succeeded)
+                    {
+                        MessageBox.Show(report.BuildSummary(), "一键清洁定稿",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("一键清洁定稿", ex); }
+        }
+
+        private void btnDesensitize_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                using (frmSanitizeOptions dlg = new frmSanitizeOptions(true))
+                {
+                    if (dlg.ShowDialog() != DialogResult.OK) return;
+                    SanitizeReport report = SanitizeService.ExecuteSanitize(WordApp, dlg.Options);
+                    if (report != null && report.Succeeded)
+                    {
+                        MessageBox.Show(report.BuildSummary(), "脱敏清理",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+            catch (Exception ex) { ShowQuickToolError("脱敏清理", ex); }
+        }
+
         private void btnFormatFullLine_Click(object sender, RibbonControlEventArgs e)
         {
             bool selectionOnly;

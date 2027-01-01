@@ -164,5 +164,23 @@ namespace 公文排版
             InsertNumber();
             undo.EndCustomRecord();
         }
+
+        private void btnNumberSkipCover_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                Services.ClosingAndFooterService.InsertEnhancedPageNumber(WordApp, ActivePreset, true, true, false);
+            }
+            catch (Exception ex) { ShowQuickToolError("跳过封面编页", ex); }
+        }
+
+        private void btnNumberLandscape_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                Services.ClosingAndFooterService.InsertEnhancedPageNumber(WordApp, ActivePreset, true, false, true);
+            }
+            catch (Exception ex) { ShowQuickToolError("横页页码适配", ex); }
+        }
     }
 }
